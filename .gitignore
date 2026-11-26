@@ -1,3 +1,6 @@
 .comet.config
 .idea
 .vscode
+.venv/
+__pycache__/
+outputs/cache/

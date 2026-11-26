@@ -1,0 +1,38 @@
+[project]
+name = "music-genre-classification"
+version = "0.2.0"
+description = "Multiclass music genre classification (audio vectors + lyrics tags + titles), GPU stacked ensemble"
+readme = "README.md"
+# 3.15 is the newest CPython, but PyTorch ships no Windows cp315 wheel yet,
+# so 3.14 is the newest version the whole project can run on.
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "numpy>=2.5",
+    "pandas>=3.1",
+    "scipy>=1.18",
+    "scikit-learn>=1.9",
+    "xgboost>=3.4",
+    "torch>=2.14",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[dependency-groups]
+explore = [
+    "accelerate>=1.16.0",
+    "bitsandbytes>=0.50.2",
+    "faiss-cpu>=1.16.0",
+    "nltk>=3.10.4",
+    "sentence-transformers>=6.3.0",
+    "tabm>=0.0.3",
+    "tabpfn>=10.2.0",
+]
