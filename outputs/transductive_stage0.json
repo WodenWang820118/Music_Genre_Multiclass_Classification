@@ -1,0 +1,42 @@
+{
+  "t0_groups": [
+    "qemb"
+  ],
+  "components": [
+    "text_lr",
+    "xgb_audio",
+    "mlp_r3_qemb",
+    "xgb_stack_r3_qemb",
+    "tabm",
+    "tabpfn"
+  ],
+  "feature_inputs_sha256": {
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\r3_qemb.npz": "bfc68e4f1f017f234cc9df89a5d70bbd7286ff3244e43bf871e17c7a90abd1f7"
+  },
+  "checks": {
+    "text_lr_r0_oof_equals_main_track": true
+  },
+  "info_max_abs_diff_vs_main_r0": {
+    "xgb_audio": {
+      "oof": 0.1769070029258728,
+      "valid_mean": 0.05710962414741516
+    },
+    "mlp_r3_qemb": {
+      "oof": 0.5267938710749149,
+      "valid_mean": 0.21551147177815438
+    },
+    "xgb_stack_r3_qemb": {
+      "oof": 0.09725075960159302,
+      "valid_mean": 0.09335287511348722
+    },
+    "tabm": {
+      "oof": 0.5109988451004028,
+      "valid_mean": 0.16015390902757642
+    },
+    "tabpfn": {
+      "oof": 0.0,
+      "valid_mean": 0.060291245020926004
+    }
+  },
+  "t0_loco_pooled_bal_acc": 0.6224794561632889
+}

@@ -1,0 +1,341 @@
+{
+  "methods_run": [
+    "T5"
+  ],
+  "stage2_run_flags": {
+    "T2": false,
+    "T3": false,
+    "T5": true
+  },
+  "t0_groups": [
+    "qemb"
+  ],
+  "components": [
+    "text_lr",
+    "xgb_audio",
+    "mlp_r3_qemb",
+    "xgb_stack_r3_qemb",
+    "tabm",
+    "tabpfn"
+  ],
+  "results": {
+    "T5": {
+      "stage": 2,
+      "loco": [
+        0.6116027531956736,
+        0.7513677811550152,
+        0.4828002414001207,
+        0.6384522370012092,
+        0.5788856304985337
+      ],
+      "valid": 0.6933333333333334,
+      "loco_bal": [
+        0.5862026116358348,
+        0.4986959247584717,
+        0.460310498421845,
+        0.6330042066525796,
+        0.5418090104490357
+      ],
+      "valid_bal": 0.6797415153692093,
+      "loco_pooled_acc": 0.6122688200052097,
+      "loco_pooled_bal": 0.617083727759269
+    }
+  },
+  "acceptance_T5_vs_T0": {
+    "loco_mean_T5": 0.6126217286501104,
+    "loco_mean_T0": 0.6281915810074918,
+    "folds_strictly_better": 2,
+    "valid_T5": 0.6933333333333334,
+    "valid_T0": 0.6777777777777778,
+    "beats_T0_on_loco": false,
+    "valid_not_below_T0": true,
+    "passes": false
+  },
+  "passed_after_stage2": {
+    "T1": false,
+    "T2s": false,
+    "T3s": false,
+    "T5": false,
+    "T1+T3s": false
+  },
+  "selected_after_stage2_provisional": "T0",
+  "pseudo_labels": {
+    "loco": [
+      {
+        "fold": 0,
+        "n_target": 1017,
+        "n_pseudo": 206,
+        "per_class": [
+          37,
+          24,
+          45,
+          7,
+          16,
+          29,
+          36,
+          12
+        ],
+        "precision": 0.9029126213592233
+      },
+      {
+        "fold": 1,
+        "n_target": 1645,
+        "n_pseudo": 334,
+        "per_class": [
+          2,
+          31,
+          4,
+          3,
+          141,
+          19,
+          47,
+          87
+        ],
+        "precision": 0.8922155688622755
+      },
+      {
+        "fold": 2,
+        "n_target": 1657,
+        "n_pseudo": 335,
+        "per_class": [
+          55,
+          13,
+          141,
+          87,
+          3,
+          18,
+          3,
+          15
+        ],
+        "precision": 0.764179104477612
+      },
+      {
+        "fold": 3,
+        "n_target": 1654,
+        "n_pseudo": 334,
+        "per_class": [
+          16,
+          33,
+          39,
+          29,
+          72,
+          34,
+          57,
+          54
+        ],
+        "precision": 0.8982035928143712
+      },
+      {
+        "fold": 4,
+        "n_target": 1705,
+        "n_pseudo": 345,
+        "per_class": [
+          160,
+          18,
+          36,
+          33,
+          13,
+          34,
+          20,
+          31
+        ],
+        "precision": 0.8057971014492754
+      }
+    ],
+    "loco_pooled_precision": 0.8481338481338482,
+    "valid": {
+      "n_target": 450,
+      "n_pseudo": 92,
+      "per_class": [
+        10,
+        9,
+        15,
+        9,
+        9,
+        16,
+        12,
+        12
+      ],
+      "precision": 0.9130434782608695
+    }
+  },
+  "settings": {
+    "portion": 0.2,
+    "rounds": 1,
+    "pseudo_weight": 1.0,
+    "stacker": "T0's (pseudo-labelled rows never enter it)",
+    "structure": "LOCO: fold f retrains on its training rows + pseudo-labelled group f; valid: repeat-0 fold models retrain on their training rows + pseudo-labelled valid rows, row i <- fold i mod 5"
+  },
+  "checks": {
+    "t0_loco_pooled_bal_acc": 0.6224794561632889,
+    "reference": 0.6224794561632889,
+    "t0_reproduces_stage1": true,
+    "t5_loco_precision_reproduces_stage1": true,
+    "loco_folds_reproduced": true,
+    "zero_pseudo_fold0": {
+      "identical_required": [
+        "loco_text_lr",
+        "loco_xgb_audio",
+        "loco_xgb_stack_r3_qemb",
+        "r0_text_lr",
+        "r0_xgb_audio",
+        "r0_xgb_stack_r3_qemb"
+      ],
+      "max_abs_diff_fold0": {
+        "loco_text_lr": 0.0,
+        "loco_xgb_audio": 0.0,
+        "loco_mlp_r3_qemb": 0.0,
+        "loco_xgb_stack_r3_qemb": 0.0,
+        "loco_tabm": 0.0,
+        "r0_text_lr": 0.0,
+        "r0_xgb_audio": 0.0,
+        "r0_xgb_stack_r3_qemb": 0.0
+      }
+    }
+  },
+  "convergence": {
+    "lr_fits": 12,
+    "lr_not_converged": 0,
+    "text_lr_fits": 10,
+    "text_lr_not_converged": 0,
+    "xgb_es_fits": 20,
+    "xgb_max_best_iteration": 625,
+    "xgb_hit_4000_cap": false
+  },
+  "runtime_s": {
+    "per_component": {
+      "loco": {
+        "text_lr": {
+          "reused": false,
+          "seconds": 9.0,
+          "xgb_best_iterations": []
+        },
+        "xgb_audio": {
+          "reused": false,
+          "seconds": 104.4,
+          "xgb_best_iterations": [
+            617,
+            506,
+            472,
+            532,
+            543
+          ]
+        },
+        "mlp_r3_qemb": {
+          "reused": false,
+          "seconds": 47.5,
+          "xgb_best_iterations": []
+        },
+        "xgb_stack_r3_qemb": {
+          "reused": false,
+          "seconds": 88.7,
+          "xgb_best_iterations": [
+            354,
+            468,
+            420,
+            330,
+            354
+          ]
+        },
+        "tabm": {
+          "reused": false,
+          "seconds": 65.7,
+          "xgb_best_iterations": []
+        },
+        "tabpfn": {
+          "reused": false,
+          "seconds": 270.6,
+          "xgb_best_iterations": []
+        }
+      },
+      "valid": {
+        "text_lr": {
+          "reused": false,
+          "seconds": 7.6,
+          "xgb_best_iterations": []
+        },
+        "xgb_audio": {
+          "reused": false,
+          "seconds": 102.5,
+          "xgb_best_iterations": [
+            567,
+            510,
+            517,
+            625,
+            447
+          ]
+        },
+        "mlp_r3_qemb": {
+          "reused": false,
+          "seconds": 43.4,
+          "xgb_best_iterations": []
+        },
+        "xgb_stack_r3_qemb": {
+          "reused": false,
+          "seconds": 84.0,
+          "xgb_best_iterations": [
+            384,
+            499,
+            350,
+            416,
+            328
+          ]
+        },
+        "tabm": {
+          "reused": false,
+          "seconds": 62.6,
+          "xgb_best_iterations": []
+        },
+        "tabpfn": {
+          "reused": false,
+          "seconds": 367.6,
+          "xgb_best_iterations": []
+        }
+      }
+    },
+    "total": 1378.2
+  },
+  "device": "cuda",
+  "code_sha256": {
+    "transductive.py": "5abbccdba3e775d8d8a32154d18ef382d1b7b1b2ca1ef091d805c4041181d2e6",
+    "train.py": "9105081fac2afa1a6e2114695dc39c4e0addc0c7fc53b590af5c186b10ea1496",
+    "explore.py": "ac620f0a269720d3c5575a25746073e5608c77fc75b06ea7dab9e7b1d88d5022",
+    "explore3.py": "625e25ea00ac68f7a8c9d3154c84ef9984b1ef9d729514abd3aafe72cb3e3750"
+  },
+  "stage1_sha256": "13b5bce5e45609d16712a4f015a68732cb1de10f482e5df654f25e6eb3f49bbb",
+  "sha256": {
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\tr0_text_lr_r0_folds.npz": "a7163f9cf85581246350288e4be9523e5f9c47b6779aae6fe8f67ff2d286572b",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\tr0_xgb_audio_r0_folds.npz": "278ba61fbe2d9ae654eeb048a73c994ea62909729741006da56e109101540bc0",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\tr0_mlp_r3_qemb_r0_folds.npz": "0bd7c3c732d5331e1d13a6fb6ad5d15c756ed7ea85188c7d5c16e341d0a9d762",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\tr0_xgb_stack_r3_qemb_r0_folds.npz": "c812185af52ee50fdf34d8300f4e0ae2544a2fb7b743698e4ed85623c1e1b5e6",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\tr0_tabm_r0_folds.npz": "de8703636174796d5771821ddee06e778ff4f01116b3e940af5fdf1a45a86a1e",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\tr0_tabpfn_r0_folds.npz": "423c836b07085a8085cb23b3be2e769e113d6c111dde55699645f8ba85ae1065",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\tloco_text_lr_r0_folds.npz": "c69a0017622414bdbf92b99a2845675167da4ffe1e98ba39be994ba75ca66db7",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\tloco_xgb_audio_r0_folds.npz": "43072bb81cea2ce07f72167aec07157f35d23f53541f08ede73af996b74ae243",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\tloco_mlp_r3_qemb_r0_folds.npz": "68f23494e447971f753d9e72c901ed40870fd15c8648198c1379130e50840082",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\tloco_xgb_stack_r3_qemb_r0_folds.npz": "7b21066c04a93b44b76b2a14c8d28eeb60e0f499001845e34d6b902c7f25793c",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\tloco_tabm_r0_folds.npz": "74546b59f075ee4086d8aeab97092c7d119d82c1d52dc3af557193f635c3f61b",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\tloco_tabpfn_r0_folds.npz": "bf3ddedba5a609d37ddb8ea3528aa41103ad30f842698fc6ed1ac73b9f542969",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\data\\train_features.csv": "562df2da5b42962b0f3cba8e8e5e8d7e3d2dccac655dce73572c12a345b65310",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\data\\train_labels.csv": "83960e3bf1732eb81dfe33ac1a2b18c708c69012e4bc32b73c9c434c29a50c43",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\data\\valid_features.csv": "75273363f459c70a7cde612ad20aa6627dd105e39d88c3a5fdbcae51ec4b62b9",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\data\\valid_labels.csv": "a006a9c99173febc76f089e29d4ab8e8425b4e0f16be86fbb090f407a3ba01e6",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\tloco_reference.json": "e869dca1ff68b52048e85354b262d6af2dd81cf193d16ad2cf8e281acebaa5f2",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\transductive_stage0.json": "1f0ab0af675e5b4ebf65ad697874c0d32271f896c31c221d73503a05c75a4365",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\r3_qemb.npz": "bfc68e4f1f017f234cc9df89a5d70bbd7286ff3244e43bf871e17c7a90abd1f7"
+  },
+  "outputs_sha256": {
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\t5loco_text_lr_r0_folds.npz": "9f2d7e6402506ce40fe600f5b70ef2b8be91ea2a348ae77d4bde74b91e19b09f",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\t5loco_xgb_audio_r0_folds.npz": "444a8eb0c79f683009d4666f9df21c3e512de086c2e0f249088730e3a1742d7a",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\t5loco_mlp_r3_qemb_r0_folds.npz": "032ad6b78b0da7312b32831f38b5571ed4d392a1925f0e7df2d1b0dc096e405f",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\t5loco_xgb_stack_r3_qemb_r0_folds.npz": "03eb155b322e7d31ad58c7563993d2f6f0627bb63803431cb86d0c24d3c67673",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\t5loco_tabm_r0_folds.npz": "f2e74196643862e94250ab2dba83480bdc8443bfaea8e49740984d9ca7a313ac",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\t5loco_tabpfn_r0_folds.npz": "6042ce9d4e22e6c308118149f815635e5f7707c9372dcc4ea60ae6eb4ea28a76",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\t5r0_text_lr_r0_folds.npz": "e5ba4c0944c08d8aba8d20130fe61f74f181eb4e15898b8fc554a7827deba487",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\t5r0_xgb_audio_r0_folds.npz": "9ce22eebf4ac606959315044556c95a702527eb7e53912beb28a34b2825f452f",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\t5r0_mlp_r3_qemb_r0_folds.npz": "8497eda9b63b8161107c24b4809acd370424e7b74003c25e37cef067afcb8aa8",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\t5r0_xgb_stack_r3_qemb_r0_folds.npz": "c8f6fa1b4a50ba2c5ffac9cf45784415c0fe2f56d2203db1ca814435d5985a27",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\t5r0_tabm_r0_folds.npz": "7a5fc138daafd9cfad6a0236bf76a9cb50ca9a70f20aa94cb4f0777e8ac10c7b",
+    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\outputs\\cache\\explore\\t5r0_tabpfn_r0_folds.npz": "10503475f5715a948222a40133dd1ba1d54f5da105c3fb7f3b0c84bb0988c419"
+  }
+}
