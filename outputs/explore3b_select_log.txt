@@ -1,0 +1,34 @@
+[   0.0 min] round 3b selection: control C3 = S*+qemb
+[   0.0 min] diagnostics: {'llm9b_model': 'Qwen/Qwen3.5-9B@c202236 (text decoder, 4-bit NF4, lm_head 8 letter rows, CPU embeddings)', 'llm9b_run_info': {'sessions': 1, 'seconds': 2280.7, 'oom_splits': 0, 'max_batch_tokens': [4096], 'run_key': {'code': 'explore3b-rev2', 'device': 'cuda', 'double_quant': False, 'embedding': 'disk rows', 'letter_ids': [32, 33, 34, 35, 36, 37, 38, 39], 'loader': 'stream', 'model': 'Qwen/Qwen3.5-9B', 'n_layers': None, 'prompt_sha1': '93c975b5c50df673cff4f03cdfb5994670d46ccc', 'quant': {'bnb_4bit_compute_dtype': 'bfloat16', 'bnb_4bit_quant_storage': 'uint8', 'bnb_4bit_quant_type': 'nf4', 'bnb_4bit_use_double_quant': 'False', 'load_in_4bit': 'True', 'load_in_8bit': 'False'}, 'snapshot': 'c202236235762e1c871ad0ccb60c8ee5ba337b9a'}, 'letter_ids': [32, 33, 34, 35, 36, 37, 38, 39], 'double_quant': False, 'tf32_matmul': True, 'peak_reserved_gib_last_session': 6.42, 'process_peak_commit_gib_last_session': 10.23}, 'zero_shot_train_tags_only(acc, bal_acc)': {'9B': (0.2576, 0.2554), '4B': (0.2333, 0.2236)}, 'memorisation_subset_tags_only': {'9B': (0.267, 0.2665), '4B': (0.2435, 0.2328)}, 'memorisation_subset_tags_plus_title': {'9B': (0.308, 0.3062), '4B': (0.2825, 0.2691)}, 'argmax_agreement_9B_vs_4B_train': 0.476, 'argmax_letter_histogram_train_9B': {'A': 130, 'B': 417, 'C': 961, 'D': 410, 'E': 1002, 'F': 2409, 'G': 756, 'H': 1593}, 'memorisation_gap_acc_pt_9B': 4.1, 'memorisation_gap_acc_pt_4B': 3.9}
+features: num=171  raw=154  tags=4760  title=8000
+  mlp_r3_qemb+llm9b_r0 OOF bal-acc=0.6883  (60s)
+  xgb_stack_r3_qemb+llm9b_r0 OOF bal-acc=0.6675  (65s)
+  mlp_r3_qemb+llm9b_r1 OOF bal-acc=0.6832  (55s)
+  xgb_stack_r3_qemb+llm9b_r1 OOF bal-acc=0.6680  (58s)
+  mlp_r3_qemb+llm9b_r2 OOF bal-acc=0.6825  (60s)
+  xgb_stack_r3_qemb+llm9b_r2 OOF bal-acc=0.6668  (69s)
+  mlp_r3_qemb+llm9b_r3 OOF bal-acc=0.6807  (56s)
+  xgb_stack_r3_qemb+llm9b_r3 OOF bal-acc=0.6694  (78s)
+  mlp_r3_qemb+llm9b_r4 OOF bal-acc=0.6831  (62s)
+  xgb_stack_r3_qemb+llm9b_r4 OOF bal-acc=0.6716  (61s)
+[  11.9 min]   S*+qemb: [0.7247, 0.7229, 0.7308, 0.7264, 0.7272] mean=0.7264
+[  11.9 min]   S*+qemb+llm9b: [0.7251, 0.7214, 0.7279, 0.7242, 0.7278] mean=0.7253
+[  11.9 min]   S*+qemb+llm9b passes the repeated-CV rule: False (better in 2/5)
+  mlp_r3_llm9b_r0 OOF bal-acc=0.6938  (57s)
+  xgb_stack_r3_llm9b_r0 OOF bal-acc=0.6763  (52s)
+  mlp_r3_llm9b_r1 OOF bal-acc=0.6835  (53s)
+  xgb_stack_r3_llm9b_r1 OOF bal-acc=0.6738  (61s)
+  mlp_r3_llm9b_r2 OOF bal-acc=0.6913  (58s)
+  xgb_stack_r3_llm9b_r2 OOF bal-acc=0.6800  (65s)
+  mlp_r3_llm9b_r3 OOF bal-acc=0.6813  (44s)
+  xgb_stack_r3_llm9b_r3 OOF bal-acc=0.6793  (48s)
+  mlp_r3_llm9b_r4 OOF bal-acc=0.6824  (41s)
+  xgb_stack_r3_llm9b_r4 OOF bal-acc=0.6809  (47s)
+[  21.8 min]   diagnostic S*+llm9b: mean 0.7251 vs S* 0.7248
+[  21.8 min] leave-cluster-out (reported always; a gate only if the CV rule passed)
+  mlp_r3_qemb+llm9b_r0 OOF bal-acc=0.6341  (43s)
+  xgb_stack_r3_qemb+llm9b_r0 OOF bal-acc=0.5981  (40s)
+[  23.4 min]   LOCO balanced acc: {'S*+qemb': 0.6207617437419711, 'S*+qemb+llm9b': 0.6272287235651758}
+[  23.4 min] -> round-3b selection: S*+qemb
+[  23.4 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\explore3b_results.json
+exit=0

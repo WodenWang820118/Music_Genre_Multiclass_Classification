@@ -1,0 +1,6 @@
+[   0.0 min] round 3b final report (held-out, once): selected S*+qemb
+features: num=171  raw=154  tags=4760  title=8000
+[   0.2 min]   S*+qemb                  valid 0.6733  test 0.5444   <- selected
+[   0.2 min]   S*+qemb+llm9b            valid 0.6667  test 0.5350
+[   0.2 min]   {'selected': 'S*+qemb', 'mcnemar_vs_v1': {'ref_only_correct': 19, 'new_only_correct': 18, 'p_value': 1.0}, 'mcnemar_cand_vs_C3': {'ref_only_correct': 7, 'new_only_correct': 3, 'p_value': 0.3438}}  (saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\explore3b_results.json)
+exit=0

@@ -1,0 +1,135 @@
+{
+  "model": "Qwen/Qwen3.5-9B@c202236 (text decoder, 4-bit NF4, lm_head 8 letter rows, CPU embeddings)",
+  "load_s": 24.9,
+  "double_quant": false,
+  "free_gib_at_start": 6.94,
+  "total_gib": 8.0,
+  "after_load_allocated_gib": 3.629,
+  "after_load_reserved_gib": 3.707,
+  "peak_by_budget": {
+    "4096": {
+      "shapes": [
+        [
+          8,
+          503
+        ],
+        [
+          6,
+          669
+        ]
+      ],
+      "reserved_gib": 5.32,
+      "allocated_gib": 4.611,
+      "oom": false
+    }
+  },
+  "max_batch_tokens": 4096,
+  "peak_reserved_gib": 5.32,
+  "padding_check": {
+    "prompts": 8,
+    "max_abs_dlogprob_unbatched_vs_batched": 0.12316
+  },
+  "throughput": {
+    "prompts": 64,
+    "seconds": 13.99,
+    "padded_tokens_per_s": 1259.0,
+    "projected_padded_tokens": {
+      "train": 2091209,
+      "diag_title": 562882,
+      "valid+test (train mean)": 239135
+    },
+    "projected_hours": 0.64
+  },
+  "output_check": {
+    "finite": true,
+    "max_abs_logit_diff_vs_cpu_fp32": 0.0621,
+    "letter_mass_full_vocab(mean, min)": [
+      0.9937,
+      0.987
+    ],
+    "full_vocab_argmax_is_letter": 1.0,
+    "argmax_letter_histogram": {
+      "A": 1,
+      "B": 3,
+      "C": 2,
+      "D": 3,
+      "E": 13,
+      "F": 19,
+      "G": 7,
+      "H": 16
+    },
+    "mean_entropy_8way_nats": 1.5217,
+    "smoke_prompt_order": [
+      62,
+      6,
+      28,
+      51,
+      1,
+      48,
+      35,
+      13,
+      5,
+      11,
+      21,
+      22,
+      15,
+      19,
+      33,
+      7,
+      16,
+      18,
+      43,
+      12,
+      23,
+      24,
+      0,
+      10,
+      44,
+      26,
+      34,
+      54,
+      45,
+      27,
+      3,
+      17,
+      58,
+      40,
+      37,
+      52,
+      2,
+      4,
+      39,
+      57,
+      9,
+      59,
+      47,
+      50,
+      36,
+      56,
+      53,
+      20,
+      41,
+      25,
+      55,
+      46,
+      30,
+      60,
+      61,
+      42,
+      63,
+      29,
+      31,
+      14,
+      32,
+      38,
+      49,
+      8
+    ]
+  },
+  "run_key": "{\"code\": \"explore3b-rev2\", \"device\": \"cuda\", \"double_quant\": false, \"embedding\": \"disk rows\", \"letter_ids\": [32, 33, 34, 35, 36, 37, 38, 39], \"loader\": \"stream\", \"model\": \"Qwen/Qwen3.5-9B\", \"n_layers\": null, \"prompt_sha1\": \"93c975b5c50df673cff4f03cdfb5994670d46ccc\", \"quant\": {\"bnb_4bit_compute_dtype\": \"bfloat16\", \"bnb_4bit_quant_storage\": \"uint8\", \"bnb_4bit_quant_type\": \"nf4\", \"bnb_4bit_use_double_quant\": \"False\", \"load_in_4bit\": \"True\", \"load_in_8bit\": \"False\"}, \"snapshot\": \"c202236235762e1c871ad0ccb60c8ee5ba337b9a\"}",
+  "tf32_matmul": true,
+  "process_peak_commit_gib": 9.53,
+  "free_commit_gib_at_end": 1.5,
+  "go": true,
+  "reasons": []
+}
