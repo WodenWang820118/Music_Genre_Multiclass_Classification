@@ -1,0 +1,121 @@
+{
+  "diagnostics": {
+    "llm_model": "Qwen/Qwen3-4B-Instruct-2507 (4-bit NF4)",
+    "llm_zero_shot_train_tags_only(acc, bal_acc)": [
+      0.2333,
+      0.2236
+    ],
+    "memorisation_subset_tags_only": [
+      0.2435,
+      0.2328
+    ],
+    "memorisation_subset_tags_plus_title": [
+      0.2825,
+      0.2691
+    ],
+    "kmeans_loss(km, em)": {
+      "km": 65.43993377685547,
+      "em": 67.35668182373047
+    }
+  },
+  "repeated_cv": {
+    "S*": [
+      0.7234675919709117,
+      0.7213648893818829,
+      0.7323706625338412,
+      0.7220913717436599,
+      0.7248528498053798
+    ],
+    "llm": [
+      0.723727959840217,
+      0.7205433732713933,
+      0.7272813974023369,
+      0.7219492913783396,
+      0.7224727898475529
+    ],
+    "qemb": [
+      0.7247324816243756,
+      0.7229499414069857,
+      0.7307511464166592,
+      0.7263859026834398,
+      0.7272063590768216
+    ],
+    "km": [
+      0.7232638978712614,
+      0.7228227663655669,
+      0.7306436829725884,
+      0.7229490931541084,
+      0.7255222387945863
+    ],
+    "em": [
+      0.7207078964646513,
+      0.7226158876187515,
+      0.7303977318170076,
+      0.7225274514771189,
+      0.7228707871866797
+    ]
+  },
+  "passing": [
+    "qemb"
+  ],
+  "loco": {
+    "S*": 0.6172626139631381,
+    "qemb": 0.6207617437419711
+  },
+  "held_out": {
+    "S*": {
+      "valid_acc": 0.68,
+      "test_acc": 0.5327,
+      "test_macro_f1": 0.5401,
+      "selected": false
+    },
+    "S*+llm": {
+      "valid_acc": 0.6778,
+      "test_acc": 0.535,
+      "test_macro_f1": 0.5456,
+      "selected": false
+    },
+    "S*+qemb": {
+      "valid_acc": 0.6733,
+      "test_acc": 0.5444,
+      "test_macro_f1": 0.5503,
+      "selected": true
+    },
+    "S*+km": {
+      "valid_acc": 0.6756,
+      "test_acc": 0.5444,
+      "test_macro_f1": 0.5496,
+      "selected": false
+    },
+    "S*+em": {
+      "valid_acc": 0.6778,
+      "test_acc": 0.5397,
+      "test_macro_f1": 0.547,
+      "selected": false
+    }
+  },
+  "summary": {
+    "selected": "S*+qemb",
+    "test_ci95": [
+      0.4977,
+      0.5911
+    ],
+    "mcnemar_vs_v1": {
+      "ref_only_correct": 19,
+      "new_only_correct": 18,
+      "p_value": 1.0
+    },
+    "mcnemar_vs_S*": {
+      "ref_only_correct": 5,
+      "new_only_correct": 10,
+      "p_value": 0.3018
+    },
+    "train_valid_refit": {
+      "test_acc": 0.5537,
+      "test_ci95": [
+        0.507,
+        0.6005
+      ]
+    }
+  }
+}
