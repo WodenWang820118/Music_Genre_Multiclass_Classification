@@ -1,0 +1,237 @@
+{
+  "status": "ok",
+  "script": "round5.py",
+  "script_sha256": "8a903eda5411b292a16119ac206c0708ac96b4989335a55f988234d47c4d2964",
+  "prereg": "docs/preregistration_round5.md",
+  "prereg_sha256": "d047f630143408d65401452d7227b0470b96e13e86e9dfe4edfb969be8303a49",
+  "finished": "2026-11-27 18:40:45 +0800",
+  "root": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608",
+  "results": {
+    "shift": {
+      "dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\shift",
+      "passed": [
+        "1",
+        "4",
+        "21",
+        "inf"
+      ],
+      "selected": "inf",
+      "cv_mean_accuracy": {
+        "0": 0.6956,
+        "1": 0.8622,
+        "4": 0.8938,
+        "21": 0.9027,
+        "inf": 0.9164
+      },
+      "test": {
+        "0": 0.6939,
+        "inf": 0.9276
+      },
+      "mcnemar": {
+        "ref_only_correct": 14,
+        "new_only_correct": 114,
+        "p_value": 0.0
+      },
+      "A1": {
+        "train_vs_valid": {
+          "auc_x / x+y / x+y_perm": [
+            0.793,
+            0.797,
+            0.798
+          ],
+          "primary_ci95": [
+            -0.0071,
+            0.0045
+          ],
+          "primary_ci_contains_0": true,
+          "verdict": "not supported (does not mean absent; the test is conservative and has low power)"
+        },
+        "train_vs_test": {
+          "auc_x / x+y / x+y_perm": [
+            0.781,
+            0.78,
+            0.787
+          ],
+          "primary_ci95": [
+            -0.0149,
+            0.0005
+          ],
+          "primary_ci_contains_0": true,
+          "verdict": "not supported (does not mean absent; the test is conservative and has low power)"
+        },
+        "valid_vs_test": {
+          "auc_x / x+y / x+y_perm": [
+            0.477,
+            0.476,
+            0.471
+          ],
+          "primary_ci95": [
+            -0.0073,
+            0.0156
+          ],
+          "primary_ci_contains_0": true,
+          "verdict": "not supported (does not mean absent; the test is conservative and has low power)"
+        }
+      },
+      "A2_t": {
+        "valid": [
+          -0.101,
+          false
+        ],
+        "test": [
+          0.014,
+          false
+        ]
+      },
+      "refusals": {
+        "final_before_cv": "round5_selection.json missing: run `cv` first",
+        "diag_before_final": "round5_results.json missing: run `final` first (A comes after B's test evaluation)",
+        "cv_twice": "round5_selection.json exists: the selection runs once (pre-registered); not overwriting",
+        "diag_before_final_with_selection": "round5_results.json missing: run `final` first (A comes after B's test evaluation)",
+        "final_twice": "round5_results.json exists: the test evaluation runs once (pre-registered); not overwriting",
+        "diag_twice": "round5_diag.started exists: diag runs once; not overwriting"
+      },
+      "files": [
+        "round5_diag.started",
+        "round5_final.started",
+        "round5_log.txt",
+        "round5_results.json",
+        "round5_selection.json",
+        "round5_summary.md"
+      ]
+    },
+    "clean": {
+      "dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\clean",
+      "passed": [],
+      "selected": null,
+      "cv_mean_accuracy": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 1.0,
+        "21": 1.0,
+        "inf": 1.0
+      },
+      "test": {
+        "0": 1.0
+      },
+      "mcnemar": {
+        "note": "no candidate passed: only w = 0 (= C4) is reported"
+      },
+      "A1": {
+        "train_vs_valid": {
+          "auc_x / x+y / x+y_perm": [
+            0.794,
+            0.791,
+            0.795
+          ],
+          "primary_ci95": [
+            -0.0095,
+            0.0024
+          ],
+          "primary_ci_contains_0": true,
+          "verdict": "not supported (does not mean absent; the test is conservative and has low power)"
+        },
+        "train_vs_test": {
+          "auc_x / x+y / x+y_perm": [
+            0.777,
+            0.769,
+            0.78
+          ],
+          "primary_ci95": [
+            -0.0189,
+            -0.0041
+          ],
+          "primary_ci_contains_0": false,
+          "verdict": "not supported (does not mean absent; the test is conservative and has low power); negative CI: not interpreted"
+        },
+        "valid_vs_test": {
+          "auc_x / x+y / x+y_perm": [
+            0.469,
+            0.465,
+            0.467
+          ],
+          "primary_ci95": [
+            -0.0128,
+            0.0083
+          ],
+          "primary_ci_contains_0": true,
+          "verdict": "not supported (does not mean absent; the test is conservative and has low power)"
+        }
+      },
+      "A2_t": {
+        "valid": [
+          -0.108,
+          false
+        ],
+        "test": [
+          0.015,
+          false
+        ]
+      },
+      "refusals": {
+        "final_before_cv": "round5_selection.json missing: run `cv` first",
+        "diag_before_final": "round5_results.json missing: run `final` first (A comes after B's test evaluation)",
+        "cv_twice": "round5_selection.json exists: the selection runs once (pre-registered); not overwriting",
+        "diag_before_final_with_selection": "round5_results.json missing: run `final` first (A comes after B's test evaluation)",
+        "final_twice": "round5_results.json exists: the test evaluation runs once (pre-registered); not overwriting",
+        "diag_twice": "round5_diag.started exists: diag runs once; not overwriting"
+      },
+      "files": [
+        "round5_diag.started",
+        "round5_final.started",
+        "round5_log.txt",
+        "round5_results.json",
+        "round5_selection.json",
+        "round5_summary.md"
+      ]
+    },
+    "fail_after_marker": {
+      "dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\fail_after_marker",
+      "traceback_logged": true,
+      "rerun_refused": "round5_final.started exists: the test evaluation runs once (pre-registered); not overwriting",
+      "files": [
+        "round5_final.started",
+        "round5_log.txt",
+        "round5_selection.json"
+      ]
+    },
+    "write_failures_and_stale_tmp": {
+      "final_write_fail": {
+        "dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\final_write_fail",
+        "files": [
+          "round5_final.started",
+          "round5_log.txt",
+          "round5_results.failed.json",
+          "round5_results.json",
+          "round5_selection.json",
+          "round5_summary.failed.md"
+        ],
+        "rerun_refused": "round5_results.json exists: the test evaluation runs once (pre-registered); not overwriting"
+      },
+      "diag_write_fail": {
+        "dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\diag_write_fail",
+        "files": [
+          "round5_diag.started",
+          "round5_final.started",
+          "round5_log.txt",
+          "round5_results.failed.json",
+          "round5_results.json",
+          "round5_selection.json",
+          "round5_summary.failed.md",
+          "round5_summary.md"
+        ],
+        "rerun_refused": "round5_diag.started exists: diag runs once; not overwriting"
+      },
+      "final_stale_tmp": "stale temp file(s) ['round5_results.json.tmp'] in C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\final_stale_tmp: an earlier write was interrupted; inspect them before running again",
+      "diag_stale_tmp": "stale temp file(s) ['round5_summary.md.tmp'] in C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\diag_stale_tmp: an earlier write was interrupted; inspect them before running again"
+    }
+  },
+  "versions": {
+    "python": "3.14.6",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.1"
+  }
+}
