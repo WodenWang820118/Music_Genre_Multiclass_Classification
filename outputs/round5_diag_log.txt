@@ -1,0 +1,58 @@
+[19:21:58    0.0 min] === round 5 diagnostics on real, started 2026-11-27 19:21:58 +0800; script sha256 e9a5b8b92c9789316d095ee9c9658645f4dd266a5a67b28a40c17caf2ded43f9; pre-registration sha256 fe492b7ce35f47513add941e8b09d0842c968ca77ad68b1586c06785f5594031; round5.py sha256 8a903eda5411b292a16119ac206c0708ac96b4989335a55f988234d47c4d2964
+[19:22:01    0.0 min]   inputs: 7 base models; z train (7678, 56), valid (450, 56), test (428, 56)
+[19:22:02    0.1 min]   C4 probability check (valid, no labels): max |p - recorded| = 0, argmax identical True -> match=True
+[19:22:02    0.1 min]   C4 probability check (test, no labels): max |p - recorded| = 0, argmax identical True -> match=True
+[19:22:02    0.1 min] label-free preparation: local difficulty d(x), audio clusters
+[19:22:03    0.1 min] started marker written: round5_diag_run.started
+[19:22:03    0.1 min] reading valid/test labels
+[19:22:03    0.1 min] A1 readout decomposition (10000 bootstrap resamples)
+[19:22:07    0.1 min]   target valid: acc R0 0.6533, R1 0.7093, R2 0.8160, R2raw 0.8129; Dprior +0.0560 [+0.0316, +0.0813]; Dmap +0.1067 [+0.0680, +0.1453]; flagged True (4s)
+[19:22:12    0.2 min]   target test: acc R0 0.5514, R1 0.5654, R2 0.7425, R2raw 0.7416; Dprior +0.0140 [-0.0089, +0.0374]; Dmap +0.1771 [+0.1318, +0.2238]; flagged True (4s)
+[19:22:12    0.2 min]   guards vs round 5 B: {'R0_valid_per_repeat_correct_equals_round5_w0': True, 'R2raw_valid_per_repeat_correct_equals_round5_winf': True, 'R0_test_accuracy_equals_round5_w0': True}
+[19:22:12    0.2 min] A1 placebo targets (20 draws of 450 train rows; reference = the other train rows)
+[19:22:15    0.3 min]   placebo 0: Dprior -0.0031, Dmap -0.0169 [-0.0409, +0.0076], flagged False (3s)
+[19:22:18    0.3 min]   placebo 1: Dprior +0.0133, Dmap -0.0387 [-0.0640, -0.0142], flagged False (3s)
+[19:22:21    0.4 min]   placebo 2: Dprior +0.0164, Dmap -0.0569 [-0.0840, -0.0320], flagged False (3s)
+[19:22:24    0.4 min]   placebo 3: Dprior +0.0164, Dmap -0.0222 [-0.0480, +0.0036], flagged False (3s)
+[19:22:27    0.5 min]   placebo 4: Dprior +0.0236, Dmap -0.0356 [-0.0609, -0.0107], flagged False (3s)
+[19:22:31    0.5 min]   placebo 5: Dprior +0.0004, Dmap -0.0253 [-0.0520, +0.0009], flagged False (4s)
+[19:22:34    0.6 min]   placebo 6: Dprior +0.0156, Dmap -0.0222 [-0.0462, +0.0013], flagged False (3s)
+[19:22:37    0.6 min]   placebo 7: Dprior +0.0231, Dmap -0.0653 [-0.0933, -0.0382], flagged False (3s)
+[19:22:39    0.7 min]   placebo 8: Dprior +0.0173, Dmap +0.0018 [-0.0258, +0.0293], flagged False (3s)
+[19:22:42    0.7 min]   placebo 9: Dprior +0.0147, Dmap -0.0080 [-0.0329, +0.0173], flagged False (3s)
+[19:22:45    0.8 min]   placebo 10: Dprior +0.0253, Dmap -0.0409 [-0.0693, -0.0120], flagged False (3s)
+[19:22:48    0.8 min]   placebo 11: Dprior +0.0116, Dmap -0.0271 [-0.0462, -0.0089], flagged False (4s)
+[19:22:51    0.9 min]   placebo 12: Dprior +0.0289, Dmap -0.0062 [-0.0329, +0.0213], flagged False (2s)
+[19:22:55    0.9 min]   placebo 13: Dprior +0.0067, Dmap -0.0218 [-0.0453, +0.0022], flagged False (4s)
+[19:22:57    1.0 min]   placebo 14: Dprior +0.0196, Dmap -0.0236 [-0.0520, +0.0049], flagged False (3s)
+[19:23:01    1.0 min]   placebo 15: Dprior +0.0098, Dmap -0.0227 [-0.0502, +0.0044], flagged False (3s)
+[19:23:04    1.1 min]   placebo 16: Dprior +0.0160, Dmap -0.0440 [-0.0711, -0.0178], flagged False (3s)
+[19:23:06    1.1 min]   placebo 17: Dprior +0.0102, Dmap -0.0458 [-0.0707, -0.0209], flagged False (3s)
+[19:23:09    1.2 min]   placebo 18: Dprior +0.0089, Dmap -0.0191 [-0.0462, +0.0067], flagged False (3s)
+[19:23:13    1.2 min]   placebo 19: Dprior +0.0222, Dmap -0.0356 [-0.0596, -0.0129], flagged False (3s)
+[19:23:13    1.2 min]   placebo: flagged 0/20; Dmap {'mean': -0.0288, 'min': -0.06533333333333333, 'max': 0.0017777777777777783}
+[19:23:13    1.2 min]   A1 valid: 目標的最佳 readout 與 train 的不同，而且不能由類別先驗解釋（只代表在表示 z 上 P(y|z) 不同；無法區分標籤條件偏移與「共變量偏移＋z 遺失資訊」）
+[19:23:13    1.2 min]   A1 test: 目標的最佳 readout 與 train 的不同，而且不能由類別先驗解釋（只代表在表示 z 上 P(y|z) 不同；無法區分標籤條件偏移與「共變量偏移＋z 遺失資訊」）
+[19:23:13    1.2 min] A2 audio clusters of train (KMeans(10); reference = train rows outside the cluster)
+[19:23:13    1.2 min]   cluster 0 (n 804): skipped (a genre has 8 rows (< 10) among the drawn rows)
+[19:23:13    1.2 min]   cluster 1 (n 700): skipped (a genre has 1 rows (< 10) among the drawn rows)
+[19:23:15    1.3 min]   cluster 2 (n 901): acc R0 0.7356; Dprior -0.0031, Dmap +0.0049 [-0.0218, +0.0311], flagged False (3s)
+[19:23:18    1.3 min]   cluster 3 (n 1007): acc R0 0.6667; Dprior +0.0271, Dmap -0.0058 [-0.0356, +0.0236], flagged False (3s)
+[19:23:18    1.3 min]   cluster 4 (n 697): skipped (a genre has 5 rows (< 10) among the drawn rows)
+[19:23:18    1.3 min]   cluster 5 (n 673): skipped (a genre has 1 rows (< 10) among the drawn rows)
+[19:23:18    1.3 min]   cluster 6 (n 954): skipped (a genre has 3 rows (< 10) among the drawn rows)
+[19:23:18    1.3 min]   cluster 7 (n 972): skipped (a genre has 0 rows (< 10) among the drawn rows)
+[19:23:18    1.3 min]   cluster 8 (n 960): skipped (a genre has 7 rows (< 10) among the drawn rows)
+[19:23:18    1.3 min]   cluster 9 (n 10): skipped (only 10 rows (< 450))
+[19:23:18    1.3 min] A3 grouped CV inside the target (KMeans(25) audio clusters held out whole, 5 repeats)
+[19:23:22    1.4 min]   valid: acc R0 0.6533, R1 0.7027, R2 0.7862; Dmap +0.0836 [+0.0453, +0.1222] -> 目標自己的對應可推廣到同一 split 內未見過的聲音群 (4s)
+[19:23:26    1.5 min]   test: acc R0 0.5514, R1 0.5421, R2 0.6738; Dmap +0.1318 [+0.0879, +0.1757] -> 目標自己的對應可推廣到同一 split 內未見過的聲音群 (4s)
+[19:23:26    1.5 min] A4 transfer between the splits
+[19:23:27    1.5 min]   valid -> test 0.5304 [0.4836, 0.5771], McNemar vs R0 {'ref_only_correct': 45, 'new_only_correct': 36, 'p_value': 0.3742}; test -> valid 0.6111 [0.5667, 0.6556], McNemar vs R0 {'ref_only_correct': 68, 'new_only_correct': 49, 'p_value': 0.0957}; guard {'checked': True, 'valid_to_test_identical_to_round5_pred_winf': True}
+[19:23:27    1.5 min] A5 confound check: reading the per-song t, c and C4 correctness (outputs/analysis_errors.json)
+[19:23:27    1.5 min]   analysis_errors logistic replication (valid): max |diff| = 0
+[19:23:27    1.5 min]   analysis_errors logistic replication (test): max |diff| = 0
+[19:23:42    1.7 min]   valid: z(rank t) -0.2477 CI95 [-0.5179, +0.0150]; z(rank d) +0.3178 -> 反向關係可能來自落在曲風重疊的密集區域 (15s)
+[19:23:55    1.9 min]   test: z(rank t) -0.2838 CI95 [-0.5340, -0.0441]; z(rank d) -0.1488 -> 反向關係無法由 train 的局部難度解釋 (13s)
+[19:23:55    1.9 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\round5_diag_results.json
+[19:23:55    1.9 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\round5_diag_summary.md
