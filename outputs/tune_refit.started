@@ -1,0 +1,8 @@
+{
+  "started": "2026-11-27 23:35:40 +0800",
+  "script": "tune.py",
+  "script_sha256": "50402672612946b9140b5aa9aa20a569fbb7ad59bd8ed2f4e45363b847a6a4c2",
+  "prereg": "docs/preregistration_tuning.md",
+  "prereg_sha256": "10386086a87c89ea9d46468646055c1c79f610a14a49c1b09cbeeeb0c0bfd3e4",
+  "selection_sha256": "6ceda9e96d978bcdd8bef7e666104708df1ca7a1731a1185cd438aee6e7b927e"
+}

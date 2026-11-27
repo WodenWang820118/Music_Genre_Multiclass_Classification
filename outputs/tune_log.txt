@@ -1,0 +1,132 @@
+[19:43:31    0.0 min] === tuning search, started 2026-11-27 19:43:31 +0800; script sha256 cc57faac4c56f4a03c432809ba831366f6dddf1d2e2e71ae404c11f3a88dcf9e; pre-registration sha256 10386086a87c89ea9d46468646055c1c79f610a14a49c1b09cbeeeb0c0bfd3e4
+[19:43:51    0.3 min]   C4 stack scores [0.7268, 0.7262, 0.7337, 0.7282, 0.7317] mean 0.7293; max |diff| vs round 4 0.00e+00
+[19:43:51    0.3 min] step 0: default hyper-parameters through this script's code path (repeat 0)
+[19:44:50    1.3 min]   xgb_audio: OOF bal-acc new path 0.6228 vs cached original 0.6228 (|diff| 0.0000); r0 stack with it 0.7268
+[19:45:38    2.1 min]   xgb_stack: OOF bal-acc new path 0.6647 vs cached original 0.6647 (|diff| 0.0000); r0 stack with it 0.7268
+[19:46:27    2.9 min]   mlp: OOF bal-acc new path 0.6819 vs cached original 0.6847 (|diff| 0.0027); r0 stack with it 0.7260
+[19:47:47    4.3 min]   tabm: OOF bal-acc new path 0.7052 vs cached original 0.7022 (|diff| 0.0031); r0 stack with it 0.7244
+[19:49:29    6.0 min]   moe: OOF bal-acc new path 0.6987 vs cached original 0.6987 (|diff| 0.0000); r0 stack with it 0.7268
+[19:49:29    6.0 min] step 1: 16 configurations per member on repeat 0; objective = r0 stack score (C4: 0.7268)
+[19:51:59    8.5 min]   xgb_audio t00: objective 0.7279 (+0.0011 vs C4), single OOF 0.6042  {'max_depth': 8, 'learning_rate': 0.02, 'subsample': 0.8559652662860617, 'colsample_bytree': 0.5803610406860911, 'min_child_weight': 1.0, 'reg_lambda': 1.0, 'reg_alpha': 0.5}
+[19:52:42    9.2 min]   xgb_audio t01: objective 0.7264 (-0.0004 vs C4), single OOF 0.6178  {'max_depth': 5, 'learning_rate': 0.05, 'subsample': 0.9620575346708695, 'colsample_bytree': 0.4064119150938292, 'min_child_weight': 5.0, 'reg_lambda': 10.0, 'reg_alpha': 0.5}
+[19:54:22   10.9 min]   xgb_audio t02: objective 0.7202 (-0.0066 vs C4), single OOF 0.6120  {'max_depth': 3, 'learning_rate': 0.02, 'subsample': 0.9867848800649562, 'colsample_bytree': 0.8519100963223669, 'min_child_weight': 2.0, 'reg_lambda': 5.0, 'reg_alpha': 0.5}
+[19:56:02   12.5 min]   xgb_audio t03: objective 0.7247 (-0.0021 vs C4), single OOF 0.6086  {'max_depth': 7, 'learning_rate': 0.02, 'subsample': 0.930358103350228, 'colsample_bytree': 0.569028327240062, 'min_child_weight': 3.0, 'reg_lambda': 2.0, 'reg_alpha': 0.1}
+[19:57:24   13.9 min]   xgb_audio t04: objective 0.7237 (-0.0031 vs C4), single OOF 0.6186  {'max_depth': 3, 'learning_rate': 0.02, 'subsample': 0.6905332227373614, 'colsample_bytree': 0.615490106007149, 'min_child_weight': 1.0, 'reg_lambda': 2.0, 'reg_alpha': 0.1}
+[19:58:09   14.6 min]   xgb_audio t05: objective 0.7277 (+0.0009 vs C4), single OOF 0.6016  {'max_depth': 6, 'learning_rate': 0.05, 'subsample': 0.7790807606154884, 'colsample_bytree': 0.5191084806794348, 'min_child_weight': 1.0, 'reg_lambda': 0.5, 'reg_alpha': 0.0}
+[19:59:14   15.7 min]   xgb_audio t06: objective 0.7276 (+0.0008 vs C4), single OOF 0.6233  {'max_depth': 5, 'learning_rate': 0.03, 'subsample': 0.7741252623802578, 'colsample_bytree': 0.4799949022470899, 'min_child_weight': 8.0, 'reg_lambda': 1.0, 'reg_alpha': 1.0}
+[20:00:29   17.0 min]   xgb_audio t07: objective 0.7282 (+0.0014 vs C4), single OOF 0.6170  {'max_depth': 8, 'learning_rate': 0.05, 'subsample': 0.8426838706739916, 'colsample_bytree': 0.5070603472003753, 'min_child_weight': 5.0, 'reg_lambda': 2.0, 'reg_alpha': 1.0}
+[20:01:57   18.4 min]   xgb_audio t08: objective 0.7255 (-0.0013 vs C4), single OOF 0.6028  {'max_depth': 7, 'learning_rate': 0.03, 'subsample': 0.7731050958479808, 'colsample_bytree': 0.8402697594025332, 'min_child_weight': 1.0, 'reg_lambda': 1.0, 'reg_alpha': 0.1}
+[20:03:21   19.8 min]   xgb_audio t09: objective 0.7278 (+0.0010 vs C4), single OOF 0.6092  {'max_depth': 7, 'learning_rate': 0.03, 'subsample': 0.70462121852472, 'colsample_bytree': 0.7205045337005134, 'min_child_weight': 2.0, 'reg_lambda': 2.0, 'reg_alpha': 0.0}
+[20:04:50   21.3 min]   xgb_audio t10: objective 0.7287 (+0.0019 vs C4), single OOF 0.6118  {'max_depth': 6, 'learning_rate': 0.03, 'subsample': 0.8320113812082225, 'colsample_bytree': 0.41334381885267507, 'min_child_weight': 1.0, 'reg_lambda': 5.0, 'reg_alpha': 1.0}
+[20:06:06   22.6 min]   xgb_audio t11: objective 0.7254 (-0.0013 vs C4), single OOF 0.6221  {'max_depth': 6, 'learning_rate': 0.03, 'subsample': 0.748857726718732, 'colsample_bytree': 0.5521159559523803, 'min_child_weight': 5.0, 'reg_lambda': 5.0, 'reg_alpha': 0.1}
+[20:07:49   24.3 min]   xgb_audio t12: objective 0.7290 (+0.0022 vs C4), single OOF 0.6169  {'max_depth': 8, 'learning_rate': 0.03, 'subsample': 0.8702556891398492, 'colsample_bytree': 0.6463065026977195, 'min_child_weight': 8.0, 'reg_lambda': 2.0, 'reg_alpha': 1.0}
+[20:09:35   26.1 min]   xgb_audio t13: objective 0.7224 (-0.0044 vs C4), single OOF 0.6187  {'max_depth': 3, 'learning_rate': 0.02, 'subsample': 0.8077536884577342, 'colsample_bytree': 0.495926798286762, 'min_child_weight': 5.0, 'reg_lambda': 5.0, 'reg_alpha': 0.1}
+[20:10:56   27.4 min]   xgb_audio t14: objective 0.7260 (-0.0008 vs C4), single OOF 0.6113  {'max_depth': 4, 'learning_rate': 0.02, 'subsample': 0.9618816290213411, 'colsample_bytree': 0.8938417005507022, 'min_child_weight': 2.0, 'reg_lambda': 0.5, 'reg_alpha': 0.1}
+[20:11:39   28.1 min]   xgb_audio t15: objective 0.7237 (-0.0031 vs C4), single OOF 0.6206  {'max_depth': 5, 'learning_rate': 0.05, 'subsample': 0.725695252487153, 'colsample_bytree': 0.6402298550186694, 'min_child_weight': 5.0, 'reg_lambda': 5.0, 'reg_alpha': 0.1}
+[20:11:39   28.1 min]   -> xgb_audio: winner t12 objective 0.7290 (candidate)
+[20:13:23   29.9 min]   xgb_stack t00: objective 0.7250 (-0.0018 vs C4), single OOF 0.6664  {'max_depth': 6, 'learning_rate': 0.02, 'subsample': 0.7543530203540338, 'colsample_bytree': 0.34951236936518204, 'min_child_weight': 3.0, 'reg_lambda': 2.0, 'reg_alpha': 1.0}
+[20:14:01   30.5 min]   xgb_stack t01: objective 0.7252 (-0.0016 vs C4), single OOF 0.6647  {'max_depth': 5, 'learning_rate': 0.05, 'subsample': 0.7191153948801979, 'colsample_bytree': 0.6727588143373199, 'min_child_weight': 5.0, 'reg_lambda': 2.0, 'reg_alpha': 0.5}
+[20:15:18   31.8 min]   xgb_stack t02: objective 0.7263 (-0.0004 vs C4), single OOF 0.6705  {'max_depth': 3, 'learning_rate': 0.02, 'subsample': 0.6035762736326125, 'colsample_bytree': 0.5293682840947117, 'min_child_weight': 5.0, 'reg_lambda': 10.0, 'reg_alpha': 0.5}
+[20:15:51   32.3 min]   xgb_stack t03: objective 0.7250 (-0.0018 vs C4), single OOF 0.6697  {'max_depth': 3, 'learning_rate': 0.05, 'subsample': 0.8980822624522198, 'colsample_bytree': 0.7341322324288699, 'min_child_weight': 8.0, 'reg_lambda': 2.0, 'reg_alpha': 0.0}
+[20:16:43   33.2 min]   xgb_stack t04: objective 0.7277 (+0.0009 vs C4), single OOF 0.6650  {'max_depth': 4, 'learning_rate': 0.03, 'subsample': 0.8865430655752549, 'colsample_bytree': 0.8454468436350366, 'min_child_weight': 3.0, 'reg_lambda': 0.5, 'reg_alpha': 1.0}
+[20:17:49   34.3 min]   xgb_stack t05: objective 0.7255 (-0.0013 vs C4), single OOF 0.6710  {'max_depth': 3, 'learning_rate': 0.02, 'subsample': 0.918439302530084, 'colsample_bytree': 0.5153124694035771, 'min_child_weight': 8.0, 'reg_lambda': 5.0, 'reg_alpha': 0.0}
+[20:19:01   35.5 min]   xgb_stack t06: objective 0.7264 (-0.0003 vs C4), single OOF 0.6632  {'max_depth': 7, 'learning_rate': 0.03, 'subsample': 0.9688210008503697, 'colsample_bytree': 0.4253614602010636, 'min_child_weight': 5.0, 'reg_lambda': 5.0, 'reg_alpha': 0.0}
+[20:20:17   36.8 min]   xgb_stack t07: objective 0.7239 (-0.0029 vs C4), single OOF 0.6668  {'max_depth': 4, 'learning_rate': 0.02, 'subsample': 0.6558990218964641, 'colsample_bytree': 0.8948199263251608, 'min_child_weight': 5.0, 'reg_lambda': 10.0, 'reg_alpha': 0.0}
+[20:21:04   37.6 min]   xgb_stack t08: objective 0.7256 (-0.0012 vs C4), single OOF 0.6690  {'max_depth': 4, 'learning_rate': 0.03, 'subsample': 0.8564652302345441, 'colsample_bytree': 0.672727556294596, 'min_child_weight': 1.0, 'reg_lambda': 0.5, 'reg_alpha': 0.5}
+[20:21:52   38.4 min]   xgb_stack t09: objective 0.7252 (-0.0015 vs C4), single OOF 0.6715  {'max_depth': 3, 'learning_rate': 0.03, 'subsample': 0.688081994455047, 'colsample_bytree': 0.7422698375261576, 'min_child_weight': 2.0, 'reg_lambda': 1.0, 'reg_alpha': 0.1}
+[20:22:25   38.9 min]   xgb_stack t10: objective 0.7260 (-0.0008 vs C4), single OOF 0.6663  {'max_depth': 4, 'learning_rate': 0.05, 'subsample': 0.9892368412680984, 'colsample_bytree': 0.7152783124943758, 'min_child_weight': 8.0, 'reg_lambda': 1.0, 'reg_alpha': 0.1}
+[20:24:16   40.8 min]   xgb_stack t11: objective 0.7275 (+0.0007 vs C4), single OOF 0.6650  {'max_depth': 7, 'learning_rate': 0.02, 'subsample': 0.7884846087333367, 'colsample_bytree': 0.6454612873142058, 'min_child_weight': 8.0, 'reg_lambda': 10.0, 'reg_alpha': 0.1}
+[20:24:52   41.4 min]   xgb_stack t12: objective 0.7243 (-0.0025 vs C4), single OOF 0.6684  {'max_depth': 4, 'learning_rate': 0.05, 'subsample': 0.6820169941238994, 'colsample_bytree': 0.735689955010142, 'min_child_weight': 3.0, 'reg_lambda': 10.0, 'reg_alpha': 0.1}
+[20:26:13   42.7 min]   xgb_stack t13: objective 0.7267 (-0.0001 vs C4), single OOF 0.6554  {'max_depth': 7, 'learning_rate': 0.05, 'subsample': 0.6624027643115257, 'colsample_bytree': 0.8326514072143663, 'min_child_weight': 1.0, 'reg_lambda': 5.0, 'reg_alpha': 0.5}
+[20:27:20   43.8 min]   xgb_stack t14: objective 0.7257 (-0.0011 vs C4), single OOF 0.6696  {'max_depth': 3, 'learning_rate': 0.02, 'subsample': 0.9420206823651861, 'colsample_bytree': 0.6410826088586219, 'min_child_weight': 8.0, 'reg_lambda': 2.0, 'reg_alpha': 1.0}
+[20:28:28   44.9 min]   xgb_stack t15: objective 0.7262 (-0.0006 vs C4), single OOF 0.6561  {'max_depth': 7, 'learning_rate': 0.03, 'subsample': 0.8996317403187466, 'colsample_bytree': 0.48996816793826725, 'min_child_weight': 3.0, 'reg_lambda': 1.0, 'reg_alpha': 0.0}
+[20:28:28   44.9 min]   -> xgb_stack: winner t04 objective 0.7277 (candidate)
+[20:28:58   45.5 min]   mlp t00: objective 0.7270 (+0.0003 vs C4), single OOF 0.6855  {'lr': 0.001, 'wd': 0.0001, 'h1': 512, 'h2': 256, 'p': 0.5, 'p_in': 0.1, 'bs': 512}
+[20:30:27   46.9 min]   mlp t01: objective 0.7279 (+0.0011 vs C4), single OOF 0.6977  {'lr': 0.001, 'wd': 0.01, 'h1': 1024, 'h2': 512, 'p': 0.6, 'p_in': 0.1, 'bs': 256}
+[20:31:10   47.6 min]   mlp t02: objective 0.7249 (-0.0019 vs C4), single OOF 0.6768  {'lr': 0.001, 'wd': 0.01, 'h1': 512, 'h2': 256, 'p': 0.4, 'p_in': 0.4, 'bs': 256}
+[20:32:19   48.8 min]   mlp t03: objective 0.7279 (+0.0011 vs C4), single OOF 0.6785  {'lr': 0.0005, 'wd': 1e-05, 'h1': 512, 'h2': 256, 'p': 0.3, 'p_in': 0.4, 'bs': 128}
+[20:33:39   50.1 min]   mlp t04: objective 0.7291 (+0.0023 vs C4), single OOF 0.6770  {'lr': 0.0005, 'wd': 0.01, 'h1': 1024, 'h2': 512, 'p': 0.5, 'p_in': 0.4, 'bs': 256}
+[20:34:52   51.4 min]   mlp t05: objective 0.7251 (-0.0017 vs C4), single OOF 0.6866  {'lr': 0.002, 'wd': 1e-05, 'h1': 512, 'h2': 256, 'p': 0.4, 'p_in': 0.4, 'bs': 128}
+[20:37:19   53.8 min]   mlp t06: objective 0.7282 (+0.0015 vs C4), single OOF 0.6813  {'lr': 0.001, 'wd': 1e-05, 'h1': 1024, 'h2': 512, 'p': 0.6, 'p_in': 0.4, 'bs': 128}
+[20:39:26   55.9 min]   mlp t07: objective 0.7270 (+0.0002 vs C4), single OOF 0.6813  {'lr': 0.0005, 'wd': 1e-05, 'h1': 1024, 'h2': 512, 'p': 0.4, 'p_in': 0.4, 'bs': 128}
+[20:40:14   56.7 min]   mlp t08: objective 0.7266 (-0.0002 vs C4), single OOF 0.6860  {'lr': 0.002, 'wd': 0.0001, 'h1': 1024, 'h2': 512, 'p': 0.3, 'p_in': 0.25, 'bs': 512}
+[20:40:41   57.2 min]   mlp t09: objective 0.7257 (-0.0011 vs C4), single OOF 0.6754  {'lr': 0.001, 'wd': 0.0001, 'h1': 256, 'h2': 128, 'p': 0.4, 'p_in': 0.25, 'bs': 256}
+[20:41:28   57.9 min]   mlp t10: objective 0.7245 (-0.0023 vs C4), single OOF 0.6780  {'lr': 0.0005, 'wd': 1e-05, 'h1': 256, 'h2': 128, 'p': 0.5, 'p_in': 0.25, 'bs': 128}
+[20:42:10   58.7 min]   mlp t11: objective 0.7266 (-0.0002 vs C4), single OOF 0.6838  {'lr': 0.001, 'wd': 0.01, 'h1': 256, 'h2': 128, 'p': 0.3, 'p_in': 0.25, 'bs': 128}
+[20:44:41   61.2 min]   mlp t12: objective 0.7270 (+0.0002 vs C4), single OOF 0.6943  {'lr': 0.0005, 'wd': 0.01, 'h1': 1024, 'h2': 512, 'p': 0.3, 'p_in': 0.1, 'bs': 128}
+[20:45:24   61.9 min]   mlp t13: objective 0.7266 (-0.0002 vs C4), single OOF 0.6834  {'lr': 0.001, 'wd': 0.001, 'h1': 256, 'h2': 128, 'p': 0.3, 'p_in': 0.25, 'bs': 128}
+[20:46:17   62.8 min]   mlp t14: objective 0.7258 (-0.0010 vs C4), single OOF 0.6869  {'lr': 0.0005, 'wd': 1e-05, 'h1': 1024, 'h2': 512, 'p': 0.5, 'p_in': 0.25, 'bs': 512}
+[20:46:44   63.2 min]   mlp t15: objective 0.7261 (-0.0007 vs C4), single OOF 0.6863  {'lr': 0.002, 'wd': 1e-05, 'h1': 256, 'h2': 128, 'p': 0.5, 'p_in': 0.1, 'bs': 256}
+[20:46:44   63.2 min]   -> mlp: winner t04 objective 0.7291 (candidate)
+[20:48:03   64.5 min]   tabm t00: objective 0.7231 (-0.0037 vs C4), single OOF 0.7033  {'lr': 0.001, 'wd': 0.001, 'bs': 128}
+[20:50:14   66.7 min]   tabm t01: objective 0.7227 (-0.0041 vs C4), single OOF 0.7017  {'lr': 0.0005, 'wd': 0.0, 'bs': 256}
+[20:52:05   68.6 min]   tabm t02: objective 0.7256 (-0.0012 vs C4), single OOF 0.7022  {'lr': 0.0005, 'wd': 0.001, 'bs': 128}
+[20:53:20   69.8 min]   tabm t03: objective 0.7343 (+0.0075 vs C4), single OOF 0.7072  {'lr': 0.002, 'wd': 0.0003, 'bs': 128}
+[20:54:29   71.0 min]   tabm t04: objective 0.7282 (+0.0015 vs C4), single OOF 0.7001  {'lr': 0.002, 'wd': 0.0001, 'bs': 128}
+[20:55:59   72.5 min]   tabm t05: objective 0.7248 (-0.0020 vs C4), single OOF 0.6988  {'lr': 0.001, 'wd': 0.0001, 'bs': 256}
+[20:57:33   74.0 min]   tabm t06: objective 0.7326 (+0.0058 vs C4), single OOF 0.6997  {'lr': 0.005, 'wd': 0.0001, 'bs': 128}
+[21:00:31   77.0 min]   tabm t07: objective 0.7213 (-0.0055 vs C4), single OOF 0.6954  {'lr': 0.0005, 'wd': 0.001, 'bs': 512}
+[21:01:56   78.4 min]   tabm t08: objective 0.7299 (+0.0031 vs C4), single OOF 0.7028  {'lr': 0.005, 'wd': 0.0001, 'bs': 256}
+[21:03:48   80.3 min]   tabm t09: objective 0.7230 (-0.0038 vs C4), single OOF 0.7039  {'lr': 0.0005, 'wd': 1e-05, 'bs': 128}
+[21:05:09   81.6 min]   tabm t10: objective 0.7283 (+0.0015 vs C4), single OOF 0.7033  {'lr': 0.003, 'wd': 0.0, 'bs': 512}
+[21:06:36   83.1 min]   tabm t11: objective 0.7286 (+0.0019 vs C4), single OOF 0.7052  {'lr': 0.003, 'wd': 0.001, 'bs': 512}
+[21:08:02   84.5 min]   tabm t12: objective 0.7286 (+0.0019 vs C4), single OOF 0.7052  {'lr': 0.003, 'wd': 0.001, 'bs': 512}
+[21:09:21   85.8 min]   tabm t13: objective 0.7244 (-0.0024 vs C4), single OOF 0.7002  {'lr': 0.001, 'wd': 0.01, 'bs': 128}
+[21:12:11   88.7 min]   tabm t14: objective 0.7207 (-0.0061 vs C4), single OOF 0.6944  {'lr': 0.0005, 'wd': 0.0, 'bs': 512}
+[21:13:17   89.8 min]   tabm t15: objective 0.7288 (+0.0020 vs C4), single OOF 0.7012  {'lr': 0.002, 'wd': 0.01, 'bs': 128}
+[21:13:17   89.8 min]   -> tabm: winner t03 objective 0.7343 (candidate)
+[21:14:50   91.3 min]   moe t00: objective 0.7218 (-0.0050 vs C4), single OOF 0.6909  {'n_experts': 2, 'h1': 256, 'h2': 128, 'lr': 0.0005, 'wd': 0.01, 'bs': 128}
+[21:20:34   97.1 min]   moe t01: objective 0.7278 (+0.0010 vs C4), single OOF 0.7065  {'n_experts': 6, 'h1': 256, 'h2': 128, 'lr': 0.001, 'wd': 0.0001, 'bs': 128}
+[21:25:17  101.8 min]   moe t02: objective 0.7232 (-0.0036 vs C4), single OOF 0.6993  {'n_experts': 6, 'h1': 256, 'h2': 128, 'lr': 0.0005, 'wd': 1e-05, 'bs': 128}
+[21:26:22  102.8 min]   moe t03: objective 0.7236 (-0.0032 vs C4), single OOF 0.6823  {'n_experts': 2, 'h1': 128, 'h2': 64, 'lr': 0.002, 'wd': 0.01, 'bs': 128}
+[21:28:35  105.1 min]   moe t04: objective 0.7255 (-0.0013 vs C4), single OOF 0.6991  {'n_experts': 4, 'h1': 384, 'h2': 192, 'lr': 0.0005, 'wd': 0.001, 'bs': 256}
+[21:30:16  106.8 min]   moe t05: objective 0.7232 (-0.0035 vs C4), single OOF 0.6943  {'n_experts': 3, 'h1': 384, 'h2': 192, 'lr': 0.001, 'wd': 0.001, 'bs': 256}
+[21:32:20  108.8 min]   moe t06: objective 0.7242 (-0.0026 vs C4), single OOF 0.6999  {'n_experts': 4, 'h1': 384, 'h2': 192, 'lr': 0.001, 'wd': 0.0001, 'bs': 256}
+[21:32:50  109.3 min]   moe t07: objective 0.7239 (-0.0029 vs C4), single OOF 0.6641  {'n_experts': 2, 'h1': 128, 'h2': 64, 'lr': 0.0005, 'wd': 0.0001, 'bs': 512}
+[21:34:23  110.9 min]   moe t08: objective 0.7218 (-0.0050 vs C4), single OOF 0.6909  {'n_experts': 2, 'h1': 256, 'h2': 128, 'lr': 0.0005, 'wd': 0.01, 'bs': 128}
+[21:40:32  117.0 min]   moe t09: objective 0.7308 (+0.0040 vs C4), single OOF 0.7111  {'n_experts': 6, 'h1': 384, 'h2': 192, 'lr': 0.001, 'wd': 0.001, 'bs': 128}
+[21:41:28  117.9 min]   moe t10: objective 0.7203 (-0.0065 vs C4), single OOF 0.6825  {'n_experts': 3, 'h1': 128, 'h2': 64, 'lr': 0.0005, 'wd': 0.001, 'bs': 256}
+[21:43:20  119.8 min]   moe t11: objective 0.7267 (-0.0001 vs C4), single OOF 0.6992  {'n_experts': 6, 'h1': 128, 'h2': 64, 'lr': 0.001, 'wd': 0.001, 'bs': 256}
+[21:44:35  121.1 min]   moe t12: objective 0.7239 (-0.0029 vs C4), single OOF 0.6888  {'n_experts': 6, 'h1': 128, 'h2': 64, 'lr': 0.0005, 'wd': 1e-05, 'bs': 512}
+[21:45:32  122.0 min]   moe t13: objective 0.7219 (-0.0049 vs C4), single OOF 0.6880  {'n_experts': 2, 'h1': 256, 'h2': 128, 'lr': 0.0005, 'wd': 1e-05, 'bs': 256}
+[21:46:30  123.0 min]   moe t14: objective 0.7235 (-0.0033 vs C4), single OOF 0.6855  {'n_experts': 3, 'h1': 128, 'h2': 64, 'lr': 0.001, 'wd': 1e-05, 'bs': 256}
+[21:48:54  125.4 min]   moe t15: objective 0.7247 (-0.0021 vs C4), single OOF 0.6926  {'n_experts': 2, 'h1': 384, 'h2': 192, 'lr': 0.0005, 'wd': 0.01, 'bs': 128}
+[21:48:54  125.4 min]   -> moe: winner t09 objective 0.7308 (candidate)
+[21:48:54  125.4 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\tune_search.json
+[21:53:12    0.0 min]   NOTE: search ran with script sha256 cc57faac4c56f4a03c432809ba831366f6dddf1d2e2e71ae404c11f3a88dcf9e; confirm runs 50402672612946b9140b5aa9aa20a569fbb7ad59bd8ed2f4e45363b847a6a4c2
+[21:53:12    0.0 min] === tuning confirm, started 2026-11-27 21:53:12 +0800; script sha256 50402672612946b9140b5aa9aa20a569fbb7ad59bd8ed2f4e45363b847a6a4c2
+[21:53:31    0.3 min]   C4 stack scores [0.7268, 0.7262, 0.7337, 0.7282, 0.7317] mean 0.7293; max |diff| vs round 4 0.00e+00
+[21:53:31    0.3 min] step 2: candidates ['xgb_audio', 'xgb_stack', 'mlp', 'tabm', 'moe']
+[22:38:13   45.0 min]   xgb_audio (t12): [0.729, 0.7315, 0.737, 0.7306, 0.7325] mean 0.7321 (C4 0.7293)
+[22:38:13   45.0 min]   xgb_stack (t04): [0.7277, 0.7254, 0.731, 0.7287, 0.731] mean 0.7287 (C4 0.7293)
+[22:38:13   45.0 min]   mlp (t04): [0.7291, 0.7276, 0.7323, 0.7297, 0.7314] mean 0.7300 (C4 0.7293)
+[22:38:13   45.0 min]   tabm (t03): [0.7343, 0.727, 0.7352, 0.7334, 0.732] mean 0.7324 (C4 0.7293)
+[22:38:13   45.0 min]   moe (t09): [0.7308, 0.7303, 0.7409, 0.7335, 0.7326] mean 0.7336 (C4 0.7293)
+[22:38:27   45.2 min]   passed ['xgb_audio', 'tabm', 'moe']; combination {'members': ['xgb_audio', 'tabm', 'moe'], 'scores': [0.7379256052554446, 0.7372435485936176, 0.7412296705965457, 0.7386369480419335, 0.735665344083538], 'mean': 0.7381402233142158, 'mean_higher': True, 'n_repeats_higher': 5, 'mean_r1_4': 0.7381938778289087, 'mean_r1_4_higher': True, 'passes': True, 'best_single': 'moe', 'not_below_best_single': True, 'adopted': True}; swapped ['xgb_audio', 'tabm', 'moe']
+[22:38:27   45.2 min] step 3: stacker C
+[22:40:44   47.5 min]   C=0.005: [0.7369, 0.7368, 0.74, 0.7385, 0.7334] mean 0.7371
+[22:40:44   47.5 min]   C=0.01: [0.7389, 0.7384, 0.7421, 0.7397, 0.7335] mean 0.7385
+[22:40:44   47.5 min]   C=0.02: [0.7402, 0.7378, 0.7405, 0.7406, 0.735] mean 0.7388
+[22:40:44   47.5 min]   C=0.05: [0.7379, 0.7372, 0.7412, 0.7386, 0.7357] mean 0.7381
+[22:40:44   47.5 min]   C=0.1: [0.7381, 0.7365, 0.739, 0.7375, 0.735] mean 0.7372
+[22:40:44   47.5 min]   C=0.2: [0.736, 0.7362, 0.7381, 0.7348, 0.735] mean 0.7360
+[22:40:44   47.5 min]   C=0.5: [0.7341, 0.7366, 0.7366, 0.7337, 0.7332] mean 0.7348
+[22:40:44   47.5 min]   C=1.0: [0.7329, 0.7364, 0.7359, 0.7329, 0.7331] mean 0.7342
+[22:40:44   47.5 min]   C=2.0: [0.7327, 0.7358, 0.7363, 0.7325, 0.7329] mean 0.7340
+[22:40:44   47.5 min]   passed [0.01]; selected C = 0.01; differs from C4: True
+[22:40:44   47.5 min] step 4: leave-cluster-out gate
+[22:48:23   55.2 min]   LOCO balanced acc: C4 0.6216, tuned 0.6334 -> pass
+[22:48:23   55.2 min] -> selection: C5 = {"is_c4": false, "swaps": {"xgb_audio": {"tid": "t12", "hp": {"max_depth": 8, "learning_rate": 0.03, "subsample": 0.8702556891398492, "colsample_bytree": 0.6463065026977195, "min_child_weight": 8.0, "reg_lambda": 2.0, "reg_alpha": 1.0}}, "tabm": {"tid": "t03", "hp": {"lr": 0.002, "wd": 0.0003, "bs": 128}}, "moe": {"tid": "t09", "hp": {"n_experts": 6, "h1": 384, "h2": 192, "lr": 0.001, "wd": 0.001, "bs": 128}}}, "C": 0.01, "train_cv_scores": [0.7389090955361229, 0.7383542972946188, 0.7420603264161431, 0.7397279073624158, 0.7335375796556972], "train_cv_mean": 0.7385178412529996}
+[22:48:23   55.2 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\tune_selection.json
+[22:48:49    0.0 min] === tuning final, started 2026-11-27 22:48:49 +0800; selection: {'is_c4': False, 'swaps': {'xgb_audio': {'tid': 't12', 'hp': {'max_depth': 8, 'learning_rate': 0.03, 'subsample': 0.8702556891398492, 'colsample_bytree': 0.6463065026977195, 'min_child_weight': 8.0, 'reg_lambda': 2.0, 'reg_alpha': 1.0}}, 'tabm': {'tid': 't03', 'hp': {'lr': 0.002, 'wd': 0.0003, 'bs': 128}}, 'moe': {'tid': 't09', 'hp': {'n_experts': 6, 'h1': 384, 'h2': 192, 'lr': 0.001, 'wd': 0.001, 'bs': 128}}}, 'C': 0.01, 'train_cv_scores': [0.7389090955361229, 0.7383542972946188, 0.7420603264161431, 0.7397279073624158, 0.7335375796556972], 'train_cv_mean': 0.7385178412529996}
+[22:48:52    0.0 min]   C4 held-out probabilities vs analysis_inputs.npz: max |diff| 0.00e+00
+[22:49:01    0.2 min]   C5 train CV scores recomputed from the cache: max |diff| vs the selection 0.00e+00
+[22:49:02    0.2 min] started marker written: tune_final.started; reading valid/test labels
+[22:49:02    0.2 min]   C4 held-out accuracy equals the round-4 record: True
+[22:49:02    0.2 min]   C4: valid 0.6533  test 0.5514  macro-F1 0.5594  CI95 [0.5047, 0.5981]
+[22:49:02    0.2 min]   C5: valid 0.6711  test 0.5421  macro-F1 0.5456  CI95 [0.4953, 0.5888]
+[22:49:02    0.2 min]   McNemar C5 vs C4: {'ref_only_correct': 9, 'new_only_correct': 5, 'p_value': 0.424}
+[22:49:02    0.2 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\tune_results.json and C:\software-dev\Music_Genre_Multiclass_Classification\outputs\tune_summary.md
+[22:49:20    0.0 min] === tuning refit (train+valid -> test), started 2026-11-27 22:49:20 +0800
+[23:35:40   46.3 min]   C5 train+valid refit: {'test_acc': 0.5631, 'test_macro_f1': 0.5664, 'test_ci95': [0.5164, 0.6098]} (C4 refit: {'test_acc': 0.5584, 'test_macro_f1': 0.5634, 'test_ci95': [0.5117, 0.6051]})
+[23:35:40   46.3 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\tune_refit.json
