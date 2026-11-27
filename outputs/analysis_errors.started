@@ -1,0 +1,8 @@
+{
+  "started": "2026-11-27 15:59:27 +0800",
+  "inputs_sha256": "4a49ce371f5c756ac617d94bcb16b79266bd3f97582f41ca183e0b7e704b0091",
+  "prereg": "docs\\preregistration_analysis.md",
+  "prereg_sha256": "505b93b44df88ebc82e72812c4dccca0456e557575a4993779673fa7b8f1c559",
+  "script": "analysis_errors.py",
+  "script_sha256": "2793933c4c089bd6216f34a85819a62528b4678e559c5b986beb136073d870cf"
+}
