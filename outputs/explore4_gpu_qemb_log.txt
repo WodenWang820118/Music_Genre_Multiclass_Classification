@@ -1,0 +1,33 @@
+[   0.0 min] round 4, gpu stage; control = S*+qemb
+[   0.0 min] guard OK: 30 S*+qemb caches + 12 other inputs present
+features: num=171  raw=154  tags=4760  title=8000
+[   0.1 min]   round-3 features ['qemb'] built on cuda (fit on the pool only)
+[   0.1 min]   M5 self-test OK: {'device': 'cuda', 'output_shape': [32, 8], 'grads_finite': True, 'params_moe': 447696, 'params_train_MLP_same_input': 289032, 'train_mlp_swap_ok': True}
+[   0.2 min]     stacker train C r0: n_iter [530, 573, 537, 705, 728]
+[   0.3 min]     stacker train C r1: n_iter [718, 661, 723, 501, 743]
+[   0.3 min]     stacker train C r2: n_iter [518, 518, 500, 679, 722]
+[   0.4 min]     stacker train C r3: n_iter [678, 686, 740, 636, 708]
+[   0.5 min]     stacker train C r4: n_iter [527, 538, 523, 494, 509]
+[   0.5 min] M5: {'base': 'control', 'moe': True, 'gating': ()}
+  moe_r0     OOF bal-acc=0.6987  (137s)
+[   2.9 min]     stacker train M5 r0: n_iter [526, 551, 579, 586, 743]
+  moe_r1     OOF bal-acc=0.6942  (170s)
+[   5.9 min]     stacker train M5 r1: n_iter [784, 766, 786, 560, 751]
+  moe_r2     OOF bal-acc=0.7018  (135s)
+[   8.2 min]     stacker train M5 r2: n_iter [605, 727, 542, 719, 735]
+  moe_r3     OOF bal-acc=0.6983  (145s)
+[  10.8 min]     stacker train M5 r3: n_iter [658, 765, 551, 741, 745]
+  moe_r4     OOF bal-acc=0.6986  (141s)
+[  13.2 min]     stacker train M5 r4: n_iter [559, 539, 548, 507, 531]
+[  13.2 min]   M5: [0.7268, 0.7262, 0.7337, 0.7282, 0.7317] mean=0.7293
+[  13.2 min]   passes {'M1': False, 'M2': False, 'M3': False, 'M4': False, 'M5': True} -> selection before the LOCO gate: M5
+[  13.2 min] C3 under leave-cluster-out (always: shared loco_* caches and outputs/loco_reference.json)
+[  13.5 min]     stacker loco C r0: n_iter [747, 698, 725, 813, 843]
+[  13.5 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\loco_reference.json
+[  13.5 min] leave-cluster-out gate for M5
+  moe_r0     OOF bal-acc=0.6387  (152s)
+[  16.1 min]     stacker loco M5 r0: n_iter [585, 530, 568, 820, 845]
+[  16.1 min]   LOCO balanced acc: {'C': 0.6207617437419711, 'M5': 0.6215710413317139}
+[  16.1 min] -> round-4 selection: M5
+[  16.1 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\explore4_gpu_results_Sstar+qemb.json
+exit=0

@@ -1,0 +1,3463 @@
+{
+  "round": 4,
+  "stage": "cpu",
+  "device": "cpu",
+  "control": "S*",
+  "control_groups": [],
+  "guard": {
+    "control_files": 30,
+    "files_checked": 31
+  },
+  "sanity": {
+    "control_own_loop": [
+      0.7234675919709117,
+      0.7213648893818829,
+      0.7323706625338412,
+      0.7220913717436599,
+      0.7248528498053798
+    ],
+    "control_explore_stack_cv_score": [
+      0.7234675919709117,
+      0.7213648893818829,
+      0.7323706625338412,
+      0.7220913717436599,
+      0.7248528498053798
+    ],
+    "max_abs_diff": 0.0,
+    "sstar_own_loop": [
+      0.7234675919709117,
+      0.7213648893818829,
+      0.7323706625338412,
+      0.7220913717436599,
+      0.7248528498053798
+    ],
+    "sstar_known": [
+      0.7235,
+      0.7214,
+      0.7324,
+      0.7221,
+      0.7249
+    ],
+    "sstar_max_abs_diff_vs_known": 4.7150194620204644e-05
+  },
+  "round3_features_device": null,
+  "round3_device_dependent_groups": [],
+  "config": {
+    "route_features": "num[:, :151]",
+    "k": 3,
+    "min_rows": 200,
+    "xgb": {
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "subsample": 0.8,
+      "colsample_bytree": 0.5,
+      "min_child_weight": 3,
+      "reg_lambda": 2.0,
+      "reg_alpha": 0.0,
+      "device": "cpu",
+      "n_jobs": 8
+    },
+    "expert_early_stopping": "inner StratifiedShuffleSplit(1, test_size=0.15, random_state=0) of the expert's training rows (ShuffleSplit if a class has <2 rows); refit on all of them with best_iteration+1 rounds",
+    "stacker_C": 0.05,
+    "candidates": {
+      "C": {
+        "base": "control",
+        "moe": false,
+        "gating": []
+      },
+      "M1-k1": {
+        "base": "replace_k1",
+        "moe": false,
+        "gating": []
+      },
+      "M2-k1": {
+        "base": "add_k1",
+        "moe": false,
+        "gating": []
+      },
+      "M1": {
+        "base": "replace_k3",
+        "moe": false,
+        "gating": []
+      },
+      "M2": {
+        "base": "add_k3",
+        "moe": false,
+        "gating": []
+      },
+      "M3": {
+        "base": "control",
+        "moe": false,
+        "gating": [
+          "cluster"
+        ]
+      },
+      "M4": {
+        "base": "control",
+        "moe": false,
+        "gating": [
+          "fw"
+        ]
+      },
+      "M5": {
+        "base": "control",
+        "moe": true,
+        "gating": []
+      }
+    }
+  },
+  "repeated_cv": {
+    "C": [
+      0.7234675919709117,
+      0.7213648893818829,
+      0.7323706625338412,
+      0.7220913717436599,
+      0.7248528498053798
+    ],
+    "M1-k1": [
+      0.7235757347492885,
+      0.7249774517046773,
+      0.7294394131061098,
+      0.723044204307393,
+      0.7251261209899346
+    ],
+    "M2-k1": [
+      0.7232806701443543,
+      0.7214752840972773,
+      0.7287974522727548,
+      0.7210573444210383,
+      0.72475291343422
+    ],
+    "M1": [
+      0.7253232376689194,
+      0.7215533900176111,
+      0.7283547718859703,
+      0.7228096377408699,
+      0.7283743819180474
+    ],
+    "M2": [
+      0.7259929622987649,
+      0.7199928152837421,
+      0.7317364464880202,
+      0.7214861926620069,
+      0.7268810962983949
+    ],
+    "M3": [
+      0.717501517956029,
+      0.7144553508607933,
+      0.7234673485864448,
+      0.7175777725644359,
+      0.7244516382790045
+    ],
+    "M4": [
+      0.7145318173564006,
+      0.7124894049314388,
+      0.7201354975535017,
+      0.7133245770864611,
+      0.7172717075246998
+    ]
+  },
+  "means": {
+    "C": 0.7248294730871352,
+    "M1-k1": 0.7252325849714806,
+    "M2-k1": 0.723872732873929,
+    "M1": 0.7252830838462836,
+    "M2": 0.7252179026061858,
+    "M3": 0.7194907256493415,
+    "M4": 0.7155506008905005
+  },
+  "selection_cpu": {
+    "passes": {
+      "M1": false,
+      "M2": false,
+      "M3": false,
+      "M4": false
+    },
+    "passing": [],
+    "best_single": null,
+    "combo": null,
+    "selected": "C"
+  },
+  "diagnostics": {
+    "D1": {
+      "cluster0": {
+        "n": 2361,
+        "oof_bal_acc": {
+          "text_lr": 0.44182004777273526,
+          "xgb_audio": 0.5349120983880171,
+          "mlp_F0": 0.6130005627442936,
+          "xgb_stack_F0": 0.6040974521838798,
+          "tabm": 0.6617058605511876,
+          "tabpfn": 0.6038376339567584
+        },
+        "ranking": [
+          "tabm",
+          "mlp_F0",
+          "xgb_stack_F0",
+          "tabpfn",
+          "xgb_audio",
+          "text_lr"
+        ]
+      },
+      "cluster1": {
+        "n": 2130,
+        "oof_bal_acc": {
+          "text_lr": 0.4445806738365759,
+          "xgb_audio": 0.48244992453630287,
+          "mlp_F0": 0.5797253259708189,
+          "xgb_stack_F0": 0.5748850589149628,
+          "tabm": 0.5817270261243872,
+          "tabpfn": 0.5728594308574411
+        },
+        "ranking": [
+          "tabm",
+          "mlp_F0",
+          "xgb_stack_F0",
+          "tabpfn",
+          "xgb_audio",
+          "text_lr"
+        ]
+      },
+      "cluster2": {
+        "n": 3187,
+        "oof_bal_acc": {
+          "text_lr": 0.455553020990065,
+          "xgb_audio": 0.5278950013003639,
+          "mlp_F0": 0.6089984016818808,
+          "xgb_stack_F0": 0.6219176361675616,
+          "tabm": 0.6328567217285695,
+          "tabpfn": 0.6185913014817194
+        },
+        "ranking": [
+          "tabm",
+          "xgb_stack_F0",
+          "tabpfn",
+          "mlp_F0",
+          "xgb_audio",
+          "text_lr"
+        ]
+      },
+      "lang_spanish": {
+        "n": 606,
+        "oof_bal_acc": {
+          "text_lr": 0.24959624094202906,
+          "xgb_audio": 0.5944192994505494,
+          "mlp_F0": 0.44261834089823227,
+          "xgb_stack_F0": 0.49450691043557893,
+          "tabm": 0.45767356465997777,
+          "tabpfn": 0.43999148202341143
+        },
+        "ranking": [
+          "xgb_audio",
+          "xgb_stack_F0",
+          "tabm",
+          "mlp_F0",
+          "tabpfn",
+          "text_lr"
+        ]
+      },
+      "lang_other": {
+        "n": 7072,
+        "oof_bal_acc": {
+          "text_lr": 0.415246608196994,
+          "xgb_audio": 0.6054983022716849,
+          "mlp_F0": 0.6493107230758172,
+          "xgb_stack_F0": 0.6393127936931275,
+          "tabm": 0.6706008761463969,
+          "tabpfn": 0.641594689782487
+        },
+        "ranking": [
+          "tabm",
+          "mlp_F0",
+          "tabpfn",
+          "xgb_stack_F0",
+          "xgb_audio",
+          "text_lr"
+        ]
+      },
+      "rankings_identical": {
+        "clusters": false,
+        "language": false,
+        "all_groups": false
+      }
+    },
+    "D2": {
+      "C": {
+        "cluster0": 0.6558528141284328,
+        "cluster1": 0.6342607411632138,
+        "cluster2": 0.6682008908045967
+      },
+      "M1-k1": {
+        "cluster0": 0.6578357677373259,
+        "cluster1": 0.6370154144197258,
+        "cluster2": 0.6675365876019937
+      },
+      "M2-k1": {
+        "cluster0": 0.654078459044148,
+        "cluster1": 0.638722614226976,
+        "cluster2": 0.6672484146110553
+      },
+      "M1": {
+        "cluster0": 0.6603167999149714,
+        "cluster1": 0.6295297442418436,
+        "cluster2": 0.6649798779754001
+      },
+      "M2": {
+        "cluster0": 0.6600100769396363,
+        "cluster1": 0.6304427454438606,
+        "cluster2": 0.6662852691579882
+      },
+      "M3": {
+        "cluster0": 0.6610773959707545,
+        "cluster1": 0.6310628481513578,
+        "cluster2": 0.6682262028287836
+      },
+      "M4": {
+        "cluster0": 0.6452949587408393,
+        "cluster1": 0.629954044983071,
+        "cluster2": 0.659592272066412
+      }
+    },
+    "D3": {
+      "whole_train": {
+        "sizes": [
+          2361,
+          2130,
+          3187
+        ],
+        "class_counts": {
+          "cluster0": {
+            "classic pop and rock": 423,
+            "dance and electronica": 255,
+            "folk": 451,
+            "jazz and blues": 74,
+            "metal": 55,
+            "pop": 382,
+            "punk": 153,
+            "soul and reggae": 568
+          },
+          "cluster1": {
+            "classic pop and rock": 214,
+            "dance and electronica": 68,
+            "folk": 116,
+            "jazz and blues": 6,
+            "metal": 1007,
+            "pop": 60,
+            "punk": 635,
+            "soul and reggae": 24
+          },
+          "cluster2": {
+            "classic pop and rock": 992,
+            "dance and electronica": 155,
+            "folk": 1034,
+            "jazz and blues": 223,
+            "metal": 81,
+            "pop": 215,
+            "punk": 149,
+            "soul and reggae": 338
+          }
+        },
+        "nmi_route_vs_genre": 0.18997915460778783
+      },
+      "base_folds": {
+        "min_cluster_train_rows": 1668,
+        "clusters_below_min_rows": 0,
+        "min_jazz_in_a_cluster": 3,
+        "folds": [
+          {
+            "sizes": [
+              1889,
+              2546,
+              1707
+            ],
+            "jazz": [
+              60,
+              177,
+              5
+            ]
+          },
+          {
+            "sizes": [
+              1706,
+              2610,
+              1826
+            ],
+            "jazz": [
+              4,
+              182,
+              56
+            ]
+          },
+          {
+            "sizes": [
+              2525,
+              1916,
+              1701
+            ],
+            "jazz": [
+              174,
+              63,
+              6
+            ]
+          },
+          {
+            "sizes": [
+              1926,
+              1686,
+              2531
+            ],
+            "jazz": [
+              61,
+              4,
+              178
+            ]
+          },
+          {
+            "sizes": [
+              2544,
+              1715,
+              1884
+            ],
+            "jazz": [
+              180,
+              5,
+              57
+            ]
+          },
+          {
+            "sizes": [
+              1912,
+              2555,
+              1675
+            ],
+            "jazz": [
+              60,
+              178,
+              4
+            ]
+          },
+          {
+            "sizes": [
+              2544,
+              1860,
+              1738
+            ],
+            "jazz": [
+              180,
+              57,
+              5
+            ]
+          },
+          {
+            "sizes": [
+              1911,
+              1691,
+              2540
+            ],
+            "jazz": [
+              58,
+              5,
+              180
+            ]
+          },
+          {
+            "sizes": [
+              1873,
+              2561,
+              1709
+            ],
+            "jazz": [
+              64,
+              174,
+              5
+            ]
+          },
+          {
+            "sizes": [
+              1723,
+              1869,
+              2551
+            ],
+            "jazz": [
+              5,
+              57,
+              180
+            ]
+          },
+          {
+            "sizes": [
+              1940,
+              1690,
+              2512
+            ],
+            "jazz": [
+              65,
+              4,
+              173
+            ]
+          },
+          {
+            "sizes": [
+              2550,
+              1728,
+              1864
+            ],
+            "jazz": [
+              179,
+              5,
+              58
+            ]
+          },
+          {
+            "sizes": [
+              2576,
+              1874,
+              1692
+            ],
+            "jazz": [
+              182,
+              55,
+              6
+            ]
+          },
+          {
+            "sizes": [
+              1853,
+              2587,
+              1703
+            ],
+            "jazz": [
+              57,
+              181,
+              5
+            ]
+          },
+          {
+            "sizes": [
+              1709,
+              2547,
+              1887
+            ],
+            "jazz": [
+              4,
+              178,
+              60
+            ]
+          },
+          {
+            "sizes": [
+              2575,
+              1881,
+              1686
+            ],
+            "jazz": [
+              180,
+              59,
+              3
+            ]
+          },
+          {
+            "sizes": [
+              2508,
+              1894,
+              1740
+            ],
+            "jazz": [
+              178,
+              58,
+              6
+            ]
+          },
+          {
+            "sizes": [
+              2547,
+              1888,
+              1707
+            ],
+            "jazz": [
+              175,
+              62,
+              6
+            ]
+          },
+          {
+            "sizes": [
+              2563,
+              1846,
+              1734
+            ],
+            "jazz": [
+              176,
+              61,
+              6
+            ]
+          },
+          {
+            "sizes": [
+              2559,
+              1916,
+              1668
+            ],
+            "jazz": [
+              181,
+              58,
+              3
+            ]
+          },
+          {
+            "sizes": [
+              1709,
+              2571,
+              1862
+            ],
+            "jazz": [
+              3,
+              183,
+              56
+            ]
+          },
+          {
+            "sizes": [
+              1852,
+              2557,
+              1733
+            ],
+            "jazz": [
+              61,
+              175,
+              6
+            ]
+          },
+          {
+            "sizes": [
+              1690,
+              1898,
+              2554
+            ],
+            "jazz": [
+              4,
+              60,
+              179
+            ]
+          },
+          {
+            "sizes": [
+              1907,
+              2527,
+              1709
+            ],
+            "jazz": [
+              61,
+              177,
+              5
+            ]
+          },
+          {
+            "sizes": [
+              1690,
+              2538,
+              1915
+            ],
+            "jazz": [
+              6,
+              177,
+              59
+            ]
+          }
+        ]
+      }
+    },
+    "D4": {
+      "mean_ratio": 0.8362682516456557,
+      "max_ratio": 0.9660552799355182,
+      "fits": [
+        {
+          "deviation_over_shared": [
+            0.8338749219216993,
+            0.8636176732810003,
+            0.8644547997021569
+          ],
+          "train_cluster_sizes": [
+            1726,
+            1872,
+            2544
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.7920535562227745,
+            0.8239264593183591,
+            0.7970150699883274
+          ],
+          "train_cluster_sizes": [
+            2561,
+            1862,
+            1719
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.8089592451133331,
+            0.8592166410282341,
+            0.827519211686433
+          ],
+          "train_cluster_sizes": [
+            1696,
+            2557,
+            1889
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.7984763082509538,
+            0.8660479391711805,
+            0.8417838641180183
+          ],
+          "train_cluster_sizes": [
+            1713,
+            2520,
+            1910
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.7846820803453503,
+            0.8426250653211368,
+            0.8318073823670661
+          ],
+          "train_cluster_sizes": [
+            1710,
+            2550,
+            1883
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.8672635686853403,
+            0.8750480127718598,
+            0.8211189478549287
+          ],
+          "train_cluster_sizes": [
+            1876,
+            2568,
+            1698
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.9145170417633406,
+            0.8309702734079376,
+            0.8353706122191088
+          ],
+          "train_cluster_sizes": [
+            1881,
+            1732,
+            2529
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.84748019221275,
+            0.7605555069373959,
+            0.794610509753656
+          ],
+          "train_cluster_sizes": [
+            1874,
+            2551,
+            1717
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.8253516646143916,
+            0.8726493903385212,
+            0.8288425505098822
+          ],
+          "train_cluster_sizes": [
+            1693,
+            1906,
+            2544
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.8902474476595685,
+            0.9660552799355182,
+            0.8344949590344132
+          ],
+          "train_cluster_sizes": [
+            2565,
+            1881,
+            1697
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.8086314283658025,
+            0.8564407313758702,
+            0.8286496905992642
+          ],
+          "train_cluster_sizes": [
+            1700,
+            2548,
+            1894
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.8658662705835904,
+            0.8137186305357553,
+            0.9091154242524008
+          ],
+          "train_cluster_sizes": [
+            1871,
+            1731,
+            2540
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.8062206184769732,
+            0.8713692994642296,
+            0.8410993969726599
+          ],
+          "train_cluster_sizes": [
+            1713,
+            1868,
+            2561
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.851694850001844,
+            0.8376179772829769,
+            0.7881762361516063
+          ],
+          "train_cluster_sizes": [
+            1883,
+            2558,
+            1702
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.8298753010786316,
+            0.8250914594956668,
+            0.7916420097883976
+          ],
+          "train_cluster_sizes": [
+            2556,
+            1892,
+            1695
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.7861374441576351,
+            0.8793084767489427,
+            0.8340466448794726
+          ],
+          "train_cluster_sizes": [
+            1681,
+            2582,
+            1879
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.7818020034090448,
+            0.8773488951279895,
+            0.9370931195034085
+          ],
+          "train_cluster_sizes": [
+            1702,
+            1883,
+            2557
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.7867169568054893,
+            0.8711642738236935,
+            0.8537415113883277
+          ],
+          "train_cluster_sizes": [
+            1698,
+            2522,
+            1922
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.8698197887905493,
+            0.7907613859149815,
+            0.9498059958687967
+          ],
+          "train_cluster_sizes": [
+            1886,
+            1702,
+            2555
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.7811691686975404,
+            0.8890045419660307,
+            0.8998509352534984
+          ],
+          "train_cluster_sizes": [
+            1729,
+            1870,
+            2544
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.8483045503552251,
+            0.8591940930241152,
+            0.8502950324009365
+          ],
+          "train_cluster_sizes": [
+            1851,
+            1712,
+            2579
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.7868918445171232,
+            0.7842708493982153,
+            0.8068735223213432
+          ],
+          "train_cluster_sizes": [
+            1896,
+            1693,
+            2553
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.7951075715136451,
+            0.8035573556251473,
+            0.8135697521015196
+          ],
+          "train_cluster_sizes": [
+            2598,
+            1725,
+            1819
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.7990367220797078,
+            0.799976020248299,
+            0.8284527549097376
+          ],
+          "train_cluster_sizes": [
+            1924,
+            1699,
+            2520
+          ]
+        },
+        {
+          "deviation_over_shared": [
+            0.8118979638122739,
+            0.80914771454144,
+            0.8099264842797497
+          ],
+          "train_cluster_sizes": [
+            2518,
+            1913,
+            1712
+          ]
+        }
+      ]
+    }
+  },
+  "local_expert_fits": {
+    "train_r4_xgb_localES_k1_r0": [
+      {
+        "label": "train k=1 r0",
+        "first_va_row": 0,
+        "k": 1,
+        "seconds": 33.8,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 474,
+              "es_trained_rounds": 624
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r0",
+        "first_va_row": 8,
+        "k": 1,
+        "seconds": 39.9,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 589,
+              "es_trained_rounds": 739
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r0",
+        "first_va_row": 1,
+        "k": 1,
+        "seconds": 29.9,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 431,
+              "es_trained_rounds": 581
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r0",
+        "first_va_row": 7,
+        "k": 1,
+        "seconds": 39.1,
+        "clusters": [
+          {
+            "n_tr": 6143,
+            "n_va": 1535,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5221,
+              "inner_va": 922,
+              "best_rounds": 546,
+              "es_trained_rounds": 696
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r0",
+        "first_va_row": 4,
+        "k": 1,
+        "seconds": 33.1,
+        "clusters": [
+          {
+            "n_tr": 6143,
+            "n_va": 1535,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5221,
+              "inner_va": 922,
+              "best_rounds": 391,
+              "es_trained_rounds": 541
+            }
+          }
+        ]
+      }
+    ],
+    "train_r4_xgb_localES_k1_r1": [
+      {
+        "label": "train k=1 r1",
+        "first_va_row": 16,
+        "k": 1,
+        "seconds": 36.5,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 477,
+              "es_trained_rounds": 627
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r1",
+        "first_va_row": 3,
+        "k": 1,
+        "seconds": 36.1,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 485,
+              "es_trained_rounds": 635
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r1",
+        "first_va_row": 0,
+        "k": 1,
+        "seconds": 38.2,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 471,
+              "es_trained_rounds": 621
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r1",
+        "first_va_row": 1,
+        "k": 1,
+        "seconds": 45.2,
+        "clusters": [
+          {
+            "n_tr": 6143,
+            "n_va": 1535,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5221,
+              "inner_va": 922,
+              "best_rounds": 482,
+              "es_trained_rounds": 632
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r1",
+        "first_va_row": 2,
+        "k": 1,
+        "seconds": 38.6,
+        "clusters": [
+          {
+            "n_tr": 6143,
+            "n_va": 1535,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5221,
+              "inner_va": 922,
+              "best_rounds": 409,
+              "es_trained_rounds": 559
+            }
+          }
+        ]
+      }
+    ],
+    "train_r4_xgb_localES_k1_r2": [
+      {
+        "label": "train k=1 r2",
+        "first_va_row": 12,
+        "k": 1,
+        "seconds": 40.2,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 398,
+              "es_trained_rounds": 548
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r2",
+        "first_va_row": 1,
+        "k": 1,
+        "seconds": 41.0,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 432,
+              "es_trained_rounds": 582
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r2",
+        "first_va_row": 2,
+        "k": 1,
+        "seconds": 48.2,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 467,
+              "es_trained_rounds": 617
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r2",
+        "first_va_row": 0,
+        "k": 1,
+        "seconds": 57.4,
+        "clusters": [
+          {
+            "n_tr": 6143,
+            "n_va": 1535,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5221,
+              "inner_va": 922,
+              "best_rounds": 533,
+              "es_trained_rounds": 683
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r2",
+        "first_va_row": 9,
+        "k": 1,
+        "seconds": 51.6,
+        "clusters": [
+          {
+            "n_tr": 6143,
+            "n_va": 1535,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5221,
+              "inner_va": 922,
+              "best_rounds": 509,
+              "es_trained_rounds": 659
+            }
+          }
+        ]
+      }
+    ],
+    "train_r4_xgb_localES_k1_r3": [
+      {
+        "label": "train k=1 r3",
+        "first_va_row": 0,
+        "k": 1,
+        "seconds": 34.7,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 447,
+              "es_trained_rounds": 597
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r3",
+        "first_va_row": 5,
+        "k": 1,
+        "seconds": 42.6,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 505,
+              "es_trained_rounds": 655
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r3",
+        "first_va_row": 1,
+        "k": 1,
+        "seconds": 54.7,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 612,
+              "es_trained_rounds": 762
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r3",
+        "first_va_row": 4,
+        "k": 1,
+        "seconds": 59.8,
+        "clusters": [
+          {
+            "n_tr": 6143,
+            "n_va": 1535,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5221,
+              "inner_va": 922,
+              "best_rounds": 565,
+              "es_trained_rounds": 715
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r3",
+        "first_va_row": 3,
+        "k": 1,
+        "seconds": 48.2,
+        "clusters": [
+          {
+            "n_tr": 6143,
+            "n_va": 1535,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5221,
+              "inner_va": 922,
+              "best_rounds": 418,
+              "es_trained_rounds": 568
+            }
+          }
+        ]
+      }
+    ],
+    "train_r4_xgb_localES_k1_r4": [
+      {
+        "label": "train k=1 r4",
+        "first_va_row": 13,
+        "k": 1,
+        "seconds": 54.8,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 465,
+              "es_trained_rounds": 615
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r4",
+        "first_va_row": 4,
+        "k": 1,
+        "seconds": 63.2,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 496,
+              "es_trained_rounds": 646
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r4",
+        "first_va_row": 2,
+        "k": 1,
+        "seconds": 60.1,
+        "clusters": [
+          {
+            "n_tr": 6142,
+            "n_va": 1536,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5220,
+              "inner_va": 922,
+              "best_rounds": 523,
+              "es_trained_rounds": 673
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r4",
+        "first_va_row": 0,
+        "k": 1,
+        "seconds": 36.9,
+        "clusters": [
+          {
+            "n_tr": 6143,
+            "n_va": 1535,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5221,
+              "inner_va": 922,
+              "best_rounds": 418,
+              "es_trained_rounds": 568
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=1 r4",
+        "first_va_row": 5,
+        "k": 1,
+        "seconds": 45.8,
+        "clusters": [
+          {
+            "n_tr": 6143,
+            "n_va": 1535,
+            "n_eval": {
+              "valid": 450,
+              "test": 428
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 5221,
+              "inner_va": 922,
+              "best_rounds": 466,
+              "es_trained_rounds": 616
+            }
+          }
+        ]
+      }
+    ],
+    "train_r4_xgb_localES_k3_r0": [
+      {
+        "label": "train k=3 r0",
+        "first_va_row": 0,
+        "k": 3,
+        "seconds": 52.2,
+        "clusters": [
+          {
+            "n_tr": 1889,
+            "n_va": 475,
+            "n_eval": {
+              "valid": 140,
+              "test": 166
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1605,
+              "inner_va": 284,
+              "best_rounds": 179,
+              "es_trained_rounds": 329
+            }
+          },
+          {
+            "n_tr": 2546,
+            "n_va": 636,
+            "n_eval": {
+              "valid": 205,
+              "test": 197
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2164,
+              "inner_va": 382,
+              "best_rounds": 276,
+              "es_trained_rounds": 426
+            }
+          },
+          {
+            "n_tr": 1707,
+            "n_va": 425,
+            "n_eval": {
+              "valid": 105,
+              "test": 65
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1450,
+              "inner_va": 257,
+              "best_rounds": 116,
+              "es_trained_rounds": 266
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r0",
+        "first_va_row": 8,
+        "k": 3,
+        "seconds": 53.3,
+        "clusters": [
+          {
+            "n_tr": 1706,
+            "n_va": 442,
+            "n_eval": {
+              "valid": 106,
+              "test": 67
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1450,
+              "inner_va": 256,
+              "best_rounds": 101,
+              "es_trained_rounds": 251
+            }
+          },
+          {
+            "n_tr": 2610,
+            "n_va": 614,
+            "n_eval": {
+              "valid": 208,
+              "test": 201
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2218,
+              "inner_va": 392,
+              "best_rounds": 245,
+              "es_trained_rounds": 395
+            }
+          },
+          {
+            "n_tr": 1826,
+            "n_va": 480,
+            "n_eval": {
+              "valid": 136,
+              "test": 160
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1552,
+              "inner_va": 274,
+              "best_rounds": 233,
+              "es_trained_rounds": 383
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r0",
+        "first_va_row": 1,
+        "k": 3,
+        "seconds": 37.5,
+        "clusters": [
+          {
+            "n_tr": 2525,
+            "n_va": 661,
+            "n_eval": {
+              "valid": 205,
+              "test": 198
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2146,
+              "inner_va": 379,
+              "best_rounds": 222,
+              "es_trained_rounds": 372
+            }
+          },
+          {
+            "n_tr": 1916,
+            "n_va": 447,
+            "n_eval": {
+              "valid": 140,
+              "test": 165
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1628,
+              "inner_va": 288,
+              "best_rounds": 276,
+              "es_trained_rounds": 426
+            }
+          },
+          {
+            "n_tr": 1701,
+            "n_va": 428,
+            "n_eval": {
+              "valid": 105,
+              "test": 65
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1445,
+              "inner_va": 256,
+              "best_rounds": 118,
+              "es_trained_rounds": 268
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r0",
+        "first_va_row": 7,
+        "k": 3,
+        "seconds": 44.4,
+        "clusters": [
+          {
+            "n_tr": 1926,
+            "n_va": 488,
+            "n_eval": {
+              "valid": 144,
+              "test": 168
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1637,
+              "inner_va": 289,
+              "best_rounds": 280,
+              "es_trained_rounds": 430
+            }
+          },
+          {
+            "n_tr": 1686,
+            "n_va": 419,
+            "n_eval": {
+              "valid": 102,
+              "test": 64
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1433,
+              "inner_va": 253,
+              "best_rounds": 286,
+              "es_trained_rounds": 436
+            }
+          },
+          {
+            "n_tr": 2531,
+            "n_va": 628,
+            "n_eval": {
+              "valid": 204,
+              "test": 196
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2151,
+              "inner_va": 380,
+              "best_rounds": 260,
+              "es_trained_rounds": 410
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r0",
+        "first_va_row": 4,
+        "k": 3,
+        "seconds": 47.2,
+        "clusters": [
+          {
+            "n_tr": 2544,
+            "n_va": 658,
+            "n_eval": {
+              "valid": 207,
+              "test": 197
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2162,
+              "inner_va": 382,
+              "best_rounds": 238,
+              "es_trained_rounds": 388
+            }
+          },
+          {
+            "n_tr": 1715,
+            "n_va": 418,
+            "n_eval": {
+              "valid": 105,
+              "test": 66
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1457,
+              "inner_va": 258,
+              "best_rounds": 665,
+              "es_trained_rounds": 815
+            }
+          },
+          {
+            "n_tr": 1884,
+            "n_va": 459,
+            "n_eval": {
+              "valid": 138,
+              "test": 165
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1601,
+              "inner_va": 283,
+              "best_rounds": 223,
+              "es_trained_rounds": 373
+            }
+          }
+        ]
+      }
+    ],
+    "train_r4_xgb_localES_k3_r1": [
+      {
+        "label": "train k=3 r1",
+        "first_va_row": 16,
+        "k": 3,
+        "seconds": 38.1,
+        "clusters": [
+          {
+            "n_tr": 1912,
+            "n_va": 461,
+            "n_eval": {
+              "valid": 141,
+              "test": 165
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1625,
+              "inner_va": 287,
+              "best_rounds": 280,
+              "es_trained_rounds": 430
+            }
+          },
+          {
+            "n_tr": 2555,
+            "n_va": 635,
+            "n_eval": {
+              "valid": 206,
+              "test": 198
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2171,
+              "inner_va": 384,
+              "best_rounds": 301,
+              "es_trained_rounds": 451
+            }
+          },
+          {
+            "n_tr": 1675,
+            "n_va": 440,
+            "n_eval": {
+              "valid": 103,
+              "test": 65
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1423,
+              "inner_va": 252,
+              "best_rounds": 95,
+              "es_trained_rounds": 245
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r1",
+        "first_va_row": 3,
+        "k": 3,
+        "seconds": 46.9,
+        "clusters": [
+          {
+            "n_tr": 2544,
+            "n_va": 647,
+            "n_eval": {
+              "valid": 206,
+              "test": 198
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2162,
+              "inner_va": 382,
+              "best_rounds": 277,
+              "es_trained_rounds": 427
+            }
+          },
+          {
+            "n_tr": 1860,
+            "n_va": 467,
+            "n_eval": {
+              "valid": 138,
+              "test": 162
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1581,
+              "inner_va": 279,
+              "best_rounds": 287,
+              "es_trained_rounds": 437
+            }
+          },
+          {
+            "n_tr": 1738,
+            "n_va": 422,
+            "n_eval": {
+              "valid": 106,
+              "test": 68
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1477,
+              "inner_va": 261,
+              "best_rounds": 462,
+              "es_trained_rounds": 612
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r1",
+        "first_va_row": 0,
+        "k": 3,
+        "seconds": 72.3,
+        "clusters": [
+          {
+            "n_tr": 1689,
+            "n_va": 434,
+            "n_eval": {
+              "valid": 105,
+              "test": 65
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1435,
+              "inner_va": 254,
+              "best_rounds": 572,
+              "es_trained_rounds": 722
+            }
+          },
+          {
+            "n_tr": 1914,
+            "n_va": 466,
+            "n_eval": {
+              "valid": 140,
+              "test": 165
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1626,
+              "inner_va": 288,
+              "best_rounds": 495,
+              "es_trained_rounds": 645
+            }
+          },
+          {
+            "n_tr": 2539,
+            "n_va": 636,
+            "n_eval": {
+              "valid": 205,
+              "test": 198
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2158,
+              "inner_va": 381,
+              "best_rounds": 386,
+              "es_trained_rounds": 536
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r1",
+        "first_va_row": 1,
+        "k": 3,
+        "seconds": 39.9,
+        "clusters": [
+          {
+            "n_tr": 1873,
+            "n_va": 474,
+            "n_eval": {
+              "valid": 140,
+              "test": 164
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1592,
+              "inner_va": 281,
+              "best_rounds": 379,
+              "es_trained_rounds": 529
+            }
+          },
+          {
+            "n_tr": 2561,
+            "n_va": 643,
+            "n_eval": {
+              "valid": 205,
+              "test": 199
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2176,
+              "inner_va": 385,
+              "best_rounds": 252,
+              "es_trained_rounds": 402
+            }
+          },
+          {
+            "n_tr": 1709,
+            "n_va": 418,
+            "n_eval": {
+              "valid": 105,
+              "test": 65
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1452,
+              "inner_va": 257,
+              "best_rounds": 127,
+              "es_trained_rounds": 277
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r1",
+        "first_va_row": 2,
+        "k": 3,
+        "seconds": 44.1,
+        "clusters": [
+          {
+            "n_tr": 1723,
+            "n_va": 419,
+            "n_eval": {
+              "valid": 105,
+              "test": 66
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1464,
+              "inner_va": 259,
+              "best_rounds": 397,
+              "es_trained_rounds": 547
+            }
+          },
+          {
+            "n_tr": 1869,
+            "n_va": 487,
+            "n_eval": {
+              "valid": 140,
+              "test": 166
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1588,
+              "inner_va": 281,
+              "best_rounds": 278,
+              "es_trained_rounds": 428
+            }
+          },
+          {
+            "n_tr": 2551,
+            "n_va": 629,
+            "n_eval": {
+              "valid": 205,
+              "test": 196
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2168,
+              "inner_va": 383,
+              "best_rounds": 304,
+              "es_trained_rounds": 454
+            }
+          }
+        ]
+      }
+    ],
+    "train_r4_xgb_localES_k3_r2": [
+      {
+        "label": "train k=3 r2",
+        "first_va_row": 12,
+        "k": 3,
+        "seconds": 48.0,
+        "clusters": [
+          {
+            "n_tr": 1940,
+            "n_va": 477,
+            "n_eval": {
+              "valid": 145,
+              "test": 167
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1649,
+              "inner_va": 291,
+              "best_rounds": 261,
+              "es_trained_rounds": 411
+            }
+          },
+          {
+            "n_tr": 1690,
+            "n_va": 429,
+            "n_eval": {
+              "valid": 103,
+              "test": 66
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1436,
+              "inner_va": 254,
+              "best_rounds": 870,
+              "es_trained_rounds": 1020
+            }
+          },
+          {
+            "n_tr": 2512,
+            "n_va": 630,
+            "n_eval": {
+              "valid": 202,
+              "test": 195
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2135,
+              "inner_va": 377,
+              "best_rounds": 272,
+              "es_trained_rounds": 422
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r2",
+        "first_va_row": 1,
+        "k": 3,
+        "seconds": 39.9,
+        "clusters": [
+          {
+            "n_tr": 2550,
+            "n_va": 648,
+            "n_eval": {
+              "valid": 205,
+              "test": 198
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2167,
+              "inner_va": 383,
+              "best_rounds": 277,
+              "es_trained_rounds": 427
+            }
+          },
+          {
+            "n_tr": 1728,
+            "n_va": 414,
+            "n_eval": {
+              "valid": 105,
+              "test": 66
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1468,
+              "inner_va": 260,
+              "best_rounds": 401,
+              "es_trained_rounds": 551
+            }
+          },
+          {
+            "n_tr": 1864,
+            "n_va": 474,
+            "n_eval": {
+              "valid": 140,
+              "test": 164
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1584,
+              "inner_va": 280,
+              "best_rounds": 199,
+              "es_trained_rounds": 349
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r2",
+        "first_va_row": 2,
+        "k": 3,
+        "seconds": 33.1,
+        "clusters": [
+          {
+            "n_tr": 2576,
+            "n_va": 641,
+            "n_eval": {
+              "valid": 207,
+              "test": 201
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2189,
+              "inner_va": 387,
+              "best_rounds": 239,
+              "es_trained_rounds": 389
+            }
+          },
+          {
+            "n_tr": 1874,
+            "n_va": 447,
+            "n_eval": {
+              "valid": 138,
+              "test": 160
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1592,
+              "inner_va": 282,
+              "best_rounds": 193,
+              "es_trained_rounds": 343
+            }
+          },
+          {
+            "n_tr": 1692,
+            "n_va": 448,
+            "n_eval": {
+              "valid": 105,
+              "test": 67
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1438,
+              "inner_va": 254,
+              "best_rounds": 88,
+              "es_trained_rounds": 238
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r2",
+        "first_va_row": 0,
+        "k": 3,
+        "seconds": 38.6,
+        "clusters": [
+          {
+            "n_tr": 1853,
+            "n_va": 494,
+            "n_eval": {
+              "valid": 138,
+              "test": 164
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1575,
+              "inner_va": 278,
+              "best_rounds": 357,
+              "es_trained_rounds": 507
+            }
+          },
+          {
+            "n_tr": 2587,
+            "n_va": 622,
+            "n_eval": {
+              "valid": 207,
+              "test": 199
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2198,
+              "inner_va": 389,
+              "best_rounds": 243,
+              "es_trained_rounds": 393
+            }
+          },
+          {
+            "n_tr": 1703,
+            "n_va": 419,
+            "n_eval": {
+              "valid": 105,
+              "test": 65
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1447,
+              "inner_va": 256,
+              "best_rounds": 103,
+              "es_trained_rounds": 253
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r2",
+        "first_va_row": 9,
+        "k": 3,
+        "seconds": 38.6,
+        "clusters": [
+          {
+            "n_tr": 1709,
+            "n_va": 421,
+            "n_eval": {
+              "valid": 105,
+              "test": 65
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1452,
+              "inner_va": 257,
+              "best_rounds": 160,
+              "es_trained_rounds": 310
+            }
+          },
+          {
+            "n_tr": 2547,
+            "n_va": 642,
+            "n_eval": {
+              "valid": 205,
+              "test": 198
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2164,
+              "inner_va": 383,
+              "best_rounds": 336,
+              "es_trained_rounds": 486
+            }
+          },
+          {
+            "n_tr": 1887,
+            "n_va": 472,
+            "n_eval": {
+              "valid": 140,
+              "test": 165
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1603,
+              "inner_va": 284,
+              "best_rounds": 271,
+              "es_trained_rounds": 421
+            }
+          }
+        ]
+      }
+    ],
+    "train_r4_xgb_localES_k3_r3": [
+      {
+        "label": "train k=3 r3",
+        "first_va_row": 0,
+        "k": 3,
+        "seconds": 39.1,
+        "clusters": [
+          {
+            "n_tr": 2575,
+            "n_va": 612,
+            "n_eval": {
+              "valid": 205,
+              "test": 198
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2188,
+              "inner_va": 387,
+              "best_rounds": 236,
+              "es_trained_rounds": 386
+            }
+          },
+          {
+            "n_tr": 1881,
+            "n_va": 493,
+            "n_eval": {
+              "valid": 141,
+              "test": 165
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1598,
+              "inner_va": 283,
+              "best_rounds": 289,
+              "es_trained_rounds": 439
+            }
+          },
+          {
+            "n_tr": 1686,
+            "n_va": 431,
+            "n_eval": {
+              "valid": 104,
+              "test": 65
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1433,
+              "inner_va": 253,
+              "best_rounds": 122,
+              "es_trained_rounds": 272
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r3",
+        "first_va_row": 5,
+        "k": 3,
+        "seconds": 41.8,
+        "clusters": [
+          {
+            "n_tr": 2508,
+            "n_va": 662,
+            "n_eval": {
+              "valid": 205,
+              "test": 196
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2131,
+              "inner_va": 377,
+              "best_rounds": 471,
+              "es_trained_rounds": 621
+            }
+          },
+          {
+            "n_tr": 1894,
+            "n_va": 472,
+            "n_eval": {
+              "valid": 140,
+              "test": 166
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1609,
+              "inner_va": 285,
+              "best_rounds": 199,
+              "es_trained_rounds": 349
+            }
+          },
+          {
+            "n_tr": 1740,
+            "n_va": 402,
+            "n_eval": {
+              "valid": 105,
+              "test": 66
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1479,
+              "inner_va": 261,
+              "best_rounds": 132,
+              "es_trained_rounds": 282
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r3",
+        "first_va_row": 1,
+        "k": 3,
+        "seconds": 40.1,
+        "clusters": [
+          {
+            "n_tr": 2547,
+            "n_va": 628,
+            "n_eval": {
+              "valid": 205,
+              "test": 197
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2164,
+              "inner_va": 383,
+              "best_rounds": 375,
+              "es_trained_rounds": 525
+            }
+          },
+          {
+            "n_tr": 1888,
+            "n_va": 469,
+            "n_eval": {
+              "valid": 140,
+              "test": 164
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1604,
+              "inner_va": 284,
+              "best_rounds": 277,
+              "es_trained_rounds": 427
+            }
+          },
+          {
+            "n_tr": 1707,
+            "n_va": 439,
+            "n_eval": {
+              "valid": 105,
+              "test": 67
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1450,
+              "inner_va": 257,
+              "best_rounds": 117,
+              "es_trained_rounds": 267
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r3",
+        "first_va_row": 4,
+        "k": 3,
+        "seconds": 29.8,
+        "clusters": [
+          {
+            "n_tr": 2563,
+            "n_va": 658,
+            "n_eval": {
+              "valid": 207,
+              "test": 199
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2178,
+              "inner_va": 385,
+              "best_rounds": 236,
+              "es_trained_rounds": 386
+            }
+          },
+          {
+            "n_tr": 1846,
+            "n_va": 462,
+            "n_eval": {
+              "valid": 137,
+              "test": 162
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1569,
+              "inner_va": 277,
+              "best_rounds": 130,
+              "es_trained_rounds": 280
+            }
+          },
+          {
+            "n_tr": 1734,
+            "n_va": 415,
+            "n_eval": {
+              "valid": 106,
+              "test": 67
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1473,
+              "inner_va": 261,
+              "best_rounds": 211,
+              "es_trained_rounds": 361
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r3",
+        "first_va_row": 3,
+        "k": 3,
+        "seconds": 33.8,
+        "clusters": [
+          {
+            "n_tr": 1665,
+            "n_va": 445,
+            "n_eval": {
+              "valid": 103,
+              "test": 65
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1415,
+              "inner_va": 250,
+              "best_rounds": 273,
+              "es_trained_rounds": 423
+            }
+          },
+          {
+            "n_tr": 1919,
+            "n_va": 461,
+            "n_eval": {
+              "valid": 142,
+              "test": 166
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1631,
+              "inner_va": 288,
+              "best_rounds": 193,
+              "es_trained_rounds": 343
+            }
+          },
+          {
+            "n_tr": 2559,
+            "n_va": 629,
+            "n_eval": {
+              "valid": 205,
+              "test": 197
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2175,
+              "inner_va": 384,
+              "best_rounds": 255,
+              "es_trained_rounds": 405
+            }
+          }
+        ]
+      }
+    ],
+    "train_r4_xgb_localES_k3_r4": [
+      {
+        "label": "train k=3 r4",
+        "first_va_row": 13,
+        "k": 3,
+        "seconds": 26.6,
+        "clusters": [
+          {
+            "n_tr": 1709,
+            "n_va": 424,
+            "n_eval": {
+              "valid": 105,
+              "test": 65
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1452,
+              "inner_va": 257,
+              "best_rounds": 125,
+              "es_trained_rounds": 275
+            }
+          },
+          {
+            "n_tr": 2571,
+            "n_va": 648,
+            "n_eval": {
+              "valid": 206,
+              "test": 199
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2185,
+              "inner_va": 386,
+              "best_rounds": 184,
+              "es_trained_rounds": 334
+            }
+          },
+          {
+            "n_tr": 1862,
+            "n_va": 464,
+            "n_eval": {
+              "valid": 139,
+              "test": 164
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1582,
+              "inner_va": 280,
+              "best_rounds": 167,
+              "es_trained_rounds": 317
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r4",
+        "first_va_row": 4,
+        "k": 3,
+        "seconds": 37.6,
+        "clusters": [
+          {
+            "n_tr": 1852,
+            "n_va": 482,
+            "n_eval": {
+              "valid": 140,
+              "test": 163
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1574,
+              "inner_va": 278,
+              "best_rounds": 240,
+              "es_trained_rounds": 390
+            }
+          },
+          {
+            "n_tr": 2557,
+            "n_va": 638,
+            "n_eval": {
+              "valid": 205,
+              "test": 197
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2173,
+              "inner_va": 384,
+              "best_rounds": 238,
+              "es_trained_rounds": 388
+            }
+          },
+          {
+            "n_tr": 1733,
+            "n_va": 416,
+            "n_eval": {
+              "valid": 105,
+              "test": 68
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1473,
+              "inner_va": 260,
+              "best_rounds": 258,
+              "es_trained_rounds": 408
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r4",
+        "first_va_row": 2,
+        "k": 3,
+        "seconds": 40.0,
+        "clusters": [
+          {
+            "n_tr": 1690,
+            "n_va": 427,
+            "n_eval": {
+              "valid": 105,
+              "test": 65
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1436,
+              "inner_va": 254,
+              "best_rounds": 224,
+              "es_trained_rounds": 374
+            }
+          },
+          {
+            "n_tr": 1898,
+            "n_va": 474,
+            "n_eval": {
+              "valid": 140,
+              "test": 165
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1613,
+              "inner_va": 285,
+              "best_rounds": 236,
+              "es_trained_rounds": 386
+            }
+          },
+          {
+            "n_tr": 2554,
+            "n_va": 635,
+            "n_eval": {
+              "valid": 205,
+              "test": 198
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2170,
+              "inner_va": 384,
+              "best_rounds": 292,
+              "es_trained_rounds": 442
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r4",
+        "first_va_row": 0,
+        "k": 3,
+        "seconds": 37.3,
+        "clusters": [
+          {
+            "n_tr": 1907,
+            "n_va": 472,
+            "n_eval": {
+              "valid": 141,
+              "test": 167
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1620,
+              "inner_va": 287,
+              "best_rounds": 219,
+              "es_trained_rounds": 369
+            }
+          },
+          {
+            "n_tr": 2527,
+            "n_va": 620,
+            "n_eval": {
+              "valid": 204,
+              "test": 195
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2147,
+              "inner_va": 380,
+              "best_rounds": 279,
+              "es_trained_rounds": 429
+            }
+          },
+          {
+            "n_tr": 1709,
+            "n_va": 443,
+            "n_eval": {
+              "valid": 105,
+              "test": 66
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1452,
+              "inner_va": 257,
+              "best_rounds": 146,
+              "es_trained_rounds": 296
+            }
+          }
+        ]
+      },
+      {
+        "label": "train k=3 r4",
+        "first_va_row": 5,
+        "k": 3,
+        "seconds": 34.7,
+        "clusters": [
+          {
+            "n_tr": 1690,
+            "n_va": 424,
+            "n_eval": {
+              "valid": 104,
+              "test": 65
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1436,
+              "inner_va": 254,
+              "best_rounds": 138,
+              "es_trained_rounds": 288
+            }
+          },
+          {
+            "n_tr": 2538,
+            "n_va": 647,
+            "n_eval": {
+              "valid": 205,
+              "test": 198
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 2157,
+              "inner_va": 381,
+              "best_rounds": 210,
+              "es_trained_rounds": 360
+            }
+          },
+          {
+            "n_tr": 1915,
+            "n_va": 464,
+            "n_eval": {
+              "valid": 141,
+              "test": 165
+            },
+            "missing_classes": [],
+            "served_by": "expert",
+            "fit": {
+              "inner_split": "stratified",
+              "inner_tr": 1627,
+              "inner_va": 288,
+              "best_rounds": 267,
+              "es_trained_rounds": 417
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "stacker_n_iter": [
+    {
+      "label": "train C r0",
+      "n_iter": [
+        559,
+        722,
+        515,
+        518,
+        683
+      ]
+    },
+    {
+      "label": "train C r1",
+      "n_iter": [
+        708,
+        515,
+        494,
+        656,
+        727
+      ]
+    },
+    {
+      "label": "train C r2",
+      "n_iter": [
+        712,
+        547,
+        512,
+        497,
+        565
+      ]
+    },
+    {
+      "label": "train C r3",
+      "n_iter": [
+        551,
+        717,
+        520,
+        725,
+        712
+      ]
+    },
+    {
+      "label": "train C r4",
+      "n_iter": [
+        749,
+        520,
+        514,
+        539,
+        514
+      ]
+    },
+    {
+      "label": "train M1-k1 r0",
+      "n_iter": [
+        499,
+        696,
+        525,
+        536,
+        510
+      ]
+    },
+    {
+      "label": "train M1-k1 r1",
+      "n_iter": [
+        703,
+        528,
+        470,
+        492,
+        489
+      ]
+    },
+    {
+      "label": "train M1-k1 r2",
+      "n_iter": [
+        568,
+        709,
+        657,
+        721,
+        692
+      ]
+    },
+    {
+      "label": "train M1-k1 r3",
+      "n_iter": [
+        532,
+        739,
+        505,
+        708,
+        728
+      ]
+    },
+    {
+      "label": "train M1-k1 r4",
+      "n_iter": [
+        727,
+        508,
+        532,
+        529,
+        514
+      ]
+    },
+    {
+      "label": "train M2-k1 r0",
+      "n_iter": [
+        615,
+        614,
+        609,
+        742,
+        619
+      ]
+    },
+    {
+      "label": "train M2-k1 r1",
+      "n_iter": [
+        712,
+        585,
+        566,
+        765,
+        741
+      ]
+    },
+    {
+      "label": "train M2-k1 r2",
+      "n_iter": [
+        596,
+        610,
+        584,
+        600,
+        763
+      ]
+    },
+    {
+      "label": "train M2-k1 r3",
+      "n_iter": [
+        553,
+        772,
+        618,
+        799,
+        801
+      ]
+    },
+    {
+      "label": "train M2-k1 r4",
+      "n_iter": [
+        797,
+        710,
+        576,
+        642,
+        565
+      ]
+    },
+    {
+      "label": "train M1 r0",
+      "n_iter": [
+        484,
+        662,
+        695,
+        674,
+        623
+      ]
+    },
+    {
+      "label": "train M1 r1",
+      "n_iter": [
+        710,
+        645,
+        695,
+        513,
+        673
+      ]
+    },
+    {
+      "label": "train M1 r2",
+      "n_iter": [
+        703,
+        665,
+        463,
+        451,
+        674
+      ]
+    },
+    {
+      "label": "train M1 r3",
+      "n_iter": [
+        636,
+        675,
+        487,
+        621,
+        680
+      ]
+    },
+    {
+      "label": "train M1 r4",
+      "n_iter": [
+        670,
+        489,
+        594,
+        461,
+        482
+      ]
+    },
+    {
+      "label": "train M2 r0",
+      "n_iter": [
+        539,
+        739,
+        720,
+        798,
+        747
+      ]
+    },
+    {
+      "label": "train M2 r1",
+      "n_iter": [
+        802,
+        544,
+        582,
+        546,
+        562
+      ]
+    },
+    {
+      "label": "train M2 r2",
+      "n_iter": [
+        543,
+        560,
+        531,
+        574,
+        823
+      ]
+    },
+    {
+      "label": "train M2 r3",
+      "n_iter": [
+        516,
+        557,
+        536,
+        801,
+        557
+      ]
+    },
+    {
+      "label": "train M2 r4",
+      "n_iter": [
+        571,
+        574,
+        545,
+        534,
+        531
+      ]
+    },
+    {
+      "label": "train M3 r0",
+      "n_iter": [
+        687,
+        948,
+        732,
+        986,
+        1000
+      ]
+    },
+    {
+      "label": "train M3 r1",
+      "n_iter": [
+        699,
+        697,
+        723,
+        700,
+        697
+      ]
+    },
+    {
+      "label": "train M3 r2",
+      "n_iter": [
+        713,
+        770,
+        700,
+        700,
+        821
+      ]
+    },
+    {
+      "label": "train M3 r3",
+      "n_iter": [
+        718,
+        743,
+        730,
+        772,
+        999
+      ]
+    },
+    {
+      "label": "train M3 r4",
+      "n_iter": [
+        1010,
+        1052,
+        694,
+        714,
+        678
+      ]
+    },
+    {
+      "label": "train M4 r0",
+      "n_iter": [
+        851,
+        773,
+        712,
+        989,
+        1051
+      ]
+    },
+    {
+      "label": "train M4 r1",
+      "n_iter": [
+        791,
+        776,
+        791,
+        803,
+        769
+      ]
+    },
+    {
+      "label": "train M4 r2",
+      "n_iter": [
+        1009,
+        804,
+        743,
+        1023,
+        1047
+      ]
+    },
+    {
+      "label": "train M4 r3",
+      "n_iter": [
+        978,
+        1013,
+        1262,
+        1090,
+        1118
+      ]
+    },
+    {
+      "label": "train M4 r4",
+      "n_iter": [
+        809,
+        702,
+        1003,
+        716,
+        741
+      ]
+    }
+  ],
+  "seconds": {
+    "localES_k1_r0": 175.88,
+    "localES_k1_r1": 194.78,
+    "localES_k1_r2": 238.52,
+    "localES_k1_r3": 240.0,
+    "localES_k1_r4": 260.77,
+    "localES_k3_r0": 234.53,
+    "localES_k3_r1": 241.31,
+    "localES_k3_r2": 198.21,
+    "localES_k3_r3": 184.7,
+    "localES_k3_r4": 176.33
+  }
+}

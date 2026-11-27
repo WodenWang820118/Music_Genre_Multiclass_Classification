@@ -1,0 +1,125 @@
+[   0.0 min] round 4, cpu stage on cpu; control = S*+qemb (provisional unless round 3 agrees)
+[   0.0 min] guard OK: 30 S*+qemb caches + 12 other inputs present
+features: num=171  raw=154  tags=4760  title=8000
+[   0.1 min]   round-3 features ['qemb'] built on cpu (fit on the pool only)
+[   0.1 min]     stacker train C r0: n_iter [530, 573, 537, 705, 728]
+[   0.3 min]     stacker train C r1: n_iter [718, 661, 723, 501, 743]
+[   0.5 min]     stacker train C r2: n_iter [518, 518, 500, 679, 722]
+[   0.6 min]     stacker train C r3: n_iter [678, 686, 740, 636, 708]
+[   0.8 min]     stacker train C r4: n_iter [527, 538, 523, 494, 509]
+[   0.9 min]     stacker train S* r0: n_iter [559, 722, 515, 518, 683]
+[   1.0 min]     stacker train S* r1: n_iter [708, 515, 494, 656, 727]
+[   1.1 min]     stacker train S* r2: n_iter [712, 547, 512, 497, 565]
+[   1.2 min]     stacker train S* r3: n_iter [551, 717, 520, 725, 712]
+[   1.2 min]     stacker train S* r4: n_iter [749, 520, 514, 539, 514]
+[   1.2 min] sanity: own loop  [0.724732, 0.72295, 0.730751, 0.726386, 0.727206]
+[   1.2 min]         explore   [0.724732, 0.72295, 0.730751, 0.726386, 0.727206]  max |diff| = 0
+[   1.2 min]         S* vs known [0.7235, 0.7214, 0.7324, 0.7221, 0.7249]: max |diff| = 4.72e-05
+[   1.2 min] sanity OK
+[   1.2 min] M1-k1: {'base': 'replace_k1', 'moe': False, 'gating': ()}
+[   1.9 min]     train k=1 r0 fold@0: n_tr=[6142] served=['expert'] best rounds=[410] (38s)
+[   2.5 min]     train k=1 r0 fold@8: n_tr=[6142] served=['expert'] best rounds=[482] (38s)
+[   3.1 min]     train k=1 r0 fold@1: n_tr=[6142] served=['expert'] best rounds=[395] (35s)
+[   4.1 min]     train k=1 r0 fold@7: n_tr=[6143] served=['expert'] best rounds=[487] (58s)
+[   4.8 min]     train k=1 r0 fold@4: n_tr=[6143] served=['expert'] best rounds=[370] (46s)
+  localES_k1_r0 OOF bal-acc=0.6705  (215s)
+[   4.9 min]     stacker train M1-k1 r0: n_iter [526, 700, 486, 707, 711]
+[   5.7 min]     train k=1 r1 fold@16: n_tr=[6142] served=['expert'] best rounds=[358] (45s)
+[   6.5 min]     train k=1 r1 fold@3: n_tr=[6142] served=['expert'] best rounds=[450] (53s)
+[   7.4 min]     train k=1 r1 fold@0: n_tr=[6142] served=['expert'] best rounds=[398] (48s)
+[   8.4 min]     train k=1 r1 fold@1: n_tr=[6143] served=['expert'] best rounds=[538] (65s)
+[   9.3 min]     train k=1 r1 fold@2: n_tr=[6143] served=['expert'] best rounds=[402] (49s)
+  localES_k1_r1 OOF bal-acc=0.6658  (261s)
+[   9.3 min]     stacker train M1-k1 r1: n_iter [706, 682, 502, 506, 692]
+[  10.2 min]     train k=1 r2 fold@12: n_tr=[6142] served=['expert'] best rounds=[394] (51s)
+[  11.1 min]     train k=1 r2 fold@1: n_tr=[6142] served=['expert'] best rounds=[449] (55s)
+[  12.1 min]     train k=1 r2 fold@2: n_tr=[6142] served=['expert'] best rounds=[416] (56s)
+[  13.3 min]     train k=1 r2 fold@0: n_tr=[6143] served=['expert'] best rounds=[495] (72s)
+[  14.3 min]     train k=1 r2 fold@9: n_tr=[6143] served=['expert'] best rounds=[380] (60s)
+  localES_k1_r2 OOF bal-acc=0.6669  (294s)
+[  14.4 min]     stacker train M1-k1 r2: n_iter [527, 677, 666, 690, 676]
+[  15.6 min]     train k=1 r3 fold@0: n_tr=[6142] served=['expert'] best rounds=[553] (75s)
+[  16.7 min]     train k=1 r3 fold@5: n_tr=[6142] served=['expert'] best rounds=[441] (63s)
+[  17.8 min]     train k=1 r3 fold@1: n_tr=[6142] served=['expert'] best rounds=[492] (64s)
+[  18.8 min]     train k=1 r3 fold@4: n_tr=[6143] served=['expert'] best rounds=[445] (65s)
+[  20.0 min]     train k=1 r3 fold@3: n_tr=[6143] served=['expert'] best rounds=[385] (68s)
+  localES_k1_r3 OOF bal-acc=0.6651  (335s)
+[  20.1 min]     stacker train M1-k1 r3: n_iter [693, 710, 512, 710, 727]
+[  21.2 min]     train k=1 r4 fold@13: n_tr=[6142] served=['expert'] best rounds=[448] (65s)
+[  22.2 min]     train k=1 r4 fold@4: n_tr=[6142] served=['expert'] best rounds=[427] (59s)
+[  23.0 min]     train k=1 r4 fold@2: n_tr=[6142] served=['expert'] best rounds=[434] (53s)
+[  23.8 min]     train k=1 r4 fold@0: n_tr=[6143] served=['expert'] best rounds=[353] (46s)
+[  24.8 min]     train k=1 r4 fold@5: n_tr=[6143] served=['expert'] best rounds=[460] (57s)
+  localES_k1_r4 OOF bal-acc=0.6717  (279s)
+[  24.8 min]     stacker train M1-k1 r4: n_iter [743, 653, 523, 498, 480]
+[  24.8 min]   M1-k1: [0.7243, 0.7226, 0.7299, 0.7281, 0.7272] mean=0.7264
+[  24.8 min] M2-k1: {'base': 'add_k1', 'moe': False, 'gating': ()}
+[  25.0 min]     stacker train M2-k1 r0: n_iter [761, 624, 581, 867, 786]
+[  25.1 min]     stacker train M2-k1 r1: n_iter [612, 783, 650, 568, 598]
+[  25.2 min]     stacker train M2-k1 r2: n_iter [804, 598, 581, 801, 584]
+[  25.3 min]     stacker train M2-k1 r3: n_iter [593, 835, 777, 784, 821]
+[  25.4 min]     stacker train M2-k1 r4: n_iter [629, 606, 560, 538, 671]
+[  25.4 min]   M2-k1: [0.7241, 0.7215, 0.731, 0.7265, 0.7274] mean=0.7261
+[  25.4 min] M1: {'base': 'replace_k3', 'moe': False, 'gating': ()}
+[  26.9 min]     train k=3 r0 fold@0: n_tr=[1889, 2546, 1707] served=['expert', 'expert', 'expert'] best rounds=[182, 271, 112] (90s)
+[  28.0 min]     train k=3 r0 fold@8: n_tr=[1706, 2610, 1826] served=['expert', 'expert', 'expert'] best rounds=[91, 226, 327] (65s)
+[  29.3 min]     train k=3 r0 fold@1: n_tr=[2525, 1916, 1701] served=['expert', 'expert', 'expert'] best rounds=[233, 258, 94] (76s)
+[  30.4 min]     train k=3 r0 fold@7: n_tr=[1926, 1686, 2531] served=['expert', 'expert', 'expert'] best rounds=[266, 135, 217] (64s)
+[  31.5 min]     train k=3 r0 fold@4: n_tr=[2544, 1715, 1884] served=['expert', 'expert', 'expert'] best rounds=[252, 233, 222] (69s)
+  localES_k3_r0 OOF bal-acc=0.6493  (365s)
+[  31.6 min]     stacker train M1 r0: n_iter [461, 484, 692, 723, 623]
+[  32.9 min]     train k=3 r1 fold@16: n_tr=[1912, 2555, 1675] served=['expert', 'expert', 'expert'] best rounds=[340, 286, 119] (77s)
+[  34.1 min]     train k=3 r1 fold@3: n_tr=[2544, 1860, 1738] served=['expert', 'expert', 'expert'] best rounds=[233, 249, 353] (71s)
+[  35.3 min]     train k=3 r1 fold@0: n_tr=[1911, 1691, 2540] served=['expert', 'expert', 'expert'] best rounds=[288, 176, 293] (70s)
+[  36.3 min]     train k=3 r1 fold@1: n_tr=[1873, 2561, 1709] served=['expert', 'expert', 'expert'] best rounds=[231, 223, 160] (60s)
+[  37.5 min]     train k=3 r1 fold@2: n_tr=[1723, 1869, 2551] served=['expert', 'expert', 'expert'] best rounds=[418, 234, 273] (75s)
+  localES_k3_r1 OOF bal-acc=0.6576  (353s)
+[  37.6 min]     stacker train M1 r1: n_iter [776, 647, 671, 455, 692]
+[  38.6 min]     train k=3 r2 fold@12: n_tr=[1940, 1690, 2512] served=['expert', 'expert', 'expert'] best rounds=[192, 211, 252] (61s)
+[  39.6 min]     train k=3 r2 fold@1: n_tr=[2550, 1728, 1864] served=['expert', 'expert', 'expert'] best rounds=[237, 137, 206] (59s)
+[  40.7 min]     train k=3 r2 fold@2: n_tr=[2576, 1874, 1692] served=['expert', 'expert', 'expert'] best rounds=[252, 262, 108] (63s)
+[  41.8 min]     train k=3 r2 fold@0: n_tr=[1853, 2587, 1703] served=['expert', 'expert', 'expert'] best rounds=[335, 191, 115] (65s)
+[  42.9 min]     train k=3 r2 fold@9: n_tr=[1709, 2547, 1887] served=['expert', 'expert', 'expert'] best rounds=[143, 279, 264] (70s)
+  localES_k3_r2 OOF bal-acc=0.6533  (320s)
+[  43.0 min]     stacker train M1 r2: n_iter [711, 593, 459, 465, 513]
+[  44.5 min]     train k=3 r3 fold@0: n_tr=[2575, 1881, 1686] served=['expert', 'expert', 'expert'] best rounds=[250, 496, 113] (90s)
+[  45.5 min]     train k=3 r3 fold@5: n_tr=[2508, 1894, 1740] served=['expert', 'expert', 'expert'] best rounds=[322, 223, 111] (57s)
+[  46.5 min]     train k=3 r3 fold@1: n_tr=[2547, 1888, 1707] served=['expert', 'expert', 'expert'] best rounds=[337, 244, 123] (58s)
+[  47.2 min]     train k=3 r3 fold@4: n_tr=[2563, 1846, 1734] served=['expert', 'expert', 'expert'] best rounds=[209, 139, 154] (46s)
+[  48.2 min]     train k=3 r3 fold@3: n_tr=[1665, 1919, 2559] served=['expert', 'expert', 'expert'] best rounds=[264, 173, 273] (58s)
+  localES_k3_r3 OOF bal-acc=0.6527  (310s)
+[  48.3 min]     stacker train M1 r3: n_iter [627, 455, 489, 499, 640]
+[  49.2 min]     train k=3 r4 fold@13: n_tr=[1709, 2571, 1862] served=['expert', 'expert', 'expert'] best rounds=[161, 158, 196] (55s)
+[  50.3 min]     train k=3 r4 fold@4: n_tr=[1852, 2557, 1733] served=['expert', 'expert', 'expert'] best rounds=[306, 219, 196] (64s)
+[  51.4 min]     train k=3 r4 fold@2: n_tr=[1690, 1898, 2554] served=['expert', 'expert', 'expert'] best rounds=[185, 352, 256] (70s)
+[  52.6 min]     train k=3 r4 fold@0: n_tr=[1907, 2527, 1709] served=['expert', 'expert', 'expert'] best rounds=[278, 279, 119] (67s)
+[  53.6 min]     train k=3 r4 fold@5: n_tr=[1690, 2538, 1915] served=['expert', 'expert', 'expert'] best rounds=[148, 197, 365] (62s)
+  localES_k3_r4 OOF bal-acc=0.6503  (318s)
+[  53.7 min]     stacker train M1 r4: n_iter [658, 691, 710, 636, 646]
+[  53.7 min]   M1: [0.7253, 0.723, 0.7295, 0.7251, 0.7293] mean=0.7264
+[  53.7 min] M2: {'base': 'add_k3', 'moe': False, 'gating': ()}
+[  53.8 min]     stacker train M2 r0: n_iter [656, 577, 791, 800, 766]
+[  53.9 min]     stacker train M2 r1: n_iter [747, 556, 546, 532, 822]
+[  54.0 min]     stacker train M2 r2: n_iter [736, 560, 546, 637, 539]
+[  54.1 min]     stacker train M2 r3: n_iter [546, 869, 539, 766, 756]
+[  54.2 min]     stacker train M2 r4: n_iter [575, 737, 539, 559, 767]
+[  54.2 min]   M2: [0.7247, 0.7228, 0.7297, 0.7259, 0.7283] mean=0.7263
+[  54.2 min] M3: {'base': 'control', 'moe': False, 'gating': ('cluster',)}
+[  54.5 min]     stacker train M3 r0: n_iter [716, 713, 852, 978, 969]
+[  54.6 min]     stacker train M3 r1: n_iter [918, 677, 683, 678, 698]
+[  54.8 min]     stacker train M3 r2: n_iter [690, 962, 688, 680, 1002]
+[  55.1 min]     stacker train M3 r3: n_iter [726, 1011, 713, 758, 981]
+[  55.3 min]     stacker train M3 r4: n_iter [727, 1010, 687, 684, 682]
+[  55.3 min]   M3: [0.7217, 0.7167, 0.7208, 0.7198, 0.7222] mean=0.7202
+[  55.3 min] M4: {'base': 'control', 'moe': False, 'gating': ('fw',)}
+[  55.5 min]     stacker train M4 r0: n_iter [693, 716, 744, 981, 962]
+[  55.7 min]     stacker train M4 r1: n_iter [1070, 1038, 729, 751, 716]
+[  55.9 min]     stacker train M4 r2: n_iter [1000, 966, 900, 953, 1030]
+[  56.1 min]     stacker train M4 r3: n_iter [985, 1002, 1078, 1008, 999]
+[  56.3 min]     stacker train M4 r4: n_iter [1039, 729, 719, 702, 763]
+[  56.3 min]   M4: [0.711, 0.7107, 0.7218, 0.7198, 0.7161] mean=0.7159
+[  56.3 min] selection (CPU part)
+[  56.3 min]   passes {'M1': False, 'M2': False, 'M3': False, 'M4': False} -> provisional selection: C
+[  56.3 min] diagnostics D1-D4 (not used for selection)
+[  56.3 min]   D1 rankings identical: {'clusters': False, 'language': False, 'all_groups': False}; D3 NMI 0.190; D4 mean deviation/shared 0.8259518057360155
+[  56.3 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\explore4_cpu_results_Sstar+qemb.json

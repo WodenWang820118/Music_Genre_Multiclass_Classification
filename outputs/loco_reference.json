@@ -1,0 +1,12 @@
+{
+  "components": [
+    "text_lr",
+    "xgb_audio",
+    "mlp_r3_qemb",
+    "xgb_stack_r3_qemb",
+    "tabm",
+    "tabpfn"
+  ],
+  "loco_pooled_bal_acc": 0.6207617437419711,
+  "source": "explore4.py gpu"
+}

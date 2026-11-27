@@ -1,0 +1,144 @@
+{
+  "round": 4,
+  "stage": "ablate_m5k1",
+  "amendment": 4,
+  "control": "S*+qemb",
+  "control_groups": [
+    "qemb"
+  ],
+  "repeated_cv": {
+    "M5": [
+      0.7267793020039996,
+      0.7262070041062975,
+      0.7336767281317638,
+      0.7281778508448927,
+      0.7316657202333556
+    ],
+    "M5-K1": [
+      0.7224948351836945,
+      0.7207592815034065,
+      0.7324157937574151,
+      0.7254794061225598,
+      0.72700731779317
+    ]
+  },
+  "means": {
+    "M5": 0.7293013210640619,
+    "M5-K1": 0.7256313268720491
+  },
+  "repeats_M5_higher": 5,
+  "m5_beats_m5k1": true,
+  "verdict_zh": "MoE \u7d50\u69cb\u6709\u8ca2\u737b",
+  "verdict_en": "the MoE structure contributes",
+  "round4_selection_unchanged": "M5",
+  "note": "post-hoc attribution only; M5-K1 is never selectable and gets no held-out evaluation",
+  "stacker_n_iter": [
+    {
+      "label": "train M5 r0",
+      "n_iter": [
+        526,
+        551,
+        579,
+        586,
+        743
+      ]
+    },
+    {
+      "label": "train M5 r1",
+      "n_iter": [
+        784,
+        766,
+        786,
+        560,
+        751
+      ]
+    },
+    {
+      "label": "train M5 r2",
+      "n_iter": [
+        605,
+        727,
+        542,
+        719,
+        735
+      ]
+    },
+    {
+      "label": "train M5 r3",
+      "n_iter": [
+        658,
+        765,
+        551,
+        741,
+        745
+      ]
+    },
+    {
+      "label": "train M5 r4",
+      "n_iter": [
+        559,
+        539,
+        548,
+        507,
+        531
+      ]
+    },
+    {
+      "label": "train M5-K1 r0",
+      "n_iter": [
+        552,
+        589,
+        574,
+        556,
+        763
+      ]
+    },
+    {
+      "label": "train M5-K1 r1",
+      "n_iter": [
+        904,
+        747,
+        805,
+        543,
+        837
+      ]
+    },
+    {
+      "label": "train M5-K1 r2",
+      "n_iter": [
+        761,
+        722,
+        587,
+        739,
+        578
+      ]
+    },
+    {
+      "label": "train M5-K1 r3",
+      "n_iter": [
+        558,
+        772,
+        570,
+        785,
+        791
+      ]
+    },
+    {
+      "label": "train M5-K1 r4",
+      "n_iter": [
+        533,
+        566,
+        566,
+        569,
+        555
+      ]
+    }
+  ],
+  "seconds": {
+    "moeK1_r0": 27.06,
+    "moeK1_r1": 26.69,
+    "moeK1_r2": 27.36,
+    "moeK1_r3": 26.56,
+    "moeK1_r4": 26.78
+  }
+}
