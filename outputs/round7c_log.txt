@@ -1,0 +1,15 @@
+[   0.0 min] round7c: 載入 train 與無標籤 held-out 特徵
+[   0.0 min] features num=171 raw=154 text=12760
+[   0.6 min] round7c: 訓練／讀取 full 的 fg 成員
+[   2.8 min] full: balanced accuracy=0.692832
+[   2.8 min] round7c: 訓練／讀取 drop_t_title 的 fg 成員
+[   2.8 min] features num=171 raw=154 text=4760
+[   2.9 min]   cache r6fg_xgb_audio_a1be3a89c7_r0
+[   4.0 min] drop_t_title: balanced accuracy=0.701479
+[   4.0 min] round7c: 開始五折音訊平滑模擬
+[   7.6 min] 模擬折 1: group fidelity=0.5843, song fidelity=0.2677
+[   7.6 min] 模擬折 2: group fidelity=0.5862, song fidelity=0.2765
+[   7.6 min] 模擬折 3: group fidelity=0.5807, song fidelity=0.2609
+[   7.6 min] 模擬折 4: group fidelity=0.6123, song fidelity=0.2820
+[   7.6 min] 模擬折 5: group fidelity=0.5991, song fidelity=0.2770
+[   7.6 min] round7c 完成：P1 部分支持；不成立：held-out 的增益沒有得到 train 的支持
