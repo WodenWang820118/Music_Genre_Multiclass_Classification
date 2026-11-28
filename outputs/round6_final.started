@@ -1,0 +1,9 @@
+{
+  "started": "2026-11-28 12:56:58 +0800",
+  "script": "round6.py",
+  "script_sha256": "8d0a1be9a086811b333477e3fa1d82b0bd7a1a69cb20785b0ab3986427e071b5",
+  "prereg": "docs/preregistration_round6.md",
+  "prereg_sha256": "293805bd63dce3f0afe5a1147b3c744da32786bead11458ab8a28e044cab5230",
+  "train_sha256": "5ed198fb0ee33ac17e45c909b01d64772a8515e04eb34cb2afba22f81264513e",
+  "valid_sha256": "27c97573ad9b06d87c626be63bd2ebee0630def38c68c6e1c40b94e8a0b87561"
+}

@@ -1,0 +1,239 @@
+{
+  "stage": "valid",
+  "started": "2026-11-28 12:46:15 +0800",
+  "finished": "2026-11-28 12:56:54 +0800",
+  "script": "round6.py",
+  "script_sha256": "8d0a1be9a086811b333477e3fa1d82b0bd7a1a69cb20785b0ab3986427e071b5",
+  "prereg": "docs/preregistration_round6.md",
+  "prereg_sha256": "293805bd63dce3f0afe5a1147b3c744da32786bead11458ab8a28e044cab5230",
+  "started_marker": {
+    "started": "2026-11-28 12:46:15 +0800",
+    "script": "round6.py",
+    "script_sha256": "8d0a1be9a086811b333477e3fa1d82b0bd7a1a69cb20785b0ab3986427e071b5",
+    "prereg": "docs/preregistration_round6.md",
+    "prereg_sha256": "293805bd63dce3f0afe5a1147b3c744da32786bead11458ab8a28e044cab5230",
+    "train_sha256": "5ed198fb0ee33ac17e45c909b01d64772a8515e04eb34cb2afba22f81264513e"
+  },
+  "labels_loaded": [
+    "valid"
+  ],
+  "full_valid_acc": 0.6622222222222223,
+  "candidates": {
+    "drop_a_tmean": {
+      "valid_acc": 0.6777777777777778,
+      "delta": 0.015555555555555545,
+      "full_only_correct": 14,
+      "candidate_only_correct": 21,
+      "p": 0.31050465907901537,
+      "passes_v": false
+    },
+    "drop_a_tvar": {
+      "valid_acc": 0.68,
+      "delta": 0.01777777777777778,
+      "full_only_correct": 9,
+      "candidate_only_correct": 17,
+      "p": 0.16863754391670227,
+      "passes_v": false
+    },
+    "drop_a_spec": {
+      "valid_acc": 0.6733333333333333,
+      "delta": 0.011111111111111072,
+      "full_only_correct": 11,
+      "candidate_only_correct": 16,
+      "p": 0.44206833839416504,
+      "passes_v": false
+    },
+    "drop_a_mfcc": {
+      "valid_acc": 0.6777777777777778,
+      "delta": 0.015555555555555545,
+      "full_only_correct": 19,
+      "candidate_only_correct": 26,
+      "p": 0.3712980344710104,
+      "passes_v": false
+    },
+    "drop_a_chroma": {
+      "valid_acc": 0.6733333333333333,
+      "delta": 0.011111111111111072,
+      "full_only_correct": 10,
+      "candidate_only_correct": 15,
+      "p": 0.42435622215270996,
+      "passes_v": false
+    },
+    "drop_a_csum": {
+      "valid_acc": 0.6733333333333333,
+      "delta": 0.011111111111111072,
+      "full_only_correct": 6,
+      "candidate_only_correct": 11,
+      "p": 0.332305908203125,
+      "passes_v": false
+    },
+    "drop_m_num": {
+      "valid_acc": 0.6911111111111111,
+      "delta": 0.028888888888888853,
+      "full_only_correct": 6,
+      "candidate_only_correct": 19,
+      "p": 0.01463329792022705,
+      "passes_v": true
+    },
+    "drop_m_cat": {
+      "valid_acc": 0.6822222222222222,
+      "delta": 0.019999999999999907,
+      "full_only_correct": 1,
+      "candidate_only_correct": 10,
+      "p": 0.01171875,
+      "passes_v": true
+    },
+    "drop_t_tags": {
+      "valid_acc": 0.6155555555555555,
+      "delta": -0.046666666666666745,
+      "full_only_correct": 41,
+      "candidate_only_correct": 20,
+      "p": 0.009853448195259268,
+      "passes_v": false
+    },
+    "drop_t_title": {
+      "valid_acc": 0.6866666666666666,
+      "delta": 0.02444444444444438,
+      "full_only_correct": 16,
+      "candidate_only_correct": 27,
+      "p": 0.12628947438543037,
+      "passes_v": false
+    },
+    "corr95": {
+      "valid_acc": 0.68,
+      "delta": 0.01777777777777778,
+      "full_only_correct": 2,
+      "candidate_only_correct": 10,
+      "p": 0.03857421875,
+      "passes_v": true
+    },
+    "tags_mindf10": {
+      "valid_acc": 0.6711111111111111,
+      "delta": 0.008888888888888835,
+      "full_only_correct": 3,
+      "candidate_only_correct": 7,
+      "p": 0.34375,
+      "passes_v": false
+    }
+  },
+  "selection_v": {
+    "passing": [
+      "drop_m_num",
+      "drop_m_cat",
+      "corr95"
+    ],
+    "union": {
+      "name": "union_corr95+drop_m_cat+drop_m_num",
+      "acc": 0.6933333333333334,
+      "best_single": "drop_m_num",
+      "adopted": true
+    },
+    "selected": "union_corr95+drop_m_cat+drop_m_num",
+    "reason": "union"
+  },
+  "unions": {
+    "union_corr95+drop_m_cat+drop_m_num": {
+      "spec": {
+        "drop_num": [
+          "vect_26",
+          "vect_43",
+          "vect_44",
+          "vect_45",
+          "vect_46",
+          "vect_47",
+          "vect_48",
+          "vect_49",
+          "vect_50",
+          "vect_51",
+          "vect_52",
+          "vect_53",
+          "vect_55",
+          "vect_57",
+          "vect_74",
+          "vect_75",
+          "vect_76",
+          "vect_77",
+          "vect_78",
+          "vect_79",
+          "vect_80",
+          "vect_81",
+          "vect_82",
+          "vect_83",
+          "vect_84",
+          "vect_105",
+          "vect_107",
+          "vect_108",
+          "vect_110",
+          "vect_111",
+          "vect_112",
+          "vect_114",
+          "vect_115",
+          "vect_136",
+          "vect_137",
+          "vect_139",
+          "vect_140",
+          "vect_141",
+          "vect_142",
+          "vect_144",
+          "vect_145",
+          "vect_146",
+          "vect_148",
+          "duration",
+          "loudness",
+          "tempo"
+        ],
+        "drop_cat": true,
+        "use_tags": true,
+        "use_title": true,
+        "tags_min_df": 2
+      },
+      "stack_scores": [
+        0.7032748045291471,
+        0.7024433905528562,
+        0.7120496617387092,
+        0.7076357217330213,
+        0.7063985531220118
+      ],
+      "stack_mean": 0.7063604263351491,
+      "member_oof_bal_acc": {
+        "text_lr": [
+          0.47402359347261186,
+          0.4709488242861375,
+          0.46526790339067964,
+          0.46572804678308444,
+          0.467462439017425
+        ],
+        "xgb_audio": [
+          0.6016154426329406,
+          0.6101240329425316,
+          0.6094136990975805,
+          0.6033936196240085,
+          0.6123568032420246
+        ],
+        "mlp": [
+          0.6812260225394903,
+          0.6719867321833123,
+          0.6713107575967778,
+          0.6716159679212298,
+          0.6740121932200992
+        ],
+        "xgb_stack": [
+          0.6717199311001834,
+          0.6653873220401971,
+          0.6661282092927755,
+          0.6743574872341557,
+          0.670810987162859
+        ]
+      },
+      "heldout": "r6_heldout_union_corr95+drop_m_cat+drop_m_num.npz",
+      "valid_acc": 0.6933333333333334,
+      "delta_mean": -0.011644443534868265,
+      "wins": 0,
+      "strict_pass": false,
+      "rule_4of5": false
+    }
+  },
+  "union_names": [
+    "union_corr95+drop_m_cat+drop_m_num"
+  ]
+}
