@@ -56,22 +56,24 @@ The full report is [docs/report.md](docs/report.md) (in Traditional Chinese). Th
 | S\*: v1 + TabM + TabPFN | 0.7248 | 68.0% | 53.3% | 55.6% |
 | C3: S\* + Qwen3 embedding features | 0.7264 | 67.3% | 54.4% | 55.4% |
 | C4: C3 + mixture-of-experts MLP | 0.7293 | 65.3% | 55.1% | 55.8% |
-| **C5: C4 after hyper-parameter tuning (final model)** | **0.7385** | 67.1% | 54.2% | 56.3% |
+| C5: C4 after hyper-parameter tuning | 0.7385 | 67.1% | 54.2% | 56.3% |
+| **C6: C5 without the title character n-grams (final model)** | **0.7563** | 69.3% | 54.2% | 55.8% |
 
 How to read the table:
 
 - Train CV is a 5×5 repeated cross-validation on the training split, and it is the only number used to choose between models. v1's value comes from re-running its four base models in that same cross-validation.
-- The test split has 428 songs, so a test accuracy has a 95% confidence interval of about ±4.7 points. None of the differences between the new models on test is statistically significant (McNemar tests).
+- The test split has 428 songs, so a test accuracy has a 95% confidence interval of about ±4.7 points if songs are treated as independent. They are not: the held-out splits contain groups of closely related songs, and resampling whole groups gives about ±9.5 points (finding 7). None of the differences between the new models on test is statistically significant (McNemar tests).
 - The validation numbers are for reference only. Validation and test differ from each other as much as each differs from train, and from the fifth round on the validation labels were also used for training.
 
 ## Findings
 
 1. **The old ceiling comes from distribution shift and single-modality models, not from bugs.** A classifier can tell the three splits apart (AUC 0.81–0.85). The scaler bug, the 150-word truncation, stop-words and the title feature each change little. Combining audio with lyrics is the one step that helps consistently: about 45% on test for one modality, 53–55% for both.
-2. **Better models improve results on data like the training split, and nowhere else.** Train CV rose step by step from 0.718 to 0.739, each step passing a rule fixed in advance. Test accuracy stayed between 53% and 56% with no detectable difference between models.
+2. **Better models improve results on data like the training split, and nowhere else.** Train CV rose step by step from 0.718 to 0.756, each step passing a rule fixed in advance. Test accuracy stayed between 53% and 56% with no detectable difference between models.
 3. **Validation and test each have their own relation between model outputs and genre.** Refitting only the last layer on validation labels raises accuracy inside validation from 65% to 81%, yet gives 53% on test. The same holds the other way round. Class proportions do not explain it. About half of the effect comes from groups of near-duplicate songs inside a split.
 4. **With the labels available, test accuracy cannot be raised much further.** That would need labelled songs from the same source as the test split.
 5. **The model knows when it is unsure.** Answering only the half of the test songs it is most confident about gives 76% accuracy.
-6. **Choosing features is not the bottleneck either.** Round 6 removed one group of features at a time from the v1 stack. The title character n-grams are the only group that hurts: without them train CV rises from 0.718 to 0.729 (in 5 of 5 repeats), and the score with whole audio clusters held out rises by 1.3 points. Test accuracy goes from 55.4% to 54.7%, which is not a significant change. A feature subset chosen with the validation labels, and dropping the group that shifts most between splits, do no better on test. Every other group helps on data like the training split.
+6. **Choosing features is not the bottleneck either.** Round 6 removed one group of features at a time from the v1 stack. The title character n-grams are the only group that hurts: without them train CV rises from 0.718 to 0.729 (in 5 of 5 repeats), and the score with whole audio clusters held out rises by 1.3 points. Test accuracy goes from 55.4% to 54.7%, which is not a significant change. A feature subset chosen with the validation labels, and dropping the group that shifts most between splits, do no better on test. Every other group helps on data like the training split. Applying the same change to the final model gives C6: train CV rises by 1.8 points, the largest single step of the study, and test accuracy is exactly the same as before.
+7. **Validation and test were sampled in groups of related songs, so held-out numbers are noisier than they look.** Without using any label: for 46% of the test songs, the most similar song among all 8,556 is also a test song, although test is only 5% of the data. This is the pattern that sampling whole artists or albums produces, and it is known in music information retrieval as the artist effect. Resampling groups of similar songs gives a 95% interval of 45–64% for the test accuracy of C6. Training the same ensemble on folds that hold out whole clusters of similar-sounding songs did not improve held-out accuracy.
 
 Methods that were tried and not adopted: zero-shot genre guesses from LLMs (Qwen3-4B, Qwen3.5-9B), cluster-distance features, per-cluster expert models, and every adjustment that uses unlabelled target features (class-prior correction, importance weighting, self-training).
 
@@ -103,7 +105,8 @@ The later rounds depend on each other's cached outputs. Section 11 of the report
 | `analysis_errors.py` | Error analysis of the final model before tuning |
 | `round5.py`, `round5_diag.py`, `round5_diag_followup.py` | Round 5: refitting the last layer on validation labels, and the diagnostics |
 | `tune.py` | Hyper-parameter tuning |
-| `round6.py` | Round 6: removing feature groups (feature selection) |
+| `round6.py`, `round6b.py` | Round 6: removing feature groups (feature selection), and the final model without title n-grams |
+| `round7a.py` | Round 7: the artist effect; ensembles trained on grouped folds, and group-level confidence intervals |
 | `docs/` | The report, the pre-registrations and the roadmap |
 | `outputs/` | Results, logs and summaries of every round |
 | `*.ipynb`, `note.md` | The original experiments |
