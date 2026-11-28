@@ -1,0 +1,103 @@
+{
+  "script": "round6b.py",
+  "script_sha256": "ea2bef6014d6a8c74703bbd7b1e8eed637d88fd08c0920fba4447c270750e887",
+  "prereg": "docs/preregistration_round6b.md",
+  "prereg_sha256": "f36282eedb12833ff9fd8d2647be4f36c482440ea6c0a8db66d08000f49f74de",
+  "selected": "N1",
+  "C": 0.01,
+  "swaps": {
+    "xgb_audio": {
+      "tid": "t12",
+      "hp": {
+        "max_depth": 8,
+        "learning_rate": 0.03,
+        "subsample": 0.8702556891398492,
+        "colsample_bytree": 0.6463065026977195,
+        "min_child_weight": 8.0,
+        "reg_lambda": 2.0,
+        "reg_alpha": 1.0
+      }
+    },
+    "tabm": {
+      "tid": "t03",
+      "hp": {
+        "lr": 0.002,
+        "wd": 0.0003,
+        "bs": 128
+      }
+    },
+    "moe": {
+      "tid": "t09",
+      "hp": {
+        "n_experts": 6,
+        "h1": 384,
+        "h2": 192,
+        "lr": 0.001,
+        "wd": 0.001,
+        "bs": 128
+      }
+    }
+  },
+  "results_sha256": "f868e16621191cd243fa571133c9d27a0a0f56bf641530b87108aa9a4d236c3d",
+  "started_marker": {
+    "script": "round6b.py",
+    "script_sha256": "ea2bef6014d6a8c74703bbd7b1e8eed637d88fd08c0920fba4447c270750e887",
+    "prereg": "docs/preregistration_round6b.md",
+    "prereg_sha256": "f36282eedb12833ff9fd8d2647be4f36c482440ea6c0a8db66d08000f49f74de",
+    "selected": "N1",
+    "C": 0.01,
+    "swaps": {
+      "xgb_audio": {
+        "tid": "t12",
+        "hp": {
+          "max_depth": 8,
+          "learning_rate": 0.03,
+          "subsample": 0.8702556891398492,
+          "colsample_bytree": 0.6463065026977195,
+          "min_child_weight": 8.0,
+          "reg_lambda": 2.0,
+          "reg_alpha": 1.0
+        }
+      },
+      "tabm": {
+        "tid": "t03",
+        "hp": {
+          "lr": 0.002,
+          "wd": 0.0003,
+          "bs": 128
+        }
+      },
+      "moe": {
+        "tid": "t09",
+        "hp": {
+          "n_experts": 6,
+          "h1": 384,
+          "h2": 192,
+          "lr": 0.001,
+          "wd": 0.001,
+          "bs": 128
+        }
+      }
+    },
+    "results_sha256": "f868e16621191cd243fa571133c9d27a0a0f56bf641530b87108aa9a4d236c3d",
+    "started": "2026-11-28 17:04:38 +0800"
+  },
+  "finished": "2026-11-28 17:04:38 +0800",
+  "stage": "refit",
+  "train_valid_refit": {
+    "test_acc": 0.5584,
+    "test_macro_f1": 0.5538,
+    "test_ci95": [
+      0.5117,
+      0.6051
+    ]
+  },
+  "c5_refit_recorded": {
+    "test_acc": 0.5631,
+    "test_macro_f1": 0.5664,
+    "test_ci95": [
+      0.5164,
+      0.6098
+    ]
+  }
+}
