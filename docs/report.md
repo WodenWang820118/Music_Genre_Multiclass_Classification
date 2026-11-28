@@ -1,6 +1,6 @@
 # 音樂曲風多類別分類：方法比較研究報告
 
-> 狀態：定稿，2026-11-27；2026-11-28 增補第 6 輪（特徵選擇，§9e）。主路線（第 1–4 輪、第 3 輪 b）、轉導路線、錯誤分析、第 5 輪（用 valid 標籤校正 stacker＋診斷，§9c）、超參數調整（§9d）與第 6 輪皆已完成。
+> 狀態：定稿，2026-11-27；2026-11-28 增補第 6 輪（特徵選擇，§9e）、第 6 輪 b（最終模型改為 C6，§9f）與第 7 輪（歌手效應，§9g）。主路線（第 1–4 輪、第 3 輪 b）、轉導路線、錯誤分析、第 5 輪（用 valid 標籤校正 stacker＋診斷，§9c）、超參數調整（§9d）、第 6 輪、第 6 輪 b 與第 7 輪的 7A 皆已完成。
 
 本報告要回答：舊模型為什麼卡在 test 約 52%？新方法進步了多少？為什麼？（簡答見 §12）
 所有數字都取自 repo 內的檔案，數字或表格後以括號標註來源檔；「工作紀錄」表示只在當時的分析輸出中出現、未另存成檔案的數字。
@@ -23,6 +23,8 @@
   train 上是一大步（+0.9 pt），test 上沒有可偵測的進步：模型調得更好只改善 train 分布，與第 5 輪的結論一致（§9d）。
 - **第 6 輪：特徵選擇不是瓶頸。** 把特徵分成 10 群逐一移除（代理模型 S）：歌名的字元 n-gram 是唯一的拖累，移除後 train CV +1.1 pt（5/5）、LOCO +1.3 pt，但 test −0.7 pt（p = 0.72）。
   用 valid 標籤挑的特徵子集（test −0.9 pt）與移除偏移最大的群（test −1.9 pt）也都沒有進步；沒有任何一群在 valid 與 test 上被確認有害（§9e）。
+- **最終模型更新為 C6 = C5 去掉歌名的字元 n-gram（第 6 輪 b）。** train CV **0.7563**（C5 為 0.7385，+1.8 pt，5/5）、LOCO 0.6557（+2.2 pt），是各輪中最大的一步；test **0.5421**，與 C5 完全相同（只有其中一個答對的各 16 首）；train+valid 重訓 0.5584（C5 為 0.5631）（§9f）。
+- **第 7 輪：valid、test 是成群抽出來的，held-out 的不確定性比先前估計的大一倍。** 不看標籤就能看出：test 有 46% 的歌，最相近的歌也在 test 裡（test 只占全部資料的 5%）。以相近歌曲的群為單位重抽，test 準確率的 95% CI 是 [0.446, 0.637]（約 ±9.5 pt，先前逐首計算為 ±4.7 pt）。但「改用整群留出的折來訓練」並沒有讓 held-out 變好（合併 valid+test：−0.2 pt，CI [−1.7, +1.2]）（§9g）。
 
 ---
 
@@ -52,7 +54,7 @@
 
 ### 3.1 規則
 
-1. **預先登記**：每一輪執行前先寫下候選、比較方式與門檻（第 2 輪：`docs/preregistration.md`，2026-11-26 13:40；第 3 輪：`docs/preregistration_round3.md`，2026-11-26 15:35；第 4 輪：`docs/preregistration_round4.md`，2026-11-27 10:10）。轉導路線、錯誤分析、第 5 輪與其診斷、超參數調整、第 6 輪各有自己的登記文件，列在 §9–§9e 各節開頭。
+1. **預先登記**：每一輪執行前先寫下候選、比較方式與門檻（第 2 輪：`docs/preregistration.md`，2026-11-26 13:40；第 3 輪：`docs/preregistration_round3.md`，2026-11-26 15:35；第 4 輪：`docs/preregistration_round4.md`，2026-11-27 10:10）。轉導路線、錯誤分析、第 5 輪與其診斷、超參數調整、第 6 輪、第 6 輪 b、第 7 輪各有自己的登記文件，列在 §9–§9g 各節開頭。
 2. **只用 train 選擇**：5×5 repeated stratified CV（5 個 repeat × 5 fold）。選擇指標 = LR stacker 在 train OOF 機率上做巢狀 CV 的 balanced accuracy，取 5 個 repeat 的平均。valid／test 不參與任何訓練、調參、挑選或 early stopping（`docs/preregistration.md`）。
 3. **採用門檻**：候選必須「平均較高」**且**「5 個 repeat 中至少 4 個較高」，否則保留較簡單的方案（`explore.py` 的 `beats`）。
 4. **valid／test 在每一輪結束時各評分一次**，而且報告所有預先登記的配置（不只選中的那一個）。
@@ -91,6 +93,9 @@ test 已經**不是**「完全沒看過」的資料。下表列出至今所有�
 | 21 | 超參數調整 | C4 與 C5 的 valid／test、macro-F1、CI、McNemar、逐首 test 預測（`outputs/tune_results.json`）；C5 的 train+valid 重訓 test（`outputs/tune_refit.json`）。搜尋與選擇只用 train。 |
 | 22 | 第 6 輪 `train`／`valid` | 逐群的 adversarial AUC 使用 valid／test 的**特徵**（無標籤）；**valid 標籤用於選擇特徵子集**（路線 V：12 個候選與 1 個聯集的 valid 準確率、McNemar）（`outputs/round6_train.json`、`outputs/round6_valid.json`） |
 | 23 | 第 6 輪 `final` | 14 個配置（代理模型 S）的 test acc／macro-F1／CI、對 `full` 的 McNemar 與 Holm 校正；10 個單群模型的 valid／test 準確率（`outputs/round6_results.json`）。主路線的選擇只用 train。 |
+| 24 | 第 6 輪 b | C5、N1、N2 的 valid／test acc、macro-F1、CI、對 C5 的 McNemar、逐首預測（`outputs/round6b_results.json`）；C6 的 train+valid 重訓 test（`outputs/round6b_refit.json`）。選擇只用 train。 |
+| 25 | 第 7 輪的探索性檢查 | 用 valid／test 的**特徵**（無標籤）計算最近鄰落在哪個 split、鄰居之間 C6 的預測是否相同；由已記錄的數字算出各模型合併 valid+test 的準確率（§9g.1、§9g.3） |
+| 26 | 第 7 輪 7A | C6、C5 各自的隨機折（R1、R5）與分組折（G）集成在 valid／test／合併上的準確率、McNemar、群集 bootstrap CI；14 個單一成員的 held-out 準確率（`outputs/round7a_results.json`）。 |
 
 ---
 
@@ -599,7 +604,102 @@ train+valid 重訓（研究對照，與各輪相同）：C5 的 test 為 **0.563
 - **有特徵選擇的問題，但只在同分布的意義上。** 歌名的字元 n-gram 是拖累：移除後 train CV +1.1 pt、模擬偏移的 LOCO +1.3 pt，都通過預先登記的規則。
 - **它不能提高 test。** 三種選擇依據（train CV、valid 標籤、無標籤的偏移量）選出的特徵子集，在 test 上都是 −0.7 到 −1.9 pt，全部不顯著。沒有任何一群在 valid 與 test 上被確認有害。
 - 所以**瓶頸不在特徵子集**。這與第 5 輪（最後一層）與調參（模型端）的結論相同，只是這次是在輸入端檢驗：在 train 分布上能找到的改進，包括刻意針對偏移挑選的，都帶不到 test。
-- 對最終模型的影響：依登記，主路線選中的「移除 title」要套到 C5 需要另一份登記（C5 的 7 個成員以去掉 title 的特徵重訓、同樣的 CV 規則與 LOCO、held-out 一次），本輪沒有做。依代理模型的結果，預期是 train CV 再提高、test 不變。主路線的最終模型目前仍是 C5。
+- 對最終模型的影響：依登記，主路線選中的「移除 title」要套到 C5 需要另一份登記（C5 的 7 個成員以去掉 title 的特徵重訓、同樣的 CV 規則與 LOCO、held-out 一次），本輪沒有做。依代理模型的結果，預期是 train CV 再提高、test 不變。這一步已在第 6 輪 b 完成，最終模型改為 C6（§9f）。
+
+## 9f. 第 6 輪 b：把「移除 title」套到 C5
+
+預先登記：`docs/preregistration_round6b.md`（2026-11-28 13:57，在任何本輪計算之前）。程式：`round6b.py`（Codex 實作；Gemini 獨立審查：洩漏、title 移除、成員順序與計分無發現，3 項穩健性意見已在執行前修正）。結果：`outputs/round6b_summary.md`。
+依據是第 6 輪登記 §5.4：主路線在代理模型 S 上選中「移除 title」，套到 C5 需另行登記。
+
+- title 進入 C5 有三條路徑：`text` 矩陣中的字元 n-gram（text_lr、mlp、moe 直接使用，tabm 經 SVD-64）；text_lr 的 OOF（xgb_stack、tabpfn）；Qwen3 embedding 中 title 的那一半（mlp、xgb_stack）。
+- 候選：**N1** 只移除字元 n-gram（第 6 輪發現的直接套用）；**N2** 連 title 的 embedding 也移除。C5 的超參數、stacker 的 C = 0.01、成員與切分都不變；xgb_audio 不用文字特徵，沿用快取。
+- 守門：C5 的 5 個 repeat 分數與 LOCO 由快取重建，與紀錄完全相符。
+
+| 模型 | r1 | r2 | r3 | r4 | r5 | train CV 平均 | 高於 C5 | LOCO | valid | test | test 對 C5 的 McNemar |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C5 | 0.7389 | 0.7384 | 0.7421 | 0.7397 | 0.7335 | 0.7385 | — | 0.6334 | 0.6711 | 0.5421 | — |
+| **N1（= C6）** | 0.7582 | 0.7559 | 0.7614 | 0.7570 | 0.7489 | **0.7563** | 5/5 | **0.6557** | 0.6933 | **0.5421** | 16 對 16，p = 1.0 |
+| N2 | 0.7530 | 0.7558 | 0.7587 | 0.7532 | 0.7439 | 0.7529 | 5/5 | 未計分 | 0.6889 | 0.5467 | 16 對 18，p = 0.86 |
+
+（`outputs/round6b_selection.json`、`outputs/round6b_results.json`）
+
+- 兩個候選都通過 CV 規則；依登記選平均較高的 N1，它也通過 LOCO 關卡。**主路線的最終模型改為 C6 = N1。**
+- 各成員的單模型 OOF（5 個 repeat 平均）：mlp 0.682 → 0.710、moe 0.709 → 0.734、tabm 0.709 → 0.716、text_lr 0.469 → 0.478；xgb_stack（0.668 → 0.667）與 tabpfn（0.682 → 0.679）不變。直接吃 8000 維 n-gram 的神經網路成員受益最大。
+- N2 比 N1 低 0.3 pt：title 以 64 維 embedding 的形式進來時略有幫助，拖累模型的是高維的字元 n-gram，不是歌名這項資訊本身。
+- 登記時我預期增益是 +0.3 到 +0.8 pt，實際 +1.8 pt，是各輪中最大的一步。
+- **test 與 C5 完全相同（0.5421）**；valid +2.2 pt（p = 0.16）。train+valid 重訓：C6 的 test 為 0.5584（CI [0.5117, 0.6051]），C5 的重訓為 0.5631（`outputs/round6b_refit.json`）。
+- 結論與各輪一致：train 分布上的改進（這次連模擬偏移的 LOCO 也 +2.2 pt）沒有帶到 test。
+
+## 9g. 第 7 輪：歌手／專輯效應
+
+預先登記：`docs/preregistration_round7.md`（2026-11-28 16:25；登記 7A，7B、7C 為規劃）。程式：`round7a.py`（Codex 實作；Gemini 審查無中高等級發現）。結果：`outputs/round7a_summary.md`。
+起因（使用者，2026-11-28）：尋找特徵工程的相關資料，「說不定有理論上突破的機會」。
+
+### 9g.1 理論與探索性檢查
+
+MIR 文獻的 artist／album effect：同一歌手或專輯的歌同時出現在訓練與評估資料時，曲風準確率被高估（Pampalk 等人的例子：套用 artist filter 後由 71% 降到 27%），而且會偏袒特定方法（Flexer, ISMIR 2007）、扭曲特徵選擇（Vatolkin et al., ISMIR 2015）。
+
+假說：train 內有成群的同歌手歌曲，隨機切分的 CV 量到的是「聽過的歌手」；valid、test 是少數歌手的整群樣本，量到的是「沒聽過的歌手」。
+
+不看 held-out 標籤的檢查（對每首歌，在全部 8556 首中找最相近的一首，看它落在哪個 split）：
+
+| split | 占全部資料 | 最近鄰在同一個 split（音訊+meta） | 歌詞 TF-IDF |
+|---|---|---|---|
+| valid | 5.2% | 39.6%（7.5 倍） | 23.8%（4.5 倍） |
+| test | 5.0% | 45.6%（9.1 倍） | 22.2%（4.4 倍） |
+
+- 若 valid、test 是逐首隨機抽出的，這個比例應接近 5%。它們是成群抽出來的。
+- train 內部：音訊留一法 1-NN 的同曲風比例 0.629（隨機 0.153）；最相近的 5% 配對有 98.4% 同曲風。trackID 沒有結構。
+- 限制：資料沒有歌手欄位，「群 = 歌手或專輯」是推論；曲風標籤是否為歌手層級沒有查證到（原始資料頁面連不上）。音訊後 124 維是 TU Wien 的 MARSYAS timbral 特徵，這一點已查證。
+
+### 9g.2 7A：以整群留出的折訓練，held-out 會不會比較好
+
+LOCO 關卡留下的快取裡，已有以「聲音分 10 群、整群留出」的折訓練的成員對 valid／test 的機率，從未計分。這些成員的 early stopping 與 stacker 都以沒看過的群為準。比較（成員、特徵、超參數相同，只差折的切法）：R1 = 隨機折（單一 repeat）、G = 分組折、R5 = 現行模型（5 個 repeat）。
+主要指標是合併 valid+test（878 首）的準確率差，CI 以擬歌手群為單位重抽（每個 split 內 `KMeans`，valid 75 群、test 71 群）。
+
+| base | R1 | G | G − R1（合併） | 95% CI | valid 的差 | test 的差 |
+|---|---|---|---|---|---|---|
+| C6 | 0.6253 | 0.6230 | −0.2 pt | [−1.7, +1.2] | +0.7 pt | −1.2 pt |
+| C5 | 0.6139 | 0.6082 | −0.6 pt | [−2.5, +1.4] | +1.6 pt | −2.8 pt |
+
+（`outputs/round7a_results.json`；R5 重建後與已記錄的 C6、C5 分數完全相符。）
+
+- **H7a 不成立**：分組折訓練的集成沒有比較好。「隨機 CV 讓模型對沒聽過的歌手訓練過頭、stacker 過度信任會記歌手的成員」這個推論沒有得到支持；依登記不進入分組版本的正式訓練。
+- 限制：只有一組分群，而且 10 群是「聲音區域」，不是歌手。
+
+### 9g.3 held-out 的不確定性被低估了
+
+C6 的準確率，逐首重抽與以群為單位重抽的 95% CI：
+
+| | 準確率 | 逐首 CI | 群集 CI | 寬度比 |
+|---|---|---|---|---|
+| valid | 0.6933 | [0.651, 0.736] | [0.626, 0.755] | 1.5 |
+| test | 0.5421 | [0.495, 0.589] | [0.446, 0.637] | 2.0 |
+| 合併 | 0.6196 | [0.588, 0.652] | [0.561, 0.675] | 1.8 |
+
+- test 的 428 首歌不是 428 個獨立樣本。以群為單位時，test 準確率的 CI 約 ±9.5 pt；本報告先前各處的「±4.7 pt」與 McNemar 的 p 值都以歌曲獨立為前提，是偏樂觀的。
+- 這強化而不是改變先前的結論：各方案在 test 上的差異（最大約 2 pt）遠小於可偵測的幅度。
+- valid（0.69）與 test（0.54）相差 15 pt，以加寬後的 CI 估計約為 2.5 個標準誤：兩者的差距**不能**全部歸因於抽到哪些歌手，仍有真實差異。
+
+各模型合併 valid+test 的準確率（由已記錄的數字算出，878 首）：
+
+| 模型 | train CV | LOCO | valid | test | 合併 |
+|---|---|---|---|---|---|
+| S | 0.7180 | 0.6255 | 0.6622 | 0.5537 | 0.609 |
+| S\* | 0.7248 | 0.6173 | 0.6800 | 0.5327 | 0.608 |
+| C3 | 0.7264 | 0.6208 | 0.6733 | 0.5444 | 0.610 |
+| C4 | 0.7293 | 0.6216 | 0.6533 | 0.5514 | 0.604 |
+| C5 | 0.7385 | 0.6334 | 0.6711 | 0.5421 | 0.608 |
+| S 去掉 title | 0.7290 | 0.6380 | 0.6867 | 0.5467 | 0.618 |
+| C6 | 0.7563 | 0.6557 | 0.6933 | 0.5421 | 0.620 |
+
+從 S 到 C5，train CV +2.1 pt，合併 held-out 持平在 0.604–0.610；只有移除 title 的兩個模型高約 1 pt（在 ±5.7 pt 的群集 CI 之內，不能宣稱進步）。
+
+### 9g.4 結論
+
+- **成立的部分**：valid、test 內部有成群的相近歌曲（不看標籤即可確認）；held-out 準確率的不確定性約為先前估計的 1.5–2 倍。
+- **不成立的部分**：改用整群留出的折訓練（early stopping 與 stacker）不能提高 held-out。
+- **未檢驗**：以細粒度的擬歌手群做分組 CV（7C）；在目標集合上讓相近的歌共享預測（7B，轉導）。不看標籤的估算：test 有 38% 的歌在 test 內有很近的鄰居，其中 29% 與鄰居的預測不同，即約 11% 的 test 歌曲（valid 約 5%）有被修正的空間。
 
 ## 10. 限制與未來方向
 
@@ -619,13 +719,14 @@ train+valid 重訓（研究對照，與各輪相同）：C5 的 test 為 **0.563
 - 以聲音分群模擬的偏移（LOCO）不能代表 test 的偏移：調參後 LOCO 進步 1.2 pt，test 沒有進步（§9d）。
 - 調參搜尋的雜訊與預期的進步同一量級（同一組設定重跑可差 0.002）；通過的三個成員都經過另外 4 個 repeat 的確認，但 stacker C 的選擇（0.01 對 0.05，差 0.04 pt）證據力有限（§9d）。
 - 第 6 輪的特徵選擇是在代理模型 S 上做的，沒有在 C5 上重做；只做了群層級的移除與 2 個不看標籤的細粒度配置，沒有做逐欄的有監督選擇（需要在每一折內選，成本高）（§9e）。
+- held-out 的 CI 與 McNemar 檢定（§5、§8–§9f）都以歌曲獨立為前提；valid、test 內有成群的相近歌曲，實際的不確定性約為 1.5–2 倍（§9g.3）。先前各節的數字沒有回頭改。
 - 只有一個資料集（衍生自 Million Song Dataset，`README.md`）。
 
 **未來方向**
 
 - 第 5 輪已確認各 split 的「輸出 → 曲風」對應不同（§9c），但還分不開「標註或取樣來源不同」與「共變量偏移加上表示遺失資訊」；可以查資料來源（Million Song Dataset 的曲風標註方式、各 split 的抽樣方式）來回答。
 - 驗證 Qwen3.5-9B 在 LOCO 上的優勢（§8.1）。
-- 把「移除 title」套到 C5（需另行登記）：預期 train CV 再提高、test 不變（§9e.4）。
+- 第 7 輪尚未執行的部分：7B（在目標集合上的集體推論，轉導）與 7C（細粒度擬歌手群的分組 CV，以及在它之下重做特徵群選擇）（`docs/preregistration_round7.md` §3）。
 - 第 6 輪事後看到的假說：移除 `a_tvar` 在 valid（+1.8 pt）與 test（+1.9 pt）方向一致，但都不顯著、train CV 是 −1.2 pt；需要新的資料才能檢驗（§9e.3）。
 - 若要可信地比較方法，需要一份新的、未看過的有標籤 test split（目前沒有；現有 test 已被看過多次）。
 
@@ -654,6 +755,8 @@ CUDA_VISIBLE_DEVICES=-1 uv run --group explore python -B round5_diag.py validate
 CUDA_VISIBLE_DEVICES=-1 uv run --group explore python -B round5_diag_followup.py selftest|run             # 診斷的事後補充檢查
 uv run --group explore python -B tune.py search|confirm|final|refit                                       # 超參數調整（selftest 與 final 可用 CPU）
 uv run --group explore python -B round6.py selftest|train|valid|final                                     # 第 6 輪：特徵選擇（train 約 135 分鐘，GPU）
+uv run --group explore python -B round6b.py selftest|check|cv|final|refit                                 # 第 6 輪 b：C5 去掉 title（cv 約 100 分鐘、refit 約 70 分鐘，GPU）
+uv run python -I -B round7a.py selftest|run                                                               # 第 7 輪 7A：只讀快取，CPU，約 10 秒
 ```
 
 每個 held-out 步驟都有「已開始」標記，只能執行一次。GPU 排程與運作規則見 `docs/roadmap.md`。
@@ -672,7 +775,8 @@ scaler、截斷、stop-words、title 的影響都小且方向不一致；單模�
 
 **Q2：新方法進步多少？**
 - 同分布（train 5×5 CV）：0.7180 → 0.7293（C4）→ **0.7385**（調參後的 C5），每一步都通過預先登記的規則（§5、§8、§9d）。
-- held-out：test 由舊最佳 52% 到 C4 的 **0.5514**（train+valid 重訓 0.5584）、C5 的 **0.5421**（重訓 0.5631），名目 +2 到 +4 pt；但 test n=428 的 95% CI 約 ±4.7 pt，所有新方案之間的 McNemar 皆不顯著，舊模型也沒有逐首預測可做配對檢定 → **在 test 上是不顯著的進步**。調參讓 train 再高 0.9 pt；test 上 train-only 版本略低、重訓版本略高，兩者都在雜訊範圍內。
+- 同分布的最後一步：移除歌名的字元 n-gram 後 C6 為 **0.7563**（§9f）。
+- held-out：test 由舊最佳 52% 到 C4 的 **0.5514**（train+valid 重訓 0.5584）、C5 的 **0.5421**（重訓 0.5631）、C6 的 **0.5421**（重訓 0.5584），名目 +2 到 +4 pt；但 test n=428 的 95% CI 約 ±4.7 pt，所有新方案之間的 McNemar 皆不顯著，舊模型也沒有逐首預測可做配對檢定 → **在 test 上是不顯著的進步**。調參讓 train 再高 0.9 pt；test 上 train-only 版本略低、重訓版本略高，兩者都在雜訊範圍內。
 
 **Q3：為什麼進步帶不到 test？**
 - CV 約 0.73 與 test 約 0.55 的 17 pt 落差中，類別比例只占約 −0.8 pt，其餘都在類別先驗以外（§9b A3）。
@@ -680,6 +784,7 @@ scaler、截斷、stop-words、title 的影響都小且方向不一致；單模�
 - 這也說明：模型端的改進（更多模型、LLM、embedding、MoE）只改善同分布表現；假設 P(y|x) 不變的轉導方法（先驗校正、重要性加權、self-training）全部沒有通過（§9）。
 - 第 5 輪直接檢驗了這一點：用 valid 標籤重新擬合最後一層，valid 內部 0.6533 → 0.8129，但 test 0.5514 → 0.5304（不顯著）。valid 與 test 各有自己的「輸出 → 曲風」對應，彼此不通用，也不能由類別比例解釋；這個優勢約有一半來自 split 內成群的相近歌曲（§9c）。**要明顯提高 test，需要與 test 同來源的有標籤資料；現有資料做不到。**
 - 第 6 輪從輸入端檢驗了同一件事：移除歌名特徵讓 train CV +1.1 pt、LOCO +1.3 pt，test −0.7 pt；用 valid 標籤或偏移量挑的特徵子集在 test 上也沒有進步（§9e）。**特徵子集不是瓶頸。**
+- 第 7 輪補上統計面的原因：valid、test 是成群抽出來的，test 準確率的 95% CI 其實約 ±9.5 pt（§9g.3）。這些方法之間 1–2 pt 的差異，在這份 test 上本來就不可能被偵測到。
 - 實用面：依模型信心只回答最有把握的 50%，test 準確率 0.76（§9b）。
 
 ## 13. 參考文獻（本研究實際查證過的來源）
@@ -695,5 +800,6 @@ scaler、截斷、stop-words、title 的影響都小且方向不一致；單模�
 - CBST self-training：Zou et al., ECCV 2018；漸進偏移理論：Kumar et al., 2020, https://arxiv.org/abs/2002.11361
 - SMOTE 與強分類器：Elor & Averbuch-Elor, 2022, https://arxiv.org/abs/2201.08528（批評：https://arxiv.org/abs/2402.03819）
 - FAISS e-means：Meta FAIR, https://arxiv.org/abs/2611.09501
+- 歌手／專輯效應（第 7 輪）：Flexer, ISMIR 2007, https://archives.ismir.net/ismir2007/paper/000341.pdf；Flexer & Schnitzer, Computer Music Journal 2010, https://muse.jhu.edu/article/393608；Vatolkin et al., ISMIR 2015, https://www.ismir2015.uma.es/articles/202_Paper.pdf；MSD 特徵集（MARSYAS timbral 124 維）：https://www.ifs.tuwien.ac.at/mir/msd/download.html
 - 特徵選擇與偏移（第 6 輪）：adversarial validation，Pan et al., AdKDD 2020, https://arxiv.org/abs/2004.03045；DataFix，Barrabés et al., NeurIPS 2023, https://arxiv.org/abs/2312.04546；不變特徵，Magliacane et al., NeurIPS 2018, https://arxiv.org/abs/1707.06422；因果特徵不較能泛化，Nastl & Hardt, NeurIPS 2024, https://arxiv.org/abs/2402.09891；表格深度學習的特徵選擇基準，Cherepanova et al., NeurIPS 2023, https://arxiv.org/abs/2311.05877；領域泛化的模型選擇，Gulrajani & Lopez-Paz, ICLR 2021, https://arxiv.org/abs/2007.01434
 - 其餘轉導路線文獻見 `docs/preregistration_transductive.md` §5.11。
