@@ -70,6 +70,43 @@ C5 的 R1：`train_text_lr`、`train_hp_xgb_audio_t12`、`train_mlp_r3_qemb`、`
 - 不訓練任何模型；不寫入 `outputs/cache/`。只需 CPU。
 - 輸出：`outputs/round7a_results.json`、`outputs/round7a_summary.md`、`outputs/round7a_log.txt`；記錄本登記與程式的 sha256。
 
+## 修訂 1（2026-11-28 17:08）：7A 的結果與 7B 的登記
+
+**7A 已執行**（`outputs/round7a_summary.md`；本文件修訂前的 sha256 `c8e24308…3de99f97`）：H7a 不成立（合併 valid+test 的 G − R1：C6 −0.2 pt，群集 CI [−1.7, +1.2]；C5 −0.6 pt）。群集 bootstrap 的 CI 寬度是逐首的 1.5–2.0 倍。依 §2.4，不進行分組版本的正式訓練（7C 的 b 項取消）。
+
+**7B 登記前新增的已看資訊**：7A 的全部結果；不看標籤的估算（`scratchpad/smooth_room.py`，用 C6 的 held-out 預測與特徵）：split 內最近鄰比 train 留一法 1-NN 距離的中位數（7.01）還近的歌，valid 30%、test 38%；其中與該鄰居預測相同的比例 valid 85%、test 71%。**尚未看過**：任何平滑後的預測或其分數（train 或 held-out）。
+
+### 7B：目標集合上的集體推論（轉導路線；不用 held-out 標籤做選擇）
+
+**方法**（label propagation，Zhou et al. 2004）。目標集合 T 的 stacker 機率為 P（n×8）。
+
+- 親和矩陣（只在 T 內部）：每首歌取 T 內最近的 k 首（不含自己），`w_ij = exp(−d_ij² / σ²)`，再取 `W = max(W, Wᵀ)`。
+  - 音訊空間：音訊+meta 151 欄經 train 擬合的 QuantileTransformer，歐氏距離；`σ = c × d0`，d0 = train 內留一法 1-NN 距離的中位數。
+  - 歌詞空間：tags 的 TF-IDF（train 擬合，同 `train.py`），cosine 距離；`σ = c × d0`，d0 同樣以 train 的留一法 1-NN cosine 距離中位數定義。
+  - 兩者合併：兩個 W 的平均。
+  - σ 用 train 定出的絕對尺度：目標集合較稀疏時，遠的鄰居權重自然趨近 0。
+- `S = D^{-1/2} W D^{-1/2}`；`F = (1 − α)(I − αS)^{-1} P`；預測 = argmax F。沒有鄰居的歌預測不變。
+- 格點（36 組）：空間 ∈ {音訊, 歌詞, 合併} × k ∈ {5, 10} × c ∈ {0.5, 1.0} × α ∈ {0.5, 0.8, 0.95}。
+
+**選擇（只用 train）**。以 C6 的分組折（LOCO，`ntloco_*` 快取）模擬：stacker 以 `GroupKFold(5)`（同一組聲音分群）做巢狀預測，得到每首 train 歌的 OOF 機率；5 個留出折各自當成一個目標集合，在折內平滑。
+
+- 守門：未平滑的巢狀預測須重現 C6 的 LOCO 分數 0.6557300775（容差 1e-9）。
+- 指標：全部 7678 首的 balanced accuracy（平滑後 − 未平滑），以及 5 個折各自的 accuracy。
+- 取 balanced accuracy 增益最大的一組（相同時依格點順序取先者）。**採用** = 增益 ≥ +0.5 pt **且** 至少 4/5 個折的 accuracy 較高；否則結論為「train 模擬下沒有通過的設定」。
+- 限制（先寫下）：LOCO 折是整片聲音區域，折內鄰居很密；真實的 valid／test 是稀疏樣本加上成群的相近歌曲。模擬偏樂觀，所以另外固定一組事前的預設值。
+
+**held-out（各計分一次，`outputs/round7b.started`）**。對 valid、test 各自在 split 內平滑 C6 的機率：
+
+- 「選中」的設定（若有採用）；
+- **事前預設值**（探索用，不論選擇結果都報告）：音訊、k = 10、c = 1.0、α = 0.8。
+- 指標同 7A：合併 valid+test 的準確率差（平滑 − C6）、群集 bootstrap 的 95% CI（同 7A 的擬歌手群）、exact McNemar；分別報告 valid、test。
+- 判定（對「選中」的設定；沒有採用時對預設值，並標示為探索性）：「成立」= 合併 Δ > 0 且群集 CI 下界 > 0；「方向一致」= valid 與 test 的 Δ 都 > 0 但 CI 含 0；其餘不成立。
+- 預期：train 模擬 +0.5 到 +2 pt；held-out 合併 +0.5 到 +1.5 pt，CI 很可能含 0。
+
+**定位**：轉導路線（使用目標集合的特徵，不用標籤），與主路線分開報告，不改變主路線的最終模型 C6。
+
+程式 `round7b.py`：`selftest`、`select`（只用 train；寫 `outputs/round7b_selection.json`）、`final`（一次性）。不訓練模型、不寫入快取、不需 GPU。
+
 ## 3. 規劃（執行前以修訂登記）
 
 - **7B：目標集合上的集體推論（轉導，不用標籤）。** valid／test 內部有成群的相近歌曲，預測不應逐首獨立。做法：在目標集合的 kNN 相似圖上平滑 stacker 機率（label propagation，Zhou et al. 2004）；平滑強度與 k 由 train 的分組折模擬決定（留出的折當成目標集合），再對 valid、test 各計分一次。屬於轉導路線，與主路線分開報告。
