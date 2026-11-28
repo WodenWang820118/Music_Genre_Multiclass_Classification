@@ -1,0 +1,4 @@
+[   0.0 min] loading caches and label-free clusters
+[   0.1 min] label-free dry run passed
+[   0.1 min] marker written; loading held-out labels
+[   0.1 min] complete
