@@ -1,0 +1,124 @@
+{
+  "prereg_sha256": "feec9510ada34c37e84b761778d1fe40c5dbd4ad60aa09532120f3e25c59454c",
+  "script_sha256": "0417fcf0f9f1da53fd4fdaa811f49ba2174861c19c119b24c8ea8ad344e20733",
+  "matcher_sha256": "41ac75be0dab5ad4339aac1d28c6d593fe029374aa5ce9c755fb29473b054b98",
+  "timestamp": "2026-11-28T11:52:26.688652+00:00",
+  "stage": "round9_final",
+  "facts": {
+    "prereg_sha256": "feec9510ada34c37e84b761778d1fe40c5dbd4ad60aa09532120f3e25c59454c",
+    "script_sha256": "0417fcf0f9f1da53fd4fdaa811f49ba2174861c19c119b24c8ea8ad344e20733",
+    "matcher_sha256": "41ac75be0dab5ad4339aac1d28c6d593fe029374aa5ce9c755fb29473b054b98",
+    "timestamp": "2026-11-28T11:52:05.823583+00:00",
+    "splits": {
+      "train": {
+        "songs": 7678,
+        "matched_songs": 7672,
+        "match_rate": 0.9992185464964835,
+        "artists": 486,
+        "songs_per_artist": {
+          "min": 1,
+          "median": 9.0,
+          "mean": 15.786008230452675,
+          "max": 135,
+          "share_songs_ge2": 0.985543110184944,
+          "share_songs_ge5": 0.9610575670747591,
+          "share_matched_songs_ge2": 0.9863138686131386,
+          "share_matched_songs_ge5": 0.9618091762252347
+        }
+      },
+      "valid": {
+        "songs": 450,
+        "matched_songs": 449,
+        "match_rate": 0.9977777777777778,
+        "artists": 38,
+        "songs_per_artist": {
+          "min": 1,
+          "median": 7.5,
+          "mean": 11.81578947368421,
+          "max": 67,
+          "share_songs_ge2": 0.9777777777777777,
+          "share_songs_ge5": 0.9311111111111111,
+          "share_matched_songs_ge2": 0.9799554565701559,
+          "share_matched_songs_ge5": 0.933184855233853
+        }
+      },
+      "test": {
+        "songs": 428,
+        "matched_songs": 428,
+        "match_rate": 1.0,
+        "artists": 30,
+        "songs_per_artist": {
+          "min": 1,
+          "median": 8.0,
+          "mean": 14.266666666666667,
+          "max": 73,
+          "share_songs_ge2": 0.9789719626168224,
+          "share_songs_ge5": 0.9509345794392523,
+          "share_matched_songs_ge2": 0.9789719626168224,
+          "share_matched_songs_ge5": 0.9509345794392523
+        }
+      }
+    },
+    "overlap": {
+      "valid_in_train": {
+        "songs": 83,
+        "song_share": 0.18444444444444444,
+        "matched_song_share": 0.18485523385300667,
+        "artists": 9,
+        "artist_share": 0.23684210526315788
+      },
+      "test_in_train": {
+        "songs": 158,
+        "song_share": 0.3691588785046729,
+        "matched_song_share": 0.3691588785046729,
+        "artists": 9,
+        "artist_share": 0.3
+      },
+      "valid_in_test": {
+        "songs": 31,
+        "song_share": 0.06888888888888889,
+        "matched_song_share": 0.06904231625835189,
+        "artists": 1,
+        "artist_share": 0.02631578947368421
+      },
+      "test_in_valid": {
+        "songs": 1,
+        "song_share": 0.002336448598130841,
+        "matched_song_share": 0.002336448598130841,
+        "artists": 1,
+        "artist_share": 0.03333333333333333
+      }
+    },
+    "groups_sha256": "aced08fd4ebffcf4f6ed99831e996957d5f2906eea9d79654d71f1df3ab73dfc"
+  },
+  "facts_sha256": "b9a3b87976eda7c2d0ebd90cd624c9b863d4c0df81768cb9b805b01503a49d7c",
+  "train_purity": {
+    "multi_song_artists": 381,
+    "pure_fraction": 1.0
+  },
+  "classes": [
+    "classic pop and rock",
+    "dance and electronica",
+    "folk",
+    "jazz and blues",
+    "metal",
+    "pop",
+    "punk",
+    "soul and reggae"
+  ],
+  "groups_sha256": "aced08fd4ebffcf4f6ed99831e996957d5f2906eea9d79654d71f1df3ab73dfc",
+  "selection_sha256": "1e12398b643ff2748a829145dfcc81ceef23993e6946601b02d44dff237042ff",
+  "smoothing": {
+    "config": {
+      "name": "audio_k10_c1.0_a0.8",
+      "space": "audio",
+      "k": 10,
+      "c": 1.0,
+      "alpha": 0.8
+    },
+    "d0": {
+      "audio": 7.008133276348312,
+      "lyrics": 0.7628765571383648
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema": {
+    "songs": [
+      "track_id",
+      "title",
+      "song_id",
+      "release",
+      "artist_id",
+      "artist_mbid",
+      "artist_name",
+      "duration",
+      "artist_familiarity",
+      "artist_hotttnesss",
+      "year",
+      "track_7digitalid",
+      "shs_perf",
+      "shs_work"
+    ]
+  },
+  "counts": {
+    "train": {
+      "songs": 7678,
+      "matched_exact": 7670,
+      "matched_normalised": 2,
+      "ambiguous": 5,
+      "not_found": 1,
+      "match_rate": 0.9992185464964835
+    },
+    "valid": {
+      "songs": 450,
+      "matched_exact": 449,
+      "matched_normalised": 0,
+      "ambiguous": 1,
+      "not_found": 0,
+      "match_rate": 0.9977777777777778
+    },
+    "test": {
+      "songs": 428,
+      "matched_exact": 428,
+      "matched_normalised": 0,
+      "ambiguous": 0,
+      "not_found": 0,
+      "match_rate": 1.0
+    }
+  },
+  "groups_sha256": "aced08fd4ebffcf4f6ed99831e996957d5f2906eea9d79654d71f1df3ab73dfc",
+  "prereg_sha256": "feec9510ada34c37e84b761778d1fe40c5dbd4ad60aa09532120f3e25c59454c",
+  "script_sha256": "41ac75be0dab5ad4339aac1d28c6d593fe029374aa5ce9c755fb29473b054b98",
+  "timestamp": "2026-11-28T11:52:04.304530+00:00"
+}

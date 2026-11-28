@@ -1,0 +1,18 @@
+{
+  "prereg_sha256": "feec9510ada34c37e84b761778d1fe40c5dbd4ad60aa09532120f3e25c59454c",
+  "script_sha256": "0417fcf0f9f1da53fd4fdaa811f49ba2174861c19c119b24c8ea8ad344e20733",
+  "matcher_sha256": "41ac75be0dab5ad4339aac1d28c6d593fe029374aa5ce9c755fb29473b054b98",
+  "timestamp": "2026-11-28T11:52:27.751560+00:00",
+  "facts_sha256": "b9a3b87976eda7c2d0ebd90cd624c9b863d4c0df81768cb9b805b01503a49d7c",
+  "status": "complete",
+  "guards": {
+    "L0": {
+      "valid": true,
+      "test": true
+    },
+    "L0.5": {
+      "valid": true,
+      "test": true
+    }
+  }
+}

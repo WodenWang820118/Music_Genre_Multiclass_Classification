@@ -1,0 +1,656 @@
+{
+  "prereg_sha256": "feec9510ada34c37e84b761778d1fe40c5dbd4ad60aa09532120f3e25c59454c",
+  "script_sha256": "0417fcf0f9f1da53fd4fdaa811f49ba2174861c19c119b24c8ea8ad344e20733",
+  "matcher_sha256": "41ac75be0dab5ad4339aac1d28c6d593fe029374aa5ce9c755fb29473b054b98",
+  "timestamp": "2026-11-28T11:52:26.688652+00:00",
+  "stage": "round9_final",
+  "facts": {
+    "prereg_sha256": "feec9510ada34c37e84b761778d1fe40c5dbd4ad60aa09532120f3e25c59454c",
+    "script_sha256": "0417fcf0f9f1da53fd4fdaa811f49ba2174861c19c119b24c8ea8ad344e20733",
+    "matcher_sha256": "41ac75be0dab5ad4339aac1d28c6d593fe029374aa5ce9c755fb29473b054b98",
+    "timestamp": "2026-11-28T11:52:05.823583+00:00",
+    "splits": {
+      "train": {
+        "songs": 7678,
+        "matched_songs": 7672,
+        "match_rate": 0.9992185464964835,
+        "artists": 486,
+        "songs_per_artist": {
+          "min": 1,
+          "median": 9.0,
+          "mean": 15.786008230452675,
+          "max": 135,
+          "share_songs_ge2": 0.985543110184944,
+          "share_songs_ge5": 0.9610575670747591,
+          "share_matched_songs_ge2": 0.9863138686131386,
+          "share_matched_songs_ge5": 0.9618091762252347
+        }
+      },
+      "valid": {
+        "songs": 450,
+        "matched_songs": 449,
+        "match_rate": 0.9977777777777778,
+        "artists": 38,
+        "songs_per_artist": {
+          "min": 1,
+          "median": 7.5,
+          "mean": 11.81578947368421,
+          "max": 67,
+          "share_songs_ge2": 0.9777777777777777,
+          "share_songs_ge5": 0.9311111111111111,
+          "share_matched_songs_ge2": 0.9799554565701559,
+          "share_matched_songs_ge5": 0.933184855233853
+        }
+      },
+      "test": {
+        "songs": 428,
+        "matched_songs": 428,
+        "match_rate": 1.0,
+        "artists": 30,
+        "songs_per_artist": {
+          "min": 1,
+          "median": 8.0,
+          "mean": 14.266666666666667,
+          "max": 73,
+          "share_songs_ge2": 0.9789719626168224,
+          "share_songs_ge5": 0.9509345794392523,
+          "share_matched_songs_ge2": 0.9789719626168224,
+          "share_matched_songs_ge5": 0.9509345794392523
+        }
+      }
+    },
+    "overlap": {
+      "valid_in_train": {
+        "songs": 83,
+        "song_share": 0.18444444444444444,
+        "matched_song_share": 0.18485523385300667,
+        "artists": 9,
+        "artist_share": 0.23684210526315788
+      },
+      "test_in_train": {
+        "songs": 158,
+        "song_share": 0.3691588785046729,
+        "matched_song_share": 0.3691588785046729,
+        "artists": 9,
+        "artist_share": 0.3
+      },
+      "valid_in_test": {
+        "songs": 31,
+        "song_share": 0.06888888888888889,
+        "matched_song_share": 0.06904231625835189,
+        "artists": 1,
+        "artist_share": 0.02631578947368421
+      },
+      "test_in_valid": {
+        "songs": 1,
+        "song_share": 0.002336448598130841,
+        "matched_song_share": 0.002336448598130841,
+        "artists": 1,
+        "artist_share": 0.03333333333333333
+      }
+    },
+    "groups_sha256": "aced08fd4ebffcf4f6ed99831e996957d5f2906eea9d79654d71f1df3ab73dfc"
+  },
+  "facts_sha256": "b9a3b87976eda7c2d0ebd90cd624c9b863d4c0df81768cb9b805b01503a49d7c",
+  "train_purity": {
+    "multi_song_artists": 381,
+    "pure_fraction": 1.0
+  },
+  "classes": [
+    "classic pop and rock",
+    "dance and electronica",
+    "folk",
+    "jazz and blues",
+    "metal",
+    "pop",
+    "punk",
+    "soul and reggae"
+  ],
+  "groups_sha256": "aced08fd4ebffcf4f6ed99831e996957d5f2906eea9d79654d71f1df3ab73dfc",
+  "selection_sha256": "1e12398b643ff2748a829145dfcc81ceef23993e6946601b02d44dff237042ff",
+  "smoothing": {
+    "config": {
+      "name": "audio_k10_c1.0_a0.8",
+      "space": "audio",
+      "k": 10,
+      "c": 1.0,
+      "alpha": 0.8
+    },
+    "d0": {
+      "audio": 7.008133276348312,
+      "lyrics": 0.7628765571383648
+    }
+  },
+  "labels_loaded": [
+    "valid",
+    "test"
+  ],
+  "metrics": {
+    "L0": {
+      "valid": {
+        "accuracy": 0.6933333333333334,
+        "n": 450,
+        "seen": {
+          "n": 83,
+          "accuracy": 0.6385542168674698
+        },
+        "unseen": {
+          "n": 367,
+          "accuracy": 0.7057220708446866
+        }
+      },
+      "test": {
+        "accuracy": 0.5420560747663551,
+        "n": 428,
+        "seen": {
+          "n": 158,
+          "accuracy": 0.6582278481012658
+        },
+        "unseen": {
+          "n": 270,
+          "accuracy": 0.4740740740740741
+        }
+      },
+      "pooled": {
+        "accuracy": 0.6195899772209568,
+        "n": 878,
+        "seen": {
+          "n": 241,
+          "accuracy": 0.6514522821576764
+        },
+        "unseen": {
+          "n": 637,
+          "accuracy": 0.6075353218210361
+        }
+      }
+    },
+    "L0.5": {
+      "valid": {
+        "accuracy": 0.7066666666666667,
+        "n": 450,
+        "seen": {
+          "n": 83,
+          "accuracy": 0.7710843373493976
+        },
+        "unseen": {
+          "n": 367,
+          "accuracy": 0.6920980926430518
+        }
+      },
+      "test": {
+        "accuracy": 0.5747663551401869,
+        "n": 428,
+        "seen": {
+          "n": 158,
+          "accuracy": 0.7468354430379747
+        },
+        "unseen": {
+          "n": 270,
+          "accuracy": 0.4740740740740741
+        }
+      },
+      "pooled": {
+        "accuracy": 0.642369020501139,
+        "n": 878,
+        "seen": {
+          "n": 241,
+          "accuracy": 0.7551867219917012
+        },
+        "unseen": {
+          "n": 637,
+          "accuracy": 0.5996860282574569
+        }
+      }
+    },
+    "L1": {
+      "valid": {
+        "accuracy": 0.8933333333333333,
+        "n": 450,
+        "seen": {
+          "n": 83,
+          "accuracy": 0.8554216867469879
+        },
+        "unseen": {
+          "n": 367,
+          "accuracy": 0.9019073569482289
+        }
+      },
+      "test": {
+        "accuracy": 0.6869158878504673,
+        "n": 428,
+        "seen": {
+          "n": 158,
+          "accuracy": 0.8227848101265823
+        },
+        "unseen": {
+          "n": 270,
+          "accuracy": 0.6074074074074074
+        }
+      },
+      "pooled": {
+        "accuracy": 0.7927107061503417,
+        "n": 878,
+        "seen": {
+          "n": 241,
+          "accuracy": 0.8340248962655602
+        },
+        "unseen": {
+          "n": 637,
+          "accuracy": 0.7770800627943485
+        }
+      }
+    },
+    "L2": {
+      "valid": {
+        "accuracy": 0.92,
+        "n": 450,
+        "seen": {
+          "n": 83,
+          "accuracy": 1.0
+        },
+        "unseen": {
+          "n": 367,
+          "accuracy": 0.9019073569482289
+        }
+      },
+      "test": {
+        "accuracy": 0.7523364485981309,
+        "n": 428,
+        "seen": {
+          "n": 158,
+          "accuracy": 1.0
+        },
+        "unseen": {
+          "n": 270,
+          "accuracy": 0.6074074074074074
+        }
+      },
+      "pooled": {
+        "accuracy": 0.8382687927107062,
+        "n": 878,
+        "seen": {
+          "n": 241,
+          "accuracy": 1.0
+        },
+        "unseen": {
+          "n": 637,
+          "accuracy": 0.7770800627943485
+        }
+      }
+    },
+    "L2b": {
+      "valid": {
+        "accuracy": 0.76,
+        "n": 450,
+        "seen": {
+          "n": 83,
+          "accuracy": 1.0
+        },
+        "unseen": {
+          "n": 367,
+          "accuracy": 0.7057220708446866
+        }
+      },
+      "test": {
+        "accuracy": 0.6682242990654206,
+        "n": 428,
+        "seen": {
+          "n": 158,
+          "accuracy": 1.0
+        },
+        "unseen": {
+          "n": 270,
+          "accuracy": 0.4740740740740741
+        }
+      },
+      "pooled": {
+        "accuracy": 0.715261958997722,
+        "n": 878,
+        "seen": {
+          "n": 241,
+          "accuracy": 1.0
+        },
+        "unseen": {
+          "n": 637,
+          "accuracy": 0.6075353218210361
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "L0.5": {
+      "delta": {
+        "valid": 0.013333333333333334,
+        "test": 0.03271028037383177,
+        "pooled": 0.022779043280182234
+      },
+      "cluster_bootstrap": {
+        "valid": {
+          "mean": 0.013333333333333334,
+          "low": -0.03309731811563572,
+          "high": 0.06340358373823853
+        },
+        "test": {
+          "mean": 0.03271028037383177,
+          "low": -0.03320407180574792,
+          "high": 0.09434040359865051
+        },
+        "pooled": {
+          "mean": 0.022779043280182234,
+          "low": -0.014269152369627993,
+          "high": 0.062328490088671445
+        }
+      },
+      "song_bootstrap": {
+        "valid": {
+          "mean": 0.013333333333333334,
+          "low": -0.017777777777777778,
+          "high": 0.044444444444444446
+        },
+        "test": {
+          "mean": 0.03271028037383177,
+          "low": 0.004672897196261682,
+          "high": 0.0630841121495327
+        },
+        "pooled": {
+          "mean": 0.022779043280182234,
+          "low": 0.0011389521640091116,
+          "high": 0.04441913439635535
+        }
+      },
+      "mcnemar": {
+        "valid": {
+          "full_only_correct": 22,
+          "candidate_only_correct": 28,
+          "p": 0.47988766169832786
+        },
+        "test": {
+          "full_only_correct": 14,
+          "candidate_only_correct": 28,
+          "p": 0.04355852192384191
+        },
+        "pooled": {
+          "full_only_correct": 36,
+          "candidate_only_correct": 56,
+          "p": 0.04701156164485404
+        }
+      }
+    },
+    "L1": {
+      "delta": {
+        "valid": 0.2,
+        "test": 0.14485981308411214,
+        "pooled": 0.17312072892938496
+      },
+      "cluster_bootstrap": {
+        "valid": {
+          "mean": 0.2,
+          "low": 0.09365115591750953,
+          "high": 0.3097949886104784
+        },
+        "test": {
+          "mean": 0.14485981308411214,
+          "low": 0.012314766211741905,
+          "high": 0.2686281826163301
+        },
+        "pooled": {
+          "mean": 0.17312072892938496,
+          "low": 0.08907972564812484,
+          "high": 0.2540394259274651
+        }
+      },
+      "song_bootstrap": {
+        "valid": {
+          "mean": 0.2,
+          "low": 0.15777777777777777,
+          "high": 0.24222222222222223
+        },
+        "test": {
+          "mean": 0.14485981308411214,
+          "low": 0.10514018691588785,
+          "high": 0.18457943925233644
+        },
+        "pooled": {
+          "mean": 0.17312072892938496,
+          "low": 0.14464692482915717,
+          "high": 0.20159453302961275
+        }
+      },
+      "mcnemar": {
+        "valid": {
+          "full_only_correct": 10,
+          "candidate_only_correct": 100,
+          "p": 8.009521189255448e-20
+        },
+        "test": {
+          "full_only_correct": 10,
+          "candidate_only_correct": 72,
+          "p": 1.0224592793857492e-12
+        },
+        "pooled": {
+          "full_only_correct": 20,
+          "candidate_only_correct": 172,
+          "p": 2.4604497446499028e-31
+        }
+      }
+    },
+    "L2": {
+      "delta": {
+        "valid": 0.22666666666666666,
+        "test": 0.2102803738317757,
+        "pooled": 0.21867881548974943
+      },
+      "cluster_bootstrap": {
+        "valid": {
+          "mean": 0.22666666666666666,
+          "low": 0.11951181162755023,
+          "high": 0.33947545494170206
+        },
+        "test": {
+          "mean": 0.2102803738317757,
+          "low": 0.053807831127638636,
+          "high": 0.36983051694830515
+        },
+        "pooled": {
+          "mean": 0.21867881548974943,
+          "low": 0.12528117476631398,
+          "high": 0.3154990611006788
+        }
+      },
+      "song_bootstrap": {
+        "valid": {
+          "mean": 0.22666666666666666,
+          "low": 0.18444444444444444,
+          "high": 0.27111111111111114
+        },
+        "test": {
+          "mean": 0.2102803738317757,
+          "low": 0.1658878504672897,
+          "high": 0.2546728971962617
+        },
+        "pooled": {
+          "mean": 0.21867881548974943,
+          "low": 0.18906605922551253,
+          "high": 0.24943052391799544
+        }
+      },
+      "mcnemar": {
+        "valid": {
+          "full_only_correct": 8,
+          "candidate_only_correct": 110,
+          "p": 4.74093238312722e-24
+        },
+        "test": {
+          "full_only_correct": 9,
+          "candidate_only_correct": 99,
+          "p": 2.6459721785029077e-20
+        },
+        "pooled": {
+          "full_only_correct": 17,
+          "candidate_only_correct": 209,
+          "p": 3.202795906620319e-43
+        }
+      }
+    },
+    "L2b": {
+      "delta": {
+        "valid": 0.06666666666666667,
+        "test": 0.1261682242990654,
+        "pooled": 0.09567198177676538
+      },
+      "cluster_bootstrap": {
+        "valid": {
+          "mean": 0.06666666666666667,
+          "low": 0.00941066262570602,
+          "high": 0.14125891961681666
+        },
+        "test": {
+          "mean": 0.1261682242990654,
+          "low": 0.002617801047120419,
+          "high": 0.26892533315015793
+        },
+        "pooled": {
+          "mean": 0.09567198177676538,
+          "low": 0.027172740309869728,
+          "high": 0.17597411766501797
+        }
+      },
+      "song_bootstrap": {
+        "valid": {
+          "mean": 0.06666666666666667,
+          "low": 0.044444444444444446,
+          "high": 0.09111111111111111
+        },
+        "test": {
+          "mean": 0.1261682242990654,
+          "low": 0.09579439252336448,
+          "high": 0.1588785046728972
+        },
+        "pooled": {
+          "mean": 0.09567198177676538,
+          "low": 0.07630979498861047,
+          "high": 0.11503416856492027
+        }
+      },
+      "mcnemar": {
+        "valid": {
+          "full_only_correct": 0,
+          "candidate_only_correct": 30,
+          "p": 1.862645149230957e-09
+        },
+        "test": {
+          "full_only_correct": 0,
+          "candidate_only_correct": 54,
+          "p": 1.1102230246251565e-16
+        },
+        "pooled": {
+          "full_only_correct": 0,
+          "candidate_only_correct": 84,
+          "p": 1.0339757656912846e-25
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "valid": {
+      "multi_song_matched_artists": 29,
+      "pure_artist_fraction": 1.0,
+      "seen_label_agreement": {
+        "n": 83,
+        "agree": 83,
+        "fraction": 1.0
+      },
+      "L1_changes": {
+        "changed": 123,
+        "wrong_to_right": 100,
+        "right_to_wrong": 10,
+        "wrong_to_wrong": 13
+      }
+    },
+    "test": {
+      "multi_song_matched_artists": 21,
+      "pure_artist_fraction": 1.0,
+      "seen_label_agreement": {
+        "n": 158,
+        "agree": 158,
+        "fraction": 1.0
+      },
+      "L1_changes": {
+        "changed": 152,
+        "wrong_to_right": 72,
+        "right_to_wrong": 10,
+        "wrong_to_wrong": 70
+      }
+    },
+    "pooled": {
+      "multi_song_matched_artists": 50,
+      "pure_artist_fraction": 1.0,
+      "seen_label_agreement": {
+        "n": 241,
+        "agree": 241,
+        "fraction": 1.0
+      }
+    }
+  },
+  "guards": {
+    "L0": {
+      "valid": true,
+      "test": true
+    },
+    "L0.5": {
+      "valid": true,
+      "test": true
+    }
+  },
+  "n": {
+    "valid": 450,
+    "test": 428,
+    "pooled": 878
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 0,
+    "pooled": "cluster: strata valid-only / test-only / both, shared artists drawn together; song: stratified by split"
+  },
+  "c6_ci": {
+    "valid": {
+      "cluster": {
+        "mean": 0.6933333333333334,
+        "low": 0.5736021946849806,
+        "high": 0.798041065482797
+      },
+      "song": {
+        "mean": 0.6933333333333334,
+        "low": 0.6511111111111111,
+        "high": 0.7355555555555555
+      },
+      "width_ratio": 2.657828733132036
+    },
+    "test": {
+      "cluster": {
+        "mean": 0.5420560747663551,
+        "low": 0.34905271615177275,
+        "high": 0.7208112396274612
+      },
+      "song": {
+        "mean": 0.5420560747663551,
+        "low": 0.4953271028037383,
+        "high": 0.5887850467289719
+      },
+      "width_ratio": 3.977816201189868
+    },
+    "pooled": {
+      "cluster": {
+        "mean": 0.6195899772209568,
+        "low": 0.5042019295615208,
+        "high": 0.7230427372098264
+      },
+      "song": {
+        "mean": 0.6195899772209568,
+        "low": 0.5876993166287016,
+        "high": 0.6514806378132119
+      },
+      "width_ratio": 3.4311112342002175
+    }
+  }
+}
