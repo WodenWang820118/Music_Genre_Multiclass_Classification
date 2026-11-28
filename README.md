@@ -71,6 +71,7 @@ How to read the table:
 3. **Validation and test each have their own relation between model outputs and genre.** Refitting only the last layer on validation labels raises accuracy inside validation from 65% to 81%, yet gives 53% on test. The same holds the other way round. Class proportions do not explain it. About half of the effect comes from groups of near-duplicate songs inside a split.
 4. **With the labels available, test accuracy cannot be raised much further.** That would need labelled songs from the same source as the test split.
 5. **The model knows when it is unsure.** Answering only the half of the test songs it is most confident about gives 76% accuracy.
+6. **Choosing features is not the bottleneck either.** Round 6 removed one group of features at a time from the v1 stack. The title character n-grams are the only group that hurts: without them train CV rises from 0.718 to 0.729 (in 5 of 5 repeats), and the score with whole audio clusters held out rises by 1.3 points. Test accuracy goes from 55.4% to 54.7%, which is not a significant change. A feature subset chosen with the validation labels, and dropping the group that shifts most between splits, do no better on test. Every other group helps on data like the training split.
 
 Methods that were tried and not adopted: zero-shot genre guesses from LLMs (Qwen3-4B, Qwen3.5-9B), cluster-distance features, per-cluster expert models, and every adjustment that uses unlabelled target features (class-prior correction, importance weighting, self-training).
 
@@ -102,6 +103,7 @@ The later rounds depend on each other's cached outputs. Section 11 of the report
 | `analysis_errors.py` | Error analysis of the final model before tuning |
 | `round5.py`, `round5_diag.py`, `round5_diag_followup.py` | Round 5: refitting the last layer on validation labels, and the diagnostics |
 | `tune.py` | Hyper-parameter tuning |
+| `round6.py` | Round 6: removing feature groups (feature selection) |
 | `docs/` | The report, the pre-registrations and the roadmap |
 | `outputs/` | Results, logs and summaries of every round |
 | `*.ipynb`, `note.md` | The original experiments |
