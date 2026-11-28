@@ -66,7 +66,7 @@ from sklearn.model_selection import (GroupKFold, RepeatedStratifiedKFold, Shuffl
 from sklearn.preprocessing import LabelEncoder, QuantileTransformer, StandardScaler
 from sklearn.utils.class_weight import compute_sample_weight
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]  # repository root (this file lives in scripts/)
 PREREG = ROOT / "docs" / "preregistration_transductive.md"
 CACHE = ROOT / "outputs" / "cache" / "explore"
 S_STAR = ("text_lr", "xgb_audio", "mlp_F0", "xgb_stack_F0", "tabm", "tabpfn")  # explore.Runner.components order

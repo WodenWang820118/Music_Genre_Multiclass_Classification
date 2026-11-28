@@ -26,7 +26,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
 from sklearn.preprocessing import QuantileTransformer
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]  # repository root (this file lives in scripts/)
 MEMBERS = ("text_lr", "xgb_audio", "mlp", "xgb_stack", "tabm", "tabpfn", "moe")
 SPLITS = ("valid", "test")
 NUMERIC = [f"vect_{i}" for i in range(1, 149)] + ["loudness", "tempo", "duration"]

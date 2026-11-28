@@ -22,7 +22,7 @@ import train as T
 import round7b as B7
 import round7b2 as B2
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]  # repository root (this file lives in scripts/)
 SCRIPT = Path(__file__).resolve()
 PREREG = ROOT / "docs" / "preregistration_round7.md"
 CONFIGS = ("full", "drop_t_title")

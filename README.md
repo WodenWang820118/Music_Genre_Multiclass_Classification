@@ -92,7 +92,7 @@ Requirements: [uv](https://docs.astral.sh/uv/), Python 3.14, and an NVIDIA GPU f
 
 ```
 uv sync --group explore
-uv run train.py          # v1; about 4 minutes
+uv run scripts/train.py  # v1; about 4 minutes
 ```
 
 The later rounds depend on each other's cached outputs. Section 11 of the report lists the commands in order, with running times.
@@ -101,19 +101,20 @@ The later rounds depend on each other's cached outputs. Section 11 of the report
 
 | Path | Content |
 |---|---|
-| `train.py`, `ablation.py` | v1 stack and the checks on why the old models stopped at 52% |
-| `explore.py`, `explore3.py`, `explore3b.py`, `explore4.py` | Rounds 2–4: new base models, LLM and embedding features, mixture of experts |
-| `transductive.py` | Adjustments that use unlabelled target features, reported separately |
-| `analysis_errors.py` | Error analysis of the final model before tuning |
-| `round5.py`, `round5_diag.py`, `round5_diag_followup.py` | Round 5: refitting the last layer on validation labels, and the diagnostics |
-| `tune.py` | Hyper-parameter tuning |
-| `round6.py`, `round6b.py` | Round 6: removing feature groups (feature selection), and the final model without title n-grams |
-| `round8_match.py`, `round8.py` | Round 8: diagnostic with artist groups for the training songs (outside information, used for grouping only) |
-| `round9_match.py`, `round9.py` | Round 9: prediction when the artist is known (outside information, also for validation and test; reported separately) |
-| `round7a.py`, `round7b.py`, `round7b2.py`, `round7c.py` | Round 7: the artist effect; ensembles trained on grouped folds, group-level confidence intervals, prediction smoothing inside a held-out split and its simulations on train, and cross-validation that holds out groups of similar songs |
+| `scripts/train.py`, `scripts/ablation.py` | v1 stack and the checks on why the old models stopped at 52% |
+| `scripts/explore.py`, `scripts/explore3.py`, `scripts/explore3b.py`, `scripts/explore4.py` | Rounds 2–4: new base models, LLM and embedding features, mixture of experts |
+| `scripts/transductive.py` | Adjustments that use unlabelled target features, reported separately |
+| `scripts/analysis_errors.py` | Error analysis of the final model before tuning |
+| `scripts/round5.py`, `scripts/round5_diag.py`, `scripts/round5_diag_followup.py` | Round 5: refitting the last layer on validation labels, and the diagnostics |
+| `scripts/tune.py` | Hyper-parameter tuning |
+| `scripts/round6.py`, `scripts/round6b.py` | Round 6: removing feature groups (feature selection), and the final model without title n-grams |
+| `scripts/round7a.py`, `scripts/round7b.py`, `scripts/round7b2.py`, `scripts/round7c.py` | Round 7: the artist effect; ensembles trained on grouped folds, group-level confidence intervals, prediction smoothing inside a held-out split and its simulations on train, and cross-validation that holds out groups of similar songs |
+| `scripts/round8_match.py`, `scripts/round8.py` | Round 8: diagnostic with artist groups for the training songs (outside information, used for grouping only) |
+| `scripts/round9_match.py`, `scripts/round9.py` | Round 9: prediction when the artist is known (outside information, also for validation and test; reported separately) |
+| `scripts/README.md`, `outputs/README.md` | Indexes: which script, pre-registration and output files belong to which round |
 | `docs/` | The report, the pre-registrations and the roadmap |
 | `outputs/` | Results, logs and summaries of every round |
-| `*.ipynb`, `note.md` | The original experiments |
+| `notebooks/` | The original experiments (12 notebooks and `note.md`) |
 
 # Implementation
 ## Pre-processing

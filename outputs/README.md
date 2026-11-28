@@ -1,0 +1,31 @@
+# Output files, by round
+
+The files are kept in one flat folder because the pre-registrations and the report cite them by path. This
+index groups them. `*_log.txt` are run logs, `*_summary.md` are readable summaries, `*.started` are the markers
+written before a one-off held-out step read any label. `outputs/cache/` (models and features, not in git) is
+where later rounds find the fitted models of earlier rounds.
+
+| Round | Files | Content |
+|---|---|---|
+| 1: v1 and the ablation | `results_train.json`, `test_predictions_train.csv`, `run_log.txt` | v1 scores and per-song test predictions; the ablation log (shift between splits, scaler, fusion) |
+| Python 3.13 vs 3.14 | `bench_python/` | Training time and metrics under both versions |
+| 2 | `explore_results.json`, `explore_log.txt`, `test_predictions_explore_train_valid.csv` | Feature variants, TabM, TabPFN, learning curve; S\* |
+| 3 | `explore3_results.json`, `explore3_log.txt` | LLM zero-shot, Qwen3 embeddings, cluster distances; C3 |
+| 3b | `explore3b_*` | Qwen3.5-9B |
+| 4 | `explore4_*`, `loco_reference.json` | Cluster experts, mixture of experts; C4 |
+| Transductive track | `transductive_*`, `tloco_reference.json` | Methods that use unlabelled target features |
+| Error analysis | `analysis_errors*` | Errors of C4 on the held-out splits |
+| 5 | `round5_results.json`, `round5_selection.json`, `round5_summary.md`, `round5_selftest.json`, `round5_dryrun.json`, `round5_log.txt`, `round5_final.started` | Stacker refitted with validation labels |
+| 5, diagnostics | `round5_diag_*` | Readout decomposition and its follow-up checks |
+| Tuning | `tune_*` | Search, selection, held-out scores and refit of C5 |
+| 6 | `round6_train.json`, `round6_valid.json`, `round6_results.json`, `round6_summary.md`, `round6_log.txt`, `round6_*.started` | Removing feature groups from the v1 stack |
+| 6b | `round6b_*` | C5 without the title features; C6 |
+| 7A | `round7a*` | Ensembles trained on grouped folds; group-level confidence intervals |
+| 7B | `round7b_*`, `round7b.started` | Label propagation inside a held-out split |
+| 7B-2 | `round7b2_*` | Its simulation on training songs |
+| 7C-S | `round7c_*` | Cross-validation with groups of similar-sounding songs held out |
+| 8 | `round8_match.json`, `round8_train_groups.csv`, `round8_results.json`, `round8_summary.md`, `round8_log.txt` | Artist groups of the training songs (anonymous codes) and artist-grouped cross-validation |
+| 9 | `round9_match.json`, `round9_groups.csv`, `round9_facts.json`, `round9_results.json`, `round9_summary.md`, `round9_log.txt`, `round9.started` | Artist groups of all three splits (anonymous codes); prediction when the artist is known |
+
+The group files of rounds 8 and 9 hold anonymous integer codes only: no artist names and no Million Song
+Dataset identifiers.

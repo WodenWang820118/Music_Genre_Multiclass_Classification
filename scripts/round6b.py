@@ -36,7 +36,7 @@ import tune
 from round6 import (block_label_files, mcnemar, r4, replace_file, sanitize,
                     sha256, table, to_json, write_new)
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]  # repository root (this file lives in scripts/)
 SCRIPT = Path(__file__).resolve()
 PREREG = ROOT / "docs" / "preregistration_round6b.md"
 PREFIX = {"N1": "nt", "N2": "na"}

@@ -20,7 +20,7 @@ from sklearn.neighbors import NearestNeighbors
 import round7a as R7
 import round7b as B7
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]  # repository root (this file lives in scripts/)
 SCRIPT = Path(__file__).resolve()
 N_TARGETS = 40
 SCHEMES = ("group", "song")

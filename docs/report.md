@@ -35,7 +35,7 @@
 ## 2. 問題與資料
 
 - **任務**：8 類曲風（classic pop and rock、dance and electronica、folk、jazz and blues、metal、pop、punk、soul and reggae）；隨機猜測為 12.5%（`README.md`）。
-- **資料量**：train 7678 首（`basic_analysis.ipynb`）、valid 450 首（`data/valid_labels.csv`）、test 428 首（`outputs/run_log.txt`）。
+- **資料量**：train 7678 首（`notebooks/basic_analysis.ipynb`）、valid 450 首（`data/valid_labels.csv`）、test 428 首（`outputs/run_log.txt`）。
 - **特徵**：148 維預先抽取的音訊向量 `vect_1…vect_148`；meta：loudness、tempo、duration、key、mode、time_signature；歌名 `title`；歌詞詞袋 `tags`（`train.py`）。v1 的特徵維度：num=171、raw=154、tags 詞彙 4760、title 字元 n-gram 8000（`outputs/run_log.txt`）。
 - **`tags` 的性質**：去重、Porter stemming 後的歌詞詞，依全域詞彙索引排序；是**詞袋**，不是句子，沒有語序可用（`train.py` 的 `split_tags` 註解；stemmer 種類：工作紀錄）。
 - **多語言**：pop 有 46%、punk 有 16% 的歌是西班牙語歌詞（第 1 輪資料檢查的工作紀錄，未另存成輸出檔）。
@@ -125,7 +125,7 @@ test 已經**不是**「完全沒看過」的資料。下表列出至今所有�
 
 | 舊流程問題 | 對照實驗 | valid | test | 結論 |
 |---|---|---|---|---|
-| scaler 在 valid、test 上各自 `fit_transform`（`nn_audio_comet.ipynb`、`audio_text_nbsvm_cmet.ipynb`） | 重現舊 audio MLP，8 seeds：各自 fit → 只在 train fit | 0.509 ± 0.025 → 0.491 ± 0.030 | 0.409 ± 0.028 → 0.435 ± 0.029 | 效果小、方向不一致，與 seed 標準差同一量級 |
+| scaler 在 valid、test 上各自 `fit_transform`（`notebooks/nn_audio_comet.ipynb`、`notebooks/audio_text_nbsvm_cmet.ipynb`） | 重現舊 audio MLP，8 seeds：各自 fit → 只在 train fit | 0.509 ± 0.025 → 0.491 ± 0.030 | 0.409 ± 0.028 → 0.435 ± 0.029 | 效果小、方向不一致，與 seed 標準差同一量級 |
 | fastText／ktrain `maxlen=150` 把詞袋當序列並截斷 | text LR：前 150 詞 vs 全部詞 | 0.567 vs 0.562 | 0.416 vs 0.425 | 可忽略 |
 | title 特徵（文字模型） | text LR：tags → tags + title 字元 n-gram | 0.562 → 0.542 | 0.425 → 0.435 | 方向不一致 |
 | title 特徵（融合模型） | 融合 MLP 5-seed ensemble：不加 → 加 title | 0.693 → 0.669 | 0.526 → 0.547 | 方向不一致 |
@@ -994,33 +994,35 @@ C6 的準確率，逐首重抽與以群為單位重抽的 95% CI：
 
 ```
 uv sync --group explore
-uv run train.py                       # v1 → outputs/results_train.json、test_predictions_train.csv
-uv run ablation.py                    # 需要 test_predictions_train.csv（bootstrap CI）
-uv run --group explore explore.py     # 第 2 輪；快取在 outputs/cache/explore，中斷後可續跑
-uv run --group explore explore3.py    # 第 3 輪；沿用第 2 輪快取的 S* OOF
-HF_HUB_OFFLINE=1 uv run --group explore explore3b.py smoke|features|select|final [--control-groups qemb]   # 第 3 輪 b
-CUDA_VISIBLE_DEVICES=-1 uv run --group explore python explore4.py cpu --control-groups qemb            # 第 4 輪 CPU 階段
-uv run --group explore python explore4.py gpu|ablate_m5k1|final --control-groups qemb                 # 第 4 輪 GPU 階段／ablation／held-out
-uv run --group explore python transductive.py stage0 && CUDA_VISIBLE_DEVICES=-1 uv run --group explore python transductive.py stage1
-uv run --group explore python transductive.py stage2 && CUDA_VISIBLE_DEVICES=-1 uv run --group explore python transductive.py final
-CUDA_VISIBLE_DEVICES=-1 uv run --group explore python -B analysis_errors.py reproduce|run                 # 錯誤分析
-CUDA_VISIBLE_DEVICES=-1 uv run --group explore python -B round5.py selftest|dryrun|cv|final               # 第 5 輪 B
-CUDA_VISIBLE_DEVICES=-1 uv run --group explore python -B round5_diag.py validate|run                      # 第 5 輪診斷
-CUDA_VISIBLE_DEVICES=-1 uv run --group explore python -B round5_diag_followup.py selftest|run             # 診斷的事後補充檢查
-uv run --group explore python -B tune.py search|confirm|final|refit                                       # 超參數調整（selftest 與 final 可用 CPU）
-uv run --group explore python -B round6.py selftest|train|valid|final                                     # 第 6 輪：特徵選擇（train 約 135 分鐘，GPU）
-uv run --group explore python -B round6b.py selftest|check|cv|final|refit                                 # 第 6 輪 b：C5 去掉 title（cv 約 100 分鐘、refit 約 70 分鐘，GPU）
-uv run python -I -B round7a.py selftest|run                                                               # 第 7 輪 7A：只讀快取，CPU，約 10 秒
-uv run python -B round7b.py selftest|select|final                                                         # 第 7 輪 7B：只讀快取，CPU，select 約 2 分鐘
-uv run python -B round7b2.py selftest|run                                                                 # 第 7 輪 7B-2：只用 train，CPU，約 13 分鐘
-uv run --group explore python -B round7c.py selftest|run                                                  # 第 7 輪 7C-S：只用 train，GPU，約 8 分鐘
-uv run python -I round8_match.py --db outputs/cache/external/msd_track_metadata/track_metadata.db         # 第 8 輪比對（需先自行下載 track_metadata.db，746 MB）
-uv run --group explore python -B round8.py selftest|run                                                   # 第 8 輪：只用 train，GPU，約 28 分鐘
-uv run python -I round9_match.py --db outputs/cache/external/msd_track_metadata/track_metadata.db         # 第 9 輪比對（三個 split）
-uv run python -B round9.py selftest|facts|final                                                           # 第 9 輪：只讀快取，CPU，約 1 分鐘
+uv run scripts/train.py                       # v1 → outputs/results_train.json、test_predictions_train.csv
+uv run scripts/ablation.py                    # 需要 test_predictions_train.csv（bootstrap CI）
+uv run --group explore scripts/explore.py     # 第 2 輪；快取在 outputs/cache/explore，中斷後可續跑
+uv run --group explore scripts/explore3.py    # 第 3 輪；沿用第 2 輪快取的 S* OOF
+HF_HUB_OFFLINE=1 uv run --group explore scripts/explore3b.py smoke|features|select|final [--control-groups qemb]   # 第 3 輪 b
+CUDA_VISIBLE_DEVICES=-1 uv run --group explore python scripts/explore4.py cpu --control-groups qemb            # 第 4 輪 CPU 階段
+uv run --group explore python scripts/explore4.py gpu|ablate_m5k1|final --control-groups qemb                 # 第 4 輪 GPU 階段／ablation／held-out
+uv run --group explore python scripts/transductive.py stage0 && CUDA_VISIBLE_DEVICES=-1 uv run --group explore python scripts/transductive.py stage1
+uv run --group explore python scripts/transductive.py stage2 && CUDA_VISIBLE_DEVICES=-1 uv run --group explore python scripts/transductive.py final
+CUDA_VISIBLE_DEVICES=-1 uv run --group explore python -B scripts/analysis_errors.py reproduce|run                 # 錯誤分析
+CUDA_VISIBLE_DEVICES=-1 uv run --group explore python -B scripts/round5.py selftest|dryrun|cv|final               # 第 5 輪 B
+CUDA_VISIBLE_DEVICES=-1 uv run --group explore python -B scripts/round5_diag.py validate|run                      # 第 5 輪診斷
+CUDA_VISIBLE_DEVICES=-1 uv run --group explore python -B scripts/round5_diag_followup.py selftest|run             # 診斷的事後補充檢查
+uv run --group explore python -B scripts/tune.py search|confirm|final|refit                                       # 超參數調整（selftest 與 final 可用 CPU）
+uv run --group explore python -B scripts/round6.py selftest|train|valid|final                                     # 第 6 輪：特徵選擇（train 約 135 分鐘，GPU）
+uv run --group explore python -B scripts/round6b.py selftest|check|cv|final|refit                                 # 第 6 輪 b：C5 去掉 title（cv 約 100 分鐘、refit 約 70 分鐘，GPU）
+uv run python -I -B scripts/round7a.py selftest|run                                                               # 第 7 輪 7A：只讀快取，CPU，約 10 秒
+uv run python -B scripts/round7b.py selftest|select|final                                                         # 第 7 輪 7B：只讀快取，CPU，select 約 2 分鐘
+uv run python -B scripts/round7b2.py selftest|run                                                                 # 第 7 輪 7B-2：只用 train，CPU，約 13 分鐘
+uv run --group explore python -B scripts/round7c.py selftest|run                                                  # 第 7 輪 7C-S：只用 train，GPU，約 8 分鐘
+uv run python -I scripts/round8_match.py --db outputs/cache/external/msd_track_metadata/track_metadata.db         # 第 8 輪比對（需先自行下載 track_metadata.db，746 MB）
+uv run --group explore python -B scripts/round8.py selftest|run                                                   # 第 8 輪：只用 train，GPU，約 28 分鐘
+uv run python -I scripts/round9_match.py --db outputs/cache/external/msd_track_metadata/track_metadata.db         # 第 9 輪比對（三個 split）
+uv run python -B scripts/round9.py selftest|facts|final                                                           # 第 9 輪：只讀快取，CPU，約 1 分鐘
 ```
 
-每個 held-out 步驟都有「已開始」標記，只能執行一次。GPU 排程與運作規則見 `docs/roadmap.md`。
+每個 held-out 步驟都有「已開始」標記，只能執行一次。
+
+檔案位置（2026-11-28 整理）：後續研究的程式在 `scripts/`，原始實驗的 notebooks 在 `notebooks/`；索引見 `scripts/README.md` 與 `outputs/README.md`。搬移時每支程式只改了「repo 根目錄」那一行（以及兩處同資料夾程式的路徑），邏輯沒有變動。各登記文件與輸出檔是在搬移之前寫下的，其中提到的程式路徑（例如 `round6.py`）指的是現在的 `scripts/round6.py`；輸出檔內記錄的程式 sha256 對應搬移前的版本（commit `b1c68eb`）。GPU 排程與運作規則見 `docs/roadmap.md`。
 
 - 執行時間（RTX 4060 Laptop）：第 2 輪全程約 153.4 分鐘（`outputs/explore_log.txt`）；第 3 輪 LLM 特徵約 20 分鐘、續跑（qemb／km／em、LOCO、held-out、重訓）48 分鐘（`outputs/explore3_log.txt`）；
   第 3 輪 b 的 9B 特徵 38 分鐘（`outputs/explore3b_features_log.txt`）；第 4 輪 CPU 階段 56 分鐘、GPU 階段 16 分鐘；轉導 stage 0 約 28 分鐘、stage 2 約 23 分鐘；錯誤分析 1.5 分鐘（CPU）；第 5 輪 `cv` 1.7 分鐘、`final` 0.1 分鐘、診斷的合成驗證 18 分鐘、診斷本身 2 分鐘（皆 CPU）；調參的搜尋 125 分鐘、確認 55 分鐘（GPU）。

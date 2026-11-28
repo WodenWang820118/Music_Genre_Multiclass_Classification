@@ -17,7 +17,7 @@ import tempfile
 import math
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]  # repository root (this file lives in scripts/)
 PREREG = ROOT / 'docs' / 'preregistration_round8.md'
 DATA = ROOT / 'data'
 

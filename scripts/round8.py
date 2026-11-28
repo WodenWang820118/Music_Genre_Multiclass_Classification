@@ -21,7 +21,7 @@ import round7b as B7
 import round7b2 as B2
 import round7c as C7
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]  # repository root (this file lives in scripts/)
 SCRIPT = Path(__file__).resolve()
 PREREG = ROOT / 'docs' / 'preregistration_round8.md'
 SCHEMES = ('group', 'song')
@@ -196,7 +196,7 @@ def run():
             require(match_path.is_file(), 'round8_match.json is required; run the standalone matcher first')
             m = json.loads(match_path.read_text(encoding='utf-8'))
             require(m['prereg_sha256'] == R6.sha256(PREREG) and
-                    m['script_sha256'] == R6.sha256(ROOT/'round8_match.py'), 'stale match provenance')
+                    m['script_sha256'] == R6.sha256(SCRIPT.parent/'round8_match.py'), 'stale match provenance')
             gid = read_groups(bundle['train_df'], m)
             global TAG
             TAG = cache_tag(m['groups_sha256'])
@@ -263,7 +263,7 @@ def run():
             result = {'stage': 'round8', 'timestamp': datetime.now(timezone.utc).isoformat(),
                 'external_information_train_grouping_only': True, 'heldout_labels_read': False,
                 'main_track_unchanged': True, 'prereg_sha256': R6.sha256(PREREG),
-                'script_sha256': R6.sha256(SCRIPT), 'match_script_sha256': R6.sha256(ROOT/'round8_match.py'),
+                'script_sha256': R6.sha256(SCRIPT), 'match_script_sha256': R6.sha256(SCRIPT.parent/'round8_match.py'),
                 'match': m, 'limited': not rate_ok, 'classes': bundle['classes'], 'n_train': len(y), 'seed': 0,
                 'fold_sizes': [len(idx) for idx in test_folds], 'd0': d0, 'cache_names': names,
                 'corr95_dropped': corr_dropped, 'references': REFERENCES, 'random_cv': random_cv,

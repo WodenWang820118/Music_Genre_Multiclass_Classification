@@ -43,7 +43,7 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import LabelEncoder, OneHotEncoder, QuantileTransformer
 from sklearn.utils.class_weight import compute_class_weight, compute_sample_weight
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]  # repository root (this file lives in scripts/)
 DATA = ROOT / "data"
 AUDIO = [f"vect_{i}" for i in range(1, 149)]
 NUM_META = ["loudness", "tempo", "duration"]

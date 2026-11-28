@@ -24,7 +24,7 @@ from sklearn.utils.class_weight import compute_sample_weight
 
 import round7a as R7
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]  # repository root (this file lives in scripts/)
 SCRIPT = Path(__file__).resolve()
 EXPECTED_LOCO = 0.6557300775375621
 DEFAULT = "audio_k10_c1.0_a0.8"

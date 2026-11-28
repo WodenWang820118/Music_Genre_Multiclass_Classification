@@ -14,7 +14,7 @@ import tempfile
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]  # repository root (this file lives in scripts/)
 SPLITS = ('train', 'valid', 'test')
 PREREG = ROOT / 'docs/preregistration_round9.md'
 
