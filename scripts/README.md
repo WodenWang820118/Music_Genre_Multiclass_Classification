@@ -32,6 +32,7 @@ Each round was pre-registered before it ran. The pre-registrations are in [docs/
 | 11 | `round11.py` | `preregistration_round11.md` | Screen: artist-level model and artist-weighted training under artist-grouped CV, train only | CPU (about 9 minutes) |
 | 12 | `round12.py` | `preregistration_round12.md` | One CPU linear model (no title, artist-weighted) with per-artist pooling against C6, scored once on valid/test | CPU (about 3 minutes); C6 from cache |
 | 13 | `round13.py` | `preregistration_round13.md` | Screen: mixture of two logistic experts routed by artist (EM), artist-grouped CV, train only | CPU (about 25 minutes) |
+| 14 | `round14.py` | `preregistration_round14.md` | Diagnostic: learning curve in the number of training artists (12.5%–100%) and a half-songs-per-artist control, artist-grouped CV, train only | CPU (about 5 minutes) |
 
 Notes
 
