@@ -1,5 +1,8 @@
 # Output files, by round
 
+Archived records and logs use repository-relative paths or placeholders for machine-specific locations.
+Where an archived file cites the hash of another redacted file, the hash refers to the published copy.
+
 The files are kept in one flat folder because the pre-registrations and the report cite them by path. This
 index groups them. `*_log.txt` are run logs, `*_summary.md` are readable summaries, `*.started` are the markers
 written before a one-off held-out step read any label. `outputs/cache/` (models and features, not in git) is
@@ -27,6 +30,10 @@ where later rounds find the fitted models of earlier rounds.
 | 8 | `round8_match.json`, `round8_train_groups.csv`, `round8_results.json`, `round8_summary.md`, `round8_log.txt` | Artist groups of the training songs (anonymous codes) and artist-grouped cross-validation |
 | 9 | `round9_match.json`, `round9_groups.csv`, `round9_facts.json`, `round9_results.json`, `round9_summary.md`, `round9_log.txt`, `round9.started` | Artist groups of all three splits (anonymous codes); prediction when the artist is known |
 | 10 | `round10_results.json`, `round10_summary.md`, `round10_log.txt` | Screen: artist-name n-grams under artist-grouped CV (train only); not passed |
+| 11 | `round11_results.json`, `round11_summary.md`, `round11_log.txt` | Screen: artist-level model and artist-weighted training under artist-grouped CV (train only); not passed |
+| 12 | `round12_gate.json`, `round12_results.json`, `round12_summary.md`, `round12_log.txt`, `round12.started` | One CPU linear model with per-artist pooling against C6 on valid/test; inconclusive |
+| 13 | `round13_results.json`, `round13_summary.md`, `round13_log.txt` | Screen: artist-routed mixture of two logistic experts under artist-grouped CV (train only); not passed |
+| 14 | `round14_results.json`, `round14_summary.md`, `round14_log.txt` | Diagnostic: learning curve in the number of artists (train only); flattens after about 300 artists |
 
 The group files of rounds 8 and 9 hold anonymous integer codes only: no artist names and no Million Song
 Dataset identifiers.

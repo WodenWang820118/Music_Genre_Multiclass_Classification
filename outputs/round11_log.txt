@@ -1,0 +1,27 @@
+[    0.0s] {"stage": "final", "started_utc": "2026-11-29T03:07:43.326888+00:00", "prereg_sha256": "882695ebfb33db93f103497dc6c28c917fd4f3a16db35f610b87f5d0d16774ad", "script_sha256": "1fc9db330f1ade03ce186817cd5a275de75e21119fc0c1657e9df1856b90bf05", "n_songs": 7678, "n_groups": 492, "python": "3.13.18"}
+[   20.4s] repeat 0 fold 0 done; chosen C B=4.0, AL=4.0, W=4.0
+[   41.9s] repeat 0 fold 1 done; chosen C B=4.0, AL=4.0, W=4.0
+[   61.9s] repeat 0 fold 2 done; chosen C B=1.0, AL=4.0, W=1.0
+[   83.5s] repeat 0 fold 3 done; chosen C B=4.0, AL=4.0, W=4.0
+[  104.8s] repeat 0 fold 4 done; chosen C B=4.0, AL=4.0, W=4.0
+[  125.0s] repeat 1 fold 0 done; chosen C B=4.0, AL=4.0, W=4.0
+[  145.1s] repeat 1 fold 1 done; chosen C B=4.0, AL=4.0, W=1.0
+[  166.1s] repeat 1 fold 2 done; chosen C B=4.0, AL=4.0, W=4.0
+[  186.5s] repeat 1 fold 3 done; chosen C B=4.0, AL=4.0, W=1.0
+[  208.3s] repeat 1 fold 4 done; chosen C B=4.0, AL=4.0, W=4.0
+[  229.2s] repeat 2 fold 0 done; chosen C B=1.0, AL=4.0, W=1.0
+[  251.0s] repeat 2 fold 1 done; chosen C B=4.0, AL=4.0, W=4.0
+[  272.5s] repeat 2 fold 2 done; chosen C B=1.0, AL=4.0, W=1.0
+[  292.9s] repeat 2 fold 3 done; chosen C B=4.0, AL=4.0, W=4.0
+[  313.8s] repeat 2 fold 4 done; chosen C B=4.0, AL=4.0, W=4.0
+[  337.5s] repeat 3 fold 0 done; chosen C B=4.0, AL=4.0, W=4.0
+[  359.1s] repeat 3 fold 1 done; chosen C B=4.0, AL=4.0, W=1.0
+[  382.8s] repeat 3 fold 2 done; chosen C B=4.0, AL=4.0, W=1.0
+[  404.0s] repeat 3 fold 3 done; chosen C B=4.0, AL=4.0, W=4.0
+[  427.0s] repeat 3 fold 4 done; chosen C B=4.0, AL=4.0, W=4.0
+[  449.0s] repeat 4 fold 0 done; chosen C B=1.0, AL=4.0, W=4.0
+[  470.8s] repeat 4 fold 1 done; chosen C B=4.0, AL=4.0, W=4.0
+[  491.5s] repeat 4 fold 2 done; chosen C B=4.0, AL=4.0, W=1.0
+[  511.9s] repeat 4 fold 3 done; chosen C B=4.0, AL=4.0, W=1.0
+[  531.1s] repeat 4 fold 4 done; chosen C B=4.0, AL=4.0, W=4.0
+[  531.4s] gate passed: B reproduces round 10

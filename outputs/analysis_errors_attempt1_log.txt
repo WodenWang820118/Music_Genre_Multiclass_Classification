@@ -19,10 +19,10 @@
 [   1.5 min] A5 jazz and blues
 [   1.5 min] FAILED after the started marker; traceback:
 Traceback (most recent call last):
-  File "C:\software-dev\Music_Genre_Multiclass_Classification\analysis_errors.py", line 754, in stage_run
+  File "analysis_errors.py", line 754, in stage_run
     after_marker(inp, meta, typ, started)
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\software-dev\Music_Genre_Multiclass_Classification\analysis_errors.py", line 786, in after_marker
+  File "analysis_errors.py", line 786, in after_marker
     "inputs": {"npz": INPUTS.name, "npz_sha256": npz_sha, "reproduce_checks": meta["checks"],
                                                  ^^^^^^^
 NameError: name 'npz_sha' is not defined

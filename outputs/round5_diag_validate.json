@@ -163,7 +163,7 @@
     },
     "gates_pass": true,
     "dry_run": {
-      "dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_diag_dry\\diag_dry_20261127_192123",
+      "dir": "<local-temp>",
       "files": [
         "round5_diag_log.txt",
         "round5_diag_results.json",

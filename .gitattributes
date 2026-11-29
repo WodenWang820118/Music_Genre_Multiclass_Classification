@@ -1,1 +1,5 @@
 *.ipynb linguist-language=Python
+# Archived inputs referenced by SHA-256 in experiment records.
+outputs/tloco_reference.json text eol=lf
+outputs/transductive_stage0.json text eol=lf
+outputs/transductive_stage1.json text eol=lf
