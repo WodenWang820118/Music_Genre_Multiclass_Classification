@@ -1,0 +1,75 @@
+{
+  "prereg_sha256": "0b97edd15bab22d1be7e3f0c93b19560bed140ba08083597befee0b91316a87f",
+  "script_sha256": "2c4a6dbf4d988ba202f927f40c7a5ba2b3022736513619ab2d7b217ffe168404",
+  "round9_groups_sha256": "aced08fd4ebffcf4f6ed99831e996957d5f2906eea9d79654d71f1df3ab73dfc",
+  "sklearn_version": "1.9.1",
+  "timestamp": "2026-11-29T08:01:20.843093+00:00",
+  "stage": "round12_gate",
+  "passed": true,
+  "pipeline": {
+    "repeat": 0,
+    "song_acc": 0.5741078405834853,
+    "song_bacc": 0.4939780043698423,
+    "merged_acc": 0.6810367283146653,
+    "merged_bacc": 0.585509647148273
+  },
+  "reference": {
+    "song_acc": 0.5741078405834853,
+    "song_bacc": 0.4939780043698423,
+    "merged_acc": 0.6810367283146653,
+    "merged_bacc": 0.585509647148273
+  },
+  "per_repeat": {
+    "W4": [
+      {
+        "repeat": 0,
+        "song_acc": 0.5608231310237041,
+        "song_bacc": 0.49310786341140433,
+        "merged_acc": 0.7229747330033863,
+        "merged_bacc": 0.6247191270344956
+      },
+      {
+        "repeat": 1,
+        "song_acc": 0.5643396717895285,
+        "song_bacc": 0.49587864200512816,
+        "merged_acc": 0.7119041417035686,
+        "merged_bacc": 0.6180873232805388
+      },
+      {
+        "repeat": 2,
+        "song_acc": 0.5647303985412868,
+        "song_bacc": 0.4984051760974041,
+        "merged_acc": 0.7134670487106017,
+        "merged_bacc": 0.6171912768835041
+      },
+      {
+        "repeat": 3,
+        "song_acc": 0.5631674915342537,
+        "song_bacc": 0.49654152112749594,
+        "merged_acc": 0.7121646262047409,
+        "merged_bacc": 0.6177957805331433
+      },
+      {
+        "repeat": 4,
+        "song_acc": 0.5632977337848398,
+        "song_bacc": 0.49866878292847383,
+        "merged_acc": 0.7162021359729096,
+        "merged_bacc": 0.6222759615181155
+      }
+    ]
+  },
+  "summary": {
+    "W4": {
+      "song_acc": {
+        "mean": 0.5632716853347226,
+        "min": 0.5608231310237041,
+        "max": 0.5647303985412868
+      },
+      "merged_acc": {
+        "mean": 0.7153425371190414,
+        "min": 0.7119041417035686,
+        "max": 0.7229747330033863
+      }
+    }
+  }
+}

@@ -28,6 +28,11 @@ Each round was pre-registered before it ran. The pre-registrations are in [docs/
 | 7C-S | `round7c.py` | `preregistration_round7.md` | Cross-validation that holds out groups of similar-sounding songs | GPU |
 | 8 | `round8_match.py`, `round8.py` | `preregistration_round8.md` | Artist of each training song (public MSD metadata), artist-grouped cross-validation | CPU, then GPU |
 | 9 | `round9_match.py`, `round9.py` | `preregistration_round9.md` | Artists of validation and test songs; prediction when the artist is known | CPU, cache only |
+| 10 | `round10.py` | `preregistration_round10.md` | Screen: artist-name n-grams under artist-grouped CV, train only, logistic regression proxy | CPU; artist-name file given on the command line |
+| 11 | `round11.py` | `preregistration_round11.md` | Screen: artist-level model and artist-weighted training under artist-grouped CV, train only | CPU (about 9 minutes) |
+| 12 | `round12.py` | `preregistration_round12.md` | One CPU linear model (no title, artist-weighted) with per-artist pooling against C6, scored once on valid/test | CPU (about 3 minutes); C6 from cache |
+| 13 | `round13.py` | `preregistration_round13.md` | Screen: mixture of two logistic experts routed by artist (EM), artist-grouped CV, train only | CPU (about 25 minutes) |
+| 14 | `round14.py` | `preregistration_round14.md` | Diagnostic: learning curve in the number of training artists (12.5%–100%) and a half-songs-per-artist control, artist-grouped CV, train only | CPU (about 5 minutes) |
 
 Notes
 

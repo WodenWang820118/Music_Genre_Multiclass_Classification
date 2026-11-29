@@ -1,0 +1,1587 @@
+[     4.5s] A1.0 repeat=0 fold=0 artists=390 songs=6144 done
+[     8.8s] A1.0 repeat=0 fold=1 artists=393 songs=6145 done
+[    13.2s] A1.0 repeat=0 fold=2 artists=397 songs=6131 done
+[    17.5s] A1.0 repeat=0 fold=3 artists=392 songs=6146 done
+[    21.9s] A1.0 repeat=0 fold=4 artists=396 songs=6146 done
+[    26.9s] A1.0 repeat=1 fold=0 artists=392 songs=6146 done
+[    31.3s] A1.0 repeat=1 fold=1 artists=390 songs=6145 done
+[    35.9s] A1.0 repeat=1 fold=2 artists=397 songs=6131 done
+[    40.1s] A1.0 repeat=1 fold=3 artists=394 songs=6144 done
+[    44.5s] A1.0 repeat=1 fold=4 artists=395 songs=6146 done
+[    49.1s] A1.0 repeat=2 fold=0 artists=391 songs=6145 done
+[    53.5s] A1.0 repeat=2 fold=1 artists=390 songs=6145 done
+[    57.9s] A1.0 repeat=2 fold=2 artists=397 songs=6131 done
+[    62.6s] A1.0 repeat=2 fold=3 artists=394 songs=6145 done
+[    67.0s] A1.0 repeat=2 fold=4 artists=396 songs=6146 done
+[    71.4s] A1.0 repeat=3 fold=0 artists=391 songs=6145 done
+[    75.5s] A1.0 repeat=3 fold=1 artists=391 songs=6144 done
+[    80.0s] A1.0 repeat=3 fold=2 artists=397 songs=6131 done
+[    84.8s] A1.0 repeat=3 fold=3 artists=394 songs=6146 done
+[    89.2s] A1.0 repeat=3 fold=4 artists=395 songs=6146 done
+[    93.9s] A1.0 repeat=4 fold=0 artists=391 songs=6145 done
+[    98.3s] A1.0 repeat=4 fold=1 artists=391 songs=6144 done
+[   103.2s] A1.0 repeat=4 fold=2 artists=397 songs=6131 done
+[   107.8s] A1.0 repeat=4 fold=3 artists=393 songs=6146 done
+[   112.2s] A1.0 repeat=4 fold=4 artists=396 songs=6146 done
+[   112.3s] W4 gate passed for all five repeats
+[   113.4s] A0.125 repeat=0 fold=0 artists=52 songs=1143 done
+[   114.9s] A0.25 repeat=0 fold=0 artists=102 songs=1974 done
+[   117.3s] A0.5 repeat=0 fold=0 artists=198 songs=3395 done
+[   120.4s] A0.75 repeat=0 fold=0 artists=296 songs=4826 done
+[   122.8s] S50 repeat=0 fold=0 artists=390 songs=3192 done
+[   123.5s] A0.125 repeat=0 fold=1 artists=53 songs=803 done
+[   124.8s] A0.25 repeat=0 fold=1 artists=102 songs=1481 done
+[   127.0s] A0.5 repeat=0 fold=1 artists=198 songs=3194 done
+[   130.6s] A0.75 repeat=0 fold=1 artists=298 songs=4856 done
+[   132.7s] S50 repeat=0 fold=1 artists=393 songs=3199 done
+[   133.5s] A0.125 repeat=0 fold=2 artists=53 songs=671 done
+[   134.7s] A0.25 repeat=0 fold=2 artists=102 songs=1633 done
+[   136.6s] A0.5 repeat=0 fold=2 artists=199 songs=2940 done
+[   139.6s] A0.75 repeat=0 fold=2 artists=300 songs=4543 done
+[   142.0s] S50 repeat=0 fold=2 artists=397 songs=3187 done
+[   142.8s] A0.125 repeat=0 fold=3 artists=51 songs=731 done
+[   144.0s] A0.25 repeat=0 fold=3 artists=99 songs=1619 done
+[   146.4s] A0.5 repeat=0 fold=3 artists=198 songs=3146 done
+[   149.3s] A0.75 repeat=0 fold=3 artists=297 songs=4795 done
+[   151.6s] S50 repeat=0 fold=3 artists=392 songs=3197 done
+[   152.4s] A0.125 repeat=0 fold=4 artists=54 songs=867 done
+[   153.5s] A0.25 repeat=0 fold=4 artists=103 songs=1581 done
+[   155.7s] A0.5 repeat=0 fold=4 artists=201 songs=3033 done
+[   159.1s] A0.75 repeat=0 fold=4 artists=300 songs=4486 done
+[   161.7s] S50 repeat=0 fold=4 artists=396 songs=3193 done
+[   162.9s] A0.125 repeat=1 fold=0 artists=52 songs=1014 done
+[   164.2s] A0.25 repeat=1 fold=0 artists=102 songs=1691 done
+[   166.7s] A0.5 repeat=1 fold=0 artists=199 songs=3340 done
+[   170.3s] A0.75 repeat=1 fold=0 artists=298 songs=4819 done
+[   172.7s] S50 repeat=1 fold=0 artists=392 songs=3198 done
+[   173.5s] A0.125 repeat=1 fold=1 artists=51 songs=859 done
+[   174.5s] A0.25 repeat=1 fold=1 artists=100 songs=1573 done
+[   176.7s] A0.5 repeat=1 fold=1 artists=198 songs=3262 done
+[   180.0s] A0.75 repeat=1 fold=1 artists=296 songs=4781 done
+[   182.3s] S50 repeat=1 fold=1 artists=390 songs=3195 done
+[   183.0s] A0.125 repeat=1 fold=2 artists=53 songs=693 done
+[   184.0s] A0.25 repeat=1 fold=2 artists=102 songs=1200 done
+[   185.8s] A0.5 repeat=1 fold=2 artists=199 songs=2689 done
+[   189.0s] A0.75 repeat=1 fold=2 artists=300 songs=4502 done
+[   191.1s] S50 repeat=1 fold=2 artists=397 songs=3187 done
+[   191.8s] A0.125 repeat=1 fold=3 artists=54 songs=730 done
+[   192.8s] A0.25 repeat=1 fold=3 artists=103 songs=1395 done
+[   194.8s] A0.5 repeat=1 fold=3 artists=199 songs=2738 done
+[   198.2s] A0.75 repeat=1 fold=3 artists=299 songs=4539 done
+[   200.5s] S50 repeat=1 fold=3 artists=394 songs=3195 done
+[   201.2s] A0.125 repeat=1 fold=4 artists=53 songs=630 done
+[   202.2s] A0.25 repeat=1 fold=4 artists=102 songs=1418 done
+[   204.4s] A0.5 repeat=1 fold=4 artists=199 songs=3075 done
+[   207.5s] A0.75 repeat=1 fold=4 artists=298 songs=4457 done
+[   209.9s] S50 repeat=1 fold=4 artists=395 songs=3193 done
+[   210.9s] A0.125 repeat=2 fold=0 artists=52 songs=746 done
+[   212.2s] A0.25 repeat=2 fold=0 artists=101 songs=1573 done
+[   214.4s] A0.5 repeat=2 fold=0 artists=199 songs=3226 done
+[   218.1s] A0.75 repeat=2 fold=0 artists=297 songs=5003 done
+[   220.4s] S50 repeat=2 fold=0 artists=391 songs=3195 done
+[   221.2s] A0.125 repeat=2 fold=1 artists=51 songs=749 done
+[   222.3s] A0.25 repeat=2 fold=1 artists=100 songs=1531 done
+[   224.5s] A0.5 repeat=2 fold=1 artists=197 songs=3093 done
+[   228.1s] A0.75 repeat=2 fold=1 artists=295 songs=4793 done
+[   230.7s] S50 repeat=2 fold=1 artists=390 songs=3194 done
+[   231.5s] A0.125 repeat=2 fold=2 artists=53 songs=919 done
+[   232.9s] A0.25 repeat=2 fold=2 artists=102 songs=1741 done
+[   235.1s] A0.5 repeat=2 fold=2 artists=199 songs=3087 done
+[   238.4s] A0.75 repeat=2 fold=2 artists=300 songs=4732 done
+[   240.4s] S50 repeat=2 fold=2 artists=397 songs=3187 done
+[   241.3s] A0.125 repeat=2 fold=3 artists=53 songs=909 done
+[   242.6s] A0.25 repeat=2 fold=3 artists=102 songs=1701 done
+[   244.9s] A0.5 repeat=2 fold=3 artists=200 songs=3187 done
+[   248.3s] A0.75 repeat=2 fold=3 artists=299 songs=4593 done
+[   250.7s] S50 repeat=2 fold=3 artists=394 songs=3197 done
+[   251.5s] A0.125 repeat=2 fold=4 artists=53 songs=823 done
+[   252.8s] A0.25 repeat=2 fold=4 artists=102 songs=1706 done
+[   254.9s] A0.5 repeat=2 fold=4 artists=199 songs=2915 done
+[   258.2s] A0.75 repeat=2 fold=4 artists=299 songs=4586 done
+[   260.8s] S50 repeat=2 fold=4 artists=396 songs=3195 done
+[   261.9s] A0.125 repeat=3 fold=0 artists=51 songs=779 done
+[   263.1s] A0.25 repeat=3 fold=0 artists=101 songs=1510 done
+[   265.2s] A0.5 repeat=3 fold=0 artists=198 songs=2991 done
+[   268.4s] A0.75 repeat=3 fold=0 artists=296 songs=4565 done
+[   270.6s] S50 repeat=3 fold=0 artists=391 songs=3196 done
+[   271.3s] A0.125 repeat=3 fold=1 artists=52 songs=637 done
+[   272.4s] A0.25 repeat=3 fold=1 artists=101 songs=1405 done
+[   274.6s] A0.5 repeat=3 fold=1 artists=198 songs=3126 done
+[   277.7s] A0.75 repeat=3 fold=1 artists=297 songs=4508 done
+[   279.9s] S50 repeat=3 fold=1 artists=391 songs=3194 done
+[   280.6s] A0.125 repeat=3 fold=2 artists=53 songs=781 done
+[   281.7s] A0.25 repeat=3 fold=2 artists=102 songs=1528 done
+[   283.6s] A0.5 repeat=3 fold=2 artists=199 songs=3018 done
+[   286.7s] A0.75 repeat=3 fold=2 artists=300 songs=4483 done
+[   288.8s] S50 repeat=3 fold=2 artists=397 songs=3188 done
+[   289.6s] A0.125 repeat=3 fold=3 artists=53 songs=705 done
+[   290.8s] A0.25 repeat=3 fold=3 artists=102 songs=1501 done
+[   293.0s] A0.5 repeat=3 fold=3 artists=199 songs=2988 done
+[   296.2s] A0.75 repeat=3 fold=3 artists=298 songs=4585 done
+[   298.5s] S50 repeat=3 fold=3 artists=394 songs=3197 done
+[   299.5s] A0.125 repeat=3 fold=4 artists=53 songs=1004 done
+[   300.8s] A0.25 repeat=3 fold=4 artists=102 songs=1726 done
+[   303.5s] A0.5 repeat=3 fold=4 artists=200 songs=3668 done
+[   306.8s] A0.75 repeat=3 fold=4 artists=299 songs=4896 done
+[   309.1s] S50 repeat=3 fold=4 artists=395 songs=3193 done
+[   310.2s] A0.125 repeat=4 fold=0 artists=51 songs=595 done
+[   311.3s] A0.25 repeat=4 fold=0 artists=101 songs=1523 done
+[   313.5s] A0.5 repeat=4 fold=0 artists=198 songs=2964 done
+[   316.4s] A0.75 repeat=4 fold=0 artists=297 songs=4350 done
+[   318.8s] S50 repeat=4 fold=0 artists=391 songs=3196 done
+[   319.6s] A0.125 repeat=4 fold=1 artists=52 songs=811 done
+[   320.8s] A0.25 repeat=4 fold=1 artists=101 songs=1701 done
+[   323.1s] A0.5 repeat=4 fold=1 artists=199 songs=3393 done
+[   326.1s] A0.75 repeat=4 fold=1 artists=297 songs=4596 done
+[   328.3s] S50 repeat=4 fold=1 artists=391 songs=3194 done
+[   329.2s] A0.125 repeat=4 fold=2 artists=53 songs=962 done
+[   330.5s] A0.25 repeat=4 fold=2 artists=102 songs=1644 done
+[   332.6s] A0.5 repeat=4 fold=2 artists=199 songs=2963 done
+[   335.9s] A0.75 repeat=4 fold=2 artists=300 songs=4647 done
+[   338.2s] S50 repeat=4 fold=2 artists=397 songs=3188 done
+[   338.9s] A0.125 repeat=4 fold=3 artists=54 songs=844 done
+[   340.1s] A0.25 repeat=4 fold=3 artists=102 songs=1507 done
+[   342.1s] A0.5 repeat=4 fold=3 artists=199 songs=2979 done
+[   345.1s] A0.75 repeat=4 fold=3 artists=297 songs=4685 done
+[   347.8s] S50 repeat=4 fold=3 artists=393 songs=3196 done
+[   348.5s] A0.125 repeat=4 fold=4 artists=53 songs=660 done
+[   349.6s] A0.25 repeat=4 fold=4 artists=102 songs=1468 done
+[   351.8s] A0.5 repeat=4 fold=4 artists=200 songs=2907 done
+[   355.0s] A0.75 repeat=4 fold=4 artists=299 songs=4628 done
+[   357.3s] S50 repeat=4 fold=4 artists=396 songs=3194 done
+[   357.5s] {
+  "prereg_sha256": "563203e7cdc8cb43854ad99b48285bc6e0cd7cd39ba24df669909e4059c755b6",
+  "script_sha256": "6986eb22eb5b93b5c586615a2a8935cf14d64d25917b3a160384d1a028c7558a",
+  "round9_groups_sha256": "aced08fd4ebffcf4f6ed99831e996957d5f2906eea9d79654d71f1df3ab73dfc",
+  "sklearn_version": "1.9.1",
+  "timestamp": "2026-11-29T09:09:54.167293+00:00"
+}
+[   357.5s] {
+  "prereg_sha256": "563203e7cdc8cb43854ad99b48285bc6e0cd7cd39ba24df669909e4059c755b6",
+  "script_sha256": "6986eb22eb5b93b5c586615a2a8935cf14d64d25917b3a160384d1a028c7558a",
+  "round9_groups_sha256": "aced08fd4ebffcf4f6ed99831e996957d5f2906eea9d79654d71f1df3ab73dfc",
+  "sklearn_version": "1.9.1",
+  "timestamp": "2026-11-29T09:09:54.167293+00:00",
+  "stage": "round14_final",
+  "gate_passed": true,
+  "per_repeat": {
+    "A0.125": [
+      {
+        "repeat": 0,
+        "song_acc": 0.4334462099505079,
+        "song_bacc": 0.3669068551137612,
+        "merged_acc": 0.48736650169314927,
+        "mean_train_artists": 52.6,
+        "mean_train_songs": 843.0,
+        "fold_sizes": [
+          {
+            "repeat": 0,
+            "fold": 0,
+            "train_artists": 52,
+            "train_songs": 1143
+          },
+          {
+            "repeat": 0,
+            "fold": 1,
+            "train_artists": 53,
+            "train_songs": 803
+          },
+          {
+            "repeat": 0,
+            "fold": 2,
+            "train_artists": 53,
+            "train_songs": 671
+          },
+          {
+            "repeat": 0,
+            "fold": 3,
+            "train_artists": 51,
+            "train_songs": 731
+          },
+          {
+            "repeat": 0,
+            "fold": 4,
+            "train_artists": 54,
+            "train_songs": 867
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "song_acc": 0.4950507944777286,
+        "song_bacc": 0.41464364804686515,
+        "merged_acc": 0.6034123469653555,
+        "mean_train_artists": 52.6,
+        "mean_train_songs": 785.2,
+        "fold_sizes": [
+          {
+            "repeat": 1,
+            "fold": 0,
+            "train_artists": 52,
+            "train_songs": 1014
+          },
+          {
+            "repeat": 1,
+            "fold": 1,
+            "train_artists": 51,
+            "train_songs": 859
+          },
+          {
+            "repeat": 1,
+            "fold": 2,
+            "train_artists": 53,
+            "train_songs": 693
+          },
+          {
+            "repeat": 1,
+            "fold": 3,
+            "train_artists": 54,
+            "train_songs": 730
+          },
+          {
+            "repeat": 1,
+            "fold": 4,
+            "train_artists": 53,
+            "train_songs": 630
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "song_acc": 0.4986975774941391,
+        "song_bacc": 0.4248246140662905,
+        "merged_acc": 0.622818442302683,
+        "mean_train_artists": 52.4,
+        "mean_train_songs": 829.2,
+        "fold_sizes": [
+          {
+            "repeat": 2,
+            "fold": 0,
+            "train_artists": 52,
+            "train_songs": 746
+          },
+          {
+            "repeat": 2,
+            "fold": 1,
+            "train_artists": 51,
+            "train_songs": 749
+          },
+          {
+            "repeat": 2,
+            "fold": 2,
+            "train_artists": 53,
+            "train_songs": 919
+          },
+          {
+            "repeat": 2,
+            "fold": 3,
+            "train_artists": 53,
+            "train_songs": 909
+          },
+          {
+            "repeat": 2,
+            "fold": 4,
+            "train_artists": 53,
+            "train_songs": 823
+          }
+        ]
+      },
+      {
+        "repeat": 3,
+        "song_acc": 0.4907528002083876,
+        "song_bacc": 0.42145221694929624,
+        "merged_acc": 0.5599114352696014,
+        "mean_train_artists": 52.4,
+        "mean_train_songs": 781.2,
+        "fold_sizes": [
+          {
+            "repeat": 3,
+            "fold": 0,
+            "train_artists": 51,
+            "train_songs": 779
+          },
+          {
+            "repeat": 3,
+            "fold": 1,
+            "train_artists": 52,
+            "train_songs": 637
+          },
+          {
+            "repeat": 3,
+            "fold": 2,
+            "train_artists": 53,
+            "train_songs": 781
+          },
+          {
+            "repeat": 3,
+            "fold": 3,
+            "train_artists": 53,
+            "train_songs": 705
+          },
+          {
+            "repeat": 3,
+            "fold": 4,
+            "train_artists": 53,
+            "train_songs": 1004
+          }
+        ]
+      },
+      {
+        "repeat": 4,
+        "song_acc": 0.4804636624120865,
+        "song_bacc": 0.40559696543009305,
+        "merged_acc": 0.5604324042719458,
+        "mean_train_artists": 52.6,
+        "mean_train_songs": 774.4,
+        "fold_sizes": [
+          {
+            "repeat": 4,
+            "fold": 0,
+            "train_artists": 51,
+            "train_songs": 595
+          },
+          {
+            "repeat": 4,
+            "fold": 1,
+            "train_artists": 52,
+            "train_songs": 811
+          },
+          {
+            "repeat": 4,
+            "fold": 2,
+            "train_artists": 53,
+            "train_songs": 962
+          },
+          {
+            "repeat": 4,
+            "fold": 3,
+            "train_artists": 54,
+            "train_songs": 844
+          },
+          {
+            "repeat": 4,
+            "fold": 4,
+            "train_artists": 53,
+            "train_songs": 660
+          }
+        ]
+      }
+    ],
+    "A0.25": [
+      {
+        "repeat": 0,
+        "song_acc": 0.4923157072154207,
+        "song_bacc": 0.4173043220791932,
+        "merged_acc": 0.5777546235998958,
+        "mean_train_artists": 101.6,
+        "mean_train_songs": 1657.6,
+        "fold_sizes": [
+          {
+            "repeat": 0,
+            "fold": 0,
+            "train_artists": 102,
+            "train_songs": 1974
+          },
+          {
+            "repeat": 0,
+            "fold": 1,
+            "train_artists": 102,
+            "train_songs": 1481
+          },
+          {
+            "repeat": 0,
+            "fold": 2,
+            "train_artists": 102,
+            "train_songs": 1633
+          },
+          {
+            "repeat": 0,
+            "fold": 3,
+            "train_artists": 99,
+            "train_songs": 1619
+          },
+          {
+            "repeat": 0,
+            "fold": 4,
+            "train_artists": 103,
+            "train_songs": 1581
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "song_acc": 0.510158895545715,
+        "song_bacc": 0.4372390643711198,
+        "merged_acc": 0.6173482677780672,
+        "mean_train_artists": 101.8,
+        "mean_train_songs": 1455.4,
+        "fold_sizes": [
+          {
+            "repeat": 1,
+            "fold": 0,
+            "train_artists": 102,
+            "train_songs": 1691
+          },
+          {
+            "repeat": 1,
+            "fold": 1,
+            "train_artists": 100,
+            "train_songs": 1573
+          },
+          {
+            "repeat": 1,
+            "fold": 2,
+            "train_artists": 102,
+            "train_songs": 1200
+          },
+          {
+            "repeat": 1,
+            "fold": 3,
+            "train_artists": 103,
+            "train_songs": 1395
+          },
+          {
+            "repeat": 1,
+            "fold": 4,
+            "train_artists": 102,
+            "train_songs": 1418
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "song_acc": 0.5268299036207346,
+        "song_bacc": 0.45281960876854577,
+        "merged_acc": 0.6449596249023183,
+        "mean_train_artists": 101.4,
+        "mean_train_songs": 1650.4,
+        "fold_sizes": [
+          {
+            "repeat": 2,
+            "fold": 0,
+            "train_artists": 101,
+            "train_songs": 1573
+          },
+          {
+            "repeat": 2,
+            "fold": 1,
+            "train_artists": 100,
+            "train_songs": 1531
+          },
+          {
+            "repeat": 2,
+            "fold": 2,
+            "train_artists": 102,
+            "train_songs": 1741
+          },
+          {
+            "repeat": 2,
+            "fold": 3,
+            "train_artists": 102,
+            "train_songs": 1701
+          },
+          {
+            "repeat": 2,
+            "fold": 4,
+            "train_artists": 102,
+            "train_songs": 1706
+          }
+        ]
+      },
+      {
+        "repeat": 3,
+        "song_acc": 0.511591560302162,
+        "song_bacc": 0.4395007836798713,
+        "merged_acc": 0.6104454284970044,
+        "mean_train_artists": 101.6,
+        "mean_train_songs": 1534.0,
+        "fold_sizes": [
+          {
+            "repeat": 3,
+            "fold": 0,
+            "train_artists": 101,
+            "train_songs": 1510
+          },
+          {
+            "repeat": 3,
+            "fold": 1,
+            "train_artists": 101,
+            "train_songs": 1405
+          },
+          {
+            "repeat": 3,
+            "fold": 2,
+            "train_artists": 102,
+            "train_songs": 1528
+          },
+          {
+            "repeat": 3,
+            "fold": 3,
+            "train_artists": 102,
+            "train_songs": 1501
+          },
+          {
+            "repeat": 3,
+            "fold": 4,
+            "train_artists": 102,
+            "train_songs": 1726
+          }
+        ]
+      },
+      {
+        "repeat": 4,
+        "song_acc": 0.5022141182599635,
+        "song_bacc": 0.42634095508788117,
+        "merged_acc": 0.6147434227663454,
+        "mean_train_artists": 101.6,
+        "mean_train_songs": 1568.6,
+        "fold_sizes": [
+          {
+            "repeat": 4,
+            "fold": 0,
+            "train_artists": 101,
+            "train_songs": 1523
+          },
+          {
+            "repeat": 4,
+            "fold": 1,
+            "train_artists": 101,
+            "train_songs": 1701
+          },
+          {
+            "repeat": 4,
+            "fold": 2,
+            "train_artists": 102,
+            "train_songs": 1644
+          },
+          {
+            "repeat": 4,
+            "fold": 3,
+            "train_artists": 102,
+            "train_songs": 1507
+          },
+          {
+            "repeat": 4,
+            "fold": 4,
+            "train_artists": 102,
+            "train_songs": 1468
+          }
+        ]
+      }
+    ],
+    "A0.5": [
+      {
+        "repeat": 0,
+        "song_acc": 0.5381609794217244,
+        "song_bacc": 0.4673239148625761,
+        "merged_acc": 0.6717895285230528,
+        "mean_train_artists": 198.8,
+        "mean_train_songs": 3141.6,
+        "fold_sizes": [
+          {
+            "repeat": 0,
+            "fold": 0,
+            "train_artists": 198,
+            "train_songs": 3395
+          },
+          {
+            "repeat": 0,
+            "fold": 1,
+            "train_artists": 198,
+            "train_songs": 3194
+          },
+          {
+            "repeat": 0,
+            "fold": 2,
+            "train_artists": 199,
+            "train_songs": 2940
+          },
+          {
+            "repeat": 0,
+            "fold": 3,
+            "train_artists": 198,
+            "train_songs": 3146
+          },
+          {
+            "repeat": 0,
+            "fold": 4,
+            "train_artists": 201,
+            "train_songs": 3033
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "song_acc": 0.5392029174264131,
+        "song_bacc": 0.4664972488462838,
+        "merged_acc": 0.6663193539984371,
+        "mean_train_artists": 198.8,
+        "mean_train_songs": 3020.8,
+        "fold_sizes": [
+          {
+            "repeat": 1,
+            "fold": 0,
+            "train_artists": 199,
+            "train_songs": 3340
+          },
+          {
+            "repeat": 1,
+            "fold": 1,
+            "train_artists": 198,
+            "train_songs": 3262
+          },
+          {
+            "repeat": 1,
+            "fold": 2,
+            "train_artists": 199,
+            "train_songs": 2689
+          },
+          {
+            "repeat": 1,
+            "fold": 3,
+            "train_artists": 199,
+            "train_songs": 2738
+          },
+          {
+            "repeat": 1,
+            "fold": 4,
+            "train_artists": 199,
+            "train_songs": 3075
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "song_acc": 0.5540505339932275,
+        "song_bacc": 0.4814569500447707,
+        "merged_acc": 0.6824693930711123,
+        "mean_train_artists": 198.8,
+        "mean_train_songs": 3101.6,
+        "fold_sizes": [
+          {
+            "repeat": 2,
+            "fold": 0,
+            "train_artists": 199,
+            "train_songs": 3226
+          },
+          {
+            "repeat": 2,
+            "fold": 1,
+            "train_artists": 197,
+            "train_songs": 3093
+          },
+          {
+            "repeat": 2,
+            "fold": 2,
+            "train_artists": 199,
+            "train_songs": 3087
+          },
+          {
+            "repeat": 2,
+            "fold": 3,
+            "train_artists": 200,
+            "train_songs": 3187
+          },
+          {
+            "repeat": 2,
+            "fold": 4,
+            "train_artists": 199,
+            "train_songs": 2915
+          }
+        ]
+      },
+      {
+        "repeat": 3,
+        "song_acc": 0.547668663714509,
+        "song_bacc": 0.47607116462365706,
+        "merged_acc": 0.6725709820265694,
+        "mean_train_artists": 198.8,
+        "mean_train_songs": 3158.2,
+        "fold_sizes": [
+          {
+            "repeat": 3,
+            "fold": 0,
+            "train_artists": 198,
+            "train_songs": 2991
+          },
+          {
+            "repeat": 3,
+            "fold": 1,
+            "train_artists": 198,
+            "train_songs": 3126
+          },
+          {
+            "repeat": 3,
+            "fold": 2,
+            "train_artists": 199,
+            "train_songs": 3018
+          },
+          {
+            "repeat": 3,
+            "fold": 3,
+            "train_artists": 199,
+            "train_songs": 2988
+          },
+          {
+            "repeat": 3,
+            "fold": 4,
+            "train_artists": 200,
+            "train_songs": 3668
+          }
+        ]
+      },
+      {
+        "repeat": 4,
+        "song_acc": 0.5425892159416514,
+        "song_bacc": 0.47084377025860646,
+        "merged_acc": 0.6669705652513676,
+        "mean_train_artists": 199.0,
+        "mean_train_songs": 3041.2,
+        "fold_sizes": [
+          {
+            "repeat": 4,
+            "fold": 0,
+            "train_artists": 198,
+            "train_songs": 2964
+          },
+          {
+            "repeat": 4,
+            "fold": 1,
+            "train_artists": 199,
+            "train_songs": 3393
+          },
+          {
+            "repeat": 4,
+            "fold": 2,
+            "train_artists": 199,
+            "train_songs": 2963
+          },
+          {
+            "repeat": 4,
+            "fold": 3,
+            "train_artists": 199,
+            "train_songs": 2979
+          },
+          {
+            "repeat": 4,
+            "fold": 4,
+            "train_artists": 200,
+            "train_songs": 2907
+          }
+        ]
+      }
+    ],
+    "A0.75": [
+      {
+        "repeat": 0,
+        "song_acc": 0.5561344100026049,
+        "song_bacc": 0.48612575321840384,
+        "merged_acc": 0.7108622036988799,
+        "mean_train_artists": 298.2,
+        "mean_train_songs": 4701.2,
+        "fold_sizes": [
+          {
+            "repeat": 0,
+            "fold": 0,
+            "train_artists": 296,
+            "train_songs": 4826
+          },
+          {
+            "repeat": 0,
+            "fold": 1,
+            "train_artists": 298,
+            "train_songs": 4856
+          },
+          {
+            "repeat": 0,
+            "fold": 2,
+            "train_artists": 300,
+            "train_songs": 4543
+          },
+          {
+            "repeat": 0,
+            "fold": 3,
+            "train_artists": 297,
+            "train_songs": 4795
+          },
+          {
+            "repeat": 0,
+            "fold": 4,
+            "train_artists": 300,
+            "train_songs": 4486
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "song_acc": 0.5584787705131544,
+        "song_bacc": 0.4864659431190877,
+        "merged_acc": 0.6932794998697578,
+        "mean_train_artists": 298.2,
+        "mean_train_songs": 4619.6,
+        "fold_sizes": [
+          {
+            "repeat": 1,
+            "fold": 0,
+            "train_artists": 298,
+            "train_songs": 4819
+          },
+          {
+            "repeat": 1,
+            "fold": 1,
+            "train_artists": 296,
+            "train_songs": 4781
+          },
+          {
+            "repeat": 1,
+            "fold": 2,
+            "train_artists": 300,
+            "train_songs": 4502
+          },
+          {
+            "repeat": 1,
+            "fold": 3,
+            "train_artists": 299,
+            "train_songs": 4539
+          },
+          {
+            "repeat": 1,
+            "fold": 4,
+            "train_artists": 298,
+            "train_songs": 4457
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "song_acc": 0.5695493618129721,
+        "song_bacc": 0.500808783523646,
+        "merged_acc": 0.7047408179213337,
+        "mean_train_artists": 298.0,
+        "mean_train_songs": 4741.4,
+        "fold_sizes": [
+          {
+            "repeat": 2,
+            "fold": 0,
+            "train_artists": 297,
+            "train_songs": 5003
+          },
+          {
+            "repeat": 2,
+            "fold": 1,
+            "train_artists": 295,
+            "train_songs": 4793
+          },
+          {
+            "repeat": 2,
+            "fold": 2,
+            "train_artists": 300,
+            "train_songs": 4732
+          },
+          {
+            "repeat": 2,
+            "fold": 3,
+            "train_artists": 299,
+            "train_songs": 4593
+          },
+          {
+            "repeat": 2,
+            "fold": 4,
+            "train_artists": 299,
+            "train_songs": 4586
+          }
+        ]
+      },
+      {
+        "repeat": 3,
+        "song_acc": 0.562125553529565,
+        "song_bacc": 0.4907194783973408,
+        "merged_acc": 0.6960145871320657,
+        "mean_train_artists": 298.0,
+        "mean_train_songs": 4607.4,
+        "fold_sizes": [
+          {
+            "repeat": 3,
+            "fold": 0,
+            "train_artists": 296,
+            "train_songs": 4565
+          },
+          {
+            "repeat": 3,
+            "fold": 1,
+            "train_artists": 297,
+            "train_songs": 4508
+          },
+          {
+            "repeat": 3,
+            "fold": 2,
+            "train_artists": 300,
+            "train_songs": 4483
+          },
+          {
+            "repeat": 3,
+            "fold": 3,
+            "train_artists": 298,
+            "train_songs": 4585
+          },
+          {
+            "repeat": 3,
+            "fold": 4,
+            "train_artists": 299,
+            "train_songs": 4896
+          }
+        ]
+      },
+      {
+        "repeat": 4,
+        "song_acc": 0.5685074238082835,
+        "song_bacc": 0.49650472188690353,
+        "merged_acc": 0.6878093253451419,
+        "mean_train_artists": 298.0,
+        "mean_train_songs": 4581.2,
+        "fold_sizes": [
+          {
+            "repeat": 4,
+            "fold": 0,
+            "train_artists": 297,
+            "train_songs": 4350
+          },
+          {
+            "repeat": 4,
+            "fold": 1,
+            "train_artists": 297,
+            "train_songs": 4596
+          },
+          {
+            "repeat": 4,
+            "fold": 2,
+            "train_artists": 300,
+            "train_songs": 4647
+          },
+          {
+            "repeat": 4,
+            "fold": 3,
+            "train_artists": 297,
+            "train_songs": 4685
+          },
+          {
+            "repeat": 4,
+            "fold": 4,
+            "train_artists": 299,
+            "train_songs": 4628
+          }
+        ]
+      }
+    ],
+    "A1.0": [
+      {
+        "repeat": 0,
+        "song_acc": 0.5608231310237041,
+        "song_bacc": 0.49310786341140433,
+        "merged_acc": 0.7229747330033863,
+        "mean_train_artists": 393.6,
+        "mean_train_songs": 6142.4,
+        "fold_sizes": [
+          {
+            "repeat": 0,
+            "fold": 0,
+            "train_artists": 390,
+            "train_songs": 6144
+          },
+          {
+            "repeat": 0,
+            "fold": 1,
+            "train_artists": 393,
+            "train_songs": 6145
+          },
+          {
+            "repeat": 0,
+            "fold": 2,
+            "train_artists": 397,
+            "train_songs": 6131
+          },
+          {
+            "repeat": 0,
+            "fold": 3,
+            "train_artists": 392,
+            "train_songs": 6146
+          },
+          {
+            "repeat": 0,
+            "fold": 4,
+            "train_artists": 396,
+            "train_songs": 6146
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "song_acc": 0.5643396717895285,
+        "song_bacc": 0.49587864200512816,
+        "merged_acc": 0.7119041417035686,
+        "mean_train_artists": 393.6,
+        "mean_train_songs": 6142.4,
+        "fold_sizes": [
+          {
+            "repeat": 1,
+            "fold": 0,
+            "train_artists": 392,
+            "train_songs": 6146
+          },
+          {
+            "repeat": 1,
+            "fold": 1,
+            "train_artists": 390,
+            "train_songs": 6145
+          },
+          {
+            "repeat": 1,
+            "fold": 2,
+            "train_artists": 397,
+            "train_songs": 6131
+          },
+          {
+            "repeat": 1,
+            "fold": 3,
+            "train_artists": 394,
+            "train_songs": 6144
+          },
+          {
+            "repeat": 1,
+            "fold": 4,
+            "train_artists": 395,
+            "train_songs": 6146
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "song_acc": 0.5647303985412868,
+        "song_bacc": 0.4984051760974041,
+        "merged_acc": 0.7134670487106017,
+        "mean_train_artists": 393.6,
+        "mean_train_songs": 6142.4,
+        "fold_sizes": [
+          {
+            "repeat": 2,
+            "fold": 0,
+            "train_artists": 391,
+            "train_songs": 6145
+          },
+          {
+            "repeat": 2,
+            "fold": 1,
+            "train_artists": 390,
+            "train_songs": 6145
+          },
+          {
+            "repeat": 2,
+            "fold": 2,
+            "train_artists": 397,
+            "train_songs": 6131
+          },
+          {
+            "repeat": 2,
+            "fold": 3,
+            "train_artists": 394,
+            "train_songs": 6145
+          },
+          {
+            "repeat": 2,
+            "fold": 4,
+            "train_artists": 396,
+            "train_songs": 6146
+          }
+        ]
+      },
+      {
+        "repeat": 3,
+        "song_acc": 0.5631674915342537,
+        "song_bacc": 0.49654152112749594,
+        "merged_acc": 0.7121646262047409,
+        "mean_train_artists": 393.6,
+        "mean_train_songs": 6142.4,
+        "fold_sizes": [
+          {
+            "repeat": 3,
+            "fold": 0,
+            "train_artists": 391,
+            "train_songs": 6145
+          },
+          {
+            "repeat": 3,
+            "fold": 1,
+            "train_artists": 391,
+            "train_songs": 6144
+          },
+          {
+            "repeat": 3,
+            "fold": 2,
+            "train_artists": 397,
+            "train_songs": 6131
+          },
+          {
+            "repeat": 3,
+            "fold": 3,
+            "train_artists": 394,
+            "train_songs": 6146
+          },
+          {
+            "repeat": 3,
+            "fold": 4,
+            "train_artists": 395,
+            "train_songs": 6146
+          }
+        ]
+      },
+      {
+        "repeat": 4,
+        "song_acc": 0.5632977337848398,
+        "song_bacc": 0.49866878292847383,
+        "merged_acc": 0.7162021359729096,
+        "mean_train_artists": 393.6,
+        "mean_train_songs": 6142.4,
+        "fold_sizes": [
+          {
+            "repeat": 4,
+            "fold": 0,
+            "train_artists": 391,
+            "train_songs": 6145
+          },
+          {
+            "repeat": 4,
+            "fold": 1,
+            "train_artists": 391,
+            "train_songs": 6144
+          },
+          {
+            "repeat": 4,
+            "fold": 2,
+            "train_artists": 397,
+            "train_songs": 6131
+          },
+          {
+            "repeat": 4,
+            "fold": 3,
+            "train_artists": 393,
+            "train_songs": 6146
+          },
+          {
+            "repeat": 4,
+            "fold": 4,
+            "train_artists": 396,
+            "train_songs": 6146
+          }
+        ]
+      }
+    ],
+    "S50": [
+      {
+        "repeat": 0,
+        "song_acc": 0.5599114352696014,
+        "song_bacc": 0.4908432211028164,
+        "merged_acc": 0.7013545194060954,
+        "mean_train_artists": 393.6,
+        "mean_train_songs": 3193.6,
+        "fold_sizes": [
+          {
+            "repeat": 0,
+            "fold": 0,
+            "train_artists": 390,
+            "train_songs": 3192
+          },
+          {
+            "repeat": 0,
+            "fold": 1,
+            "train_artists": 393,
+            "train_songs": 3199
+          },
+          {
+            "repeat": 0,
+            "fold": 2,
+            "train_artists": 397,
+            "train_songs": 3187
+          },
+          {
+            "repeat": 0,
+            "fold": 3,
+            "train_artists": 392,
+            "train_songs": 3197
+          },
+          {
+            "repeat": 0,
+            "fold": 4,
+            "train_artists": 396,
+            "train_songs": 3193
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "song_acc": 0.5622557957801511,
+        "song_bacc": 0.4895666488327648,
+        "merged_acc": 0.7078666319353999,
+        "mean_train_artists": 393.6,
+        "mean_train_songs": 3193.6,
+        "fold_sizes": [
+          {
+            "repeat": 1,
+            "fold": 0,
+            "train_artists": 392,
+            "train_songs": 3198
+          },
+          {
+            "repeat": 1,
+            "fold": 1,
+            "train_artists": 390,
+            "train_songs": 3195
+          },
+          {
+            "repeat": 1,
+            "fold": 2,
+            "train_artists": 397,
+            "train_songs": 3187
+          },
+          {
+            "repeat": 1,
+            "fold": 3,
+            "train_artists": 394,
+            "train_songs": 3195
+          },
+          {
+            "repeat": 1,
+            "fold": 4,
+            "train_artists": 395,
+            "train_songs": 3193
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "song_acc": 0.5639489450377703,
+        "song_bacc": 0.49352408357328664,
+        "merged_acc": 0.6999218546496484,
+        "mean_train_artists": 393.6,
+        "mean_train_songs": 3193.6,
+        "fold_sizes": [
+          {
+            "repeat": 2,
+            "fold": 0,
+            "train_artists": 391,
+            "train_songs": 3195
+          },
+          {
+            "repeat": 2,
+            "fold": 1,
+            "train_artists": 390,
+            "train_songs": 3194
+          },
+          {
+            "repeat": 2,
+            "fold": 2,
+            "train_artists": 397,
+            "train_songs": 3187
+          },
+          {
+            "repeat": 2,
+            "fold": 3,
+            "train_artists": 394,
+            "train_songs": 3197
+          },
+          {
+            "repeat": 2,
+            "fold": 4,
+            "train_artists": 396,
+            "train_songs": 3195
+          }
+        ]
+      },
+      {
+        "repeat": 3,
+        "song_acc": 0.5696796040635582,
+        "song_bacc": 0.4984426429038816,
+        "merged_acc": 0.7122948684553269,
+        "mean_train_artists": 393.6,
+        "mean_train_songs": 3193.6,
+        "fold_sizes": [
+          {
+            "repeat": 3,
+            "fold": 0,
+            "train_artists": 391,
+            "train_songs": 3196
+          },
+          {
+            "repeat": 3,
+            "fold": 1,
+            "train_artists": 391,
+            "train_songs": 3194
+          },
+          {
+            "repeat": 3,
+            "fold": 2,
+            "train_artists": 397,
+            "train_songs": 3188
+          },
+          {
+            "repeat": 3,
+            "fold": 3,
+            "train_artists": 394,
+            "train_songs": 3197
+          },
+          {
+            "repeat": 3,
+            "fold": 4,
+            "train_artists": 395,
+            "train_songs": 3193
+          }
+        ]
+      },
+      {
+        "repeat": 4,
+        "song_acc": 0.5630372492836676,
+        "song_bacc": 0.49274996962379014,
+        "merged_acc": 0.6984891898932013,
+        "mean_train_artists": 393.6,
+        "mean_train_songs": 3193.6,
+        "fold_sizes": [
+          {
+            "repeat": 4,
+            "fold": 0,
+            "train_artists": 391,
+            "train_songs": 3196
+          },
+          {
+            "repeat": 4,
+            "fold": 1,
+            "train_artists": 391,
+            "train_songs": 3194
+          },
+          {
+            "repeat": 4,
+            "fold": 2,
+            "train_artists": 397,
+            "train_songs": 3188
+          },
+          {
+            "repeat": 4,
+            "fold": 3,
+            "train_artists": 393,
+            "train_songs": 3196
+          },
+          {
+            "repeat": 4,
+            "fold": 4,
+            "train_artists": 396,
+            "train_songs": 3194
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "A0.125": {
+      "song_acc": {
+        "mean": 0.47968220890856994,
+        "min": 0.4334462099505079,
+        "max": 0.4986975774941391
+      },
+      "song_bacc": {
+        "mean": 0.40668485992126124,
+        "min": 0.3669068551137612,
+        "max": 0.4248246140662905
+      },
+      "merged_acc": {
+        "mean": 0.566788226100547,
+        "min": 0.48736650169314927,
+        "max": 0.622818442302683
+      },
+      "mean_train_artists": {
+        "mean": 52.52,
+        "min": 52.4,
+        "max": 52.6
+      },
+      "mean_train_songs": {
+        "mean": 802.6000000000001,
+        "min": 774.4,
+        "max": 843.0
+      }
+    },
+    "A0.25": {
+      "song_acc": {
+        "mean": 0.5086220369887993,
+        "min": 0.4923157072154207,
+        "max": 0.5268299036207346
+      },
+      "song_bacc": {
+        "mean": 0.43464094679732224,
+        "min": 0.4173043220791932,
+        "max": 0.45281960876854577
+      },
+      "merged_acc": {
+        "mean": 0.6130502735087262,
+        "min": 0.5777546235998958,
+        "max": 0.6449596249023183
+      },
+      "mean_train_artists": {
+        "mean": 101.6,
+        "min": 101.4,
+        "max": 101.8
+      },
+      "mean_train_songs": {
+        "mean": 1573.2,
+        "min": 1455.4,
+        "max": 1657.6
+      }
+    },
+    "A0.5": {
+      "song_acc": {
+        "mean": 0.5443344620995051,
+        "min": 0.5381609794217244,
+        "max": 0.5540505339932275
+      },
+      "song_bacc": {
+        "mean": 0.47243860972717877,
+        "min": 0.4664972488462838,
+        "max": 0.4814569500447707
+      },
+      "merged_acc": {
+        "mean": 0.6720239645741078,
+        "min": 0.6663193539984371,
+        "max": 0.6824693930711123
+      },
+      "mean_train_artists": {
+        "mean": 198.84,
+        "min": 198.8,
+        "max": 199.0
+      },
+      "mean_train_songs": {
+        "mean": 3092.6800000000003,
+        "min": 3020.8,
+        "max": 3158.2
+      }
+    },
+    "A0.75": {
+      "song_acc": {
+        "mean": 0.5629591039333159,
+        "min": 0.5561344100026049,
+        "max": 0.5695493618129721
+      },
+      "song_bacc": {
+        "mean": 0.49212493602907637,
+        "min": 0.48612575321840384,
+        "max": 0.500808783523646
+      },
+      "merged_acc": {
+        "mean": 0.6985412867934359,
+        "min": 0.6878093253451419,
+        "max": 0.7108622036988799
+      },
+      "mean_train_artists": {
+        "mean": 298.08000000000004,
+        "min": 298.0,
+        "max": 298.2
+      },
+      "mean_train_songs": {
+        "mean": 4650.16,
+        "min": 4581.2,
+        "max": 4741.4
+      }
+    },
+    "A1.0": {
+      "song_acc": {
+        "mean": 0.5632716853347226,
+        "min": 0.5608231310237041,
+        "max": 0.5647303985412868
+      },
+      "song_bacc": {
+        "mean": 0.49652039711398127,
+        "min": 0.49310786341140433,
+        "max": 0.49866878292847383
+      },
+      "merged_acc": {
+        "mean": 0.7153425371190414,
+        "min": 0.7119041417035686,
+        "max": 0.7229747330033863
+      },
+      "mean_train_artists": {
+        "mean": 393.6,
+        "min": 393.6,
+        "max": 393.6
+      },
+      "mean_train_songs": {
+        "mean": 6142.4,
+        "min": 6142.4,
+        "max": 6142.4
+      }
+    },
+    "S50": {
+      "song_acc": {
+        "mean": 0.5637666058869496,
+        "min": 0.5599114352696014,
+        "max": 0.5696796040635582
+      },
+      "song_bacc": {
+        "mean": 0.4930253132073079,
+        "min": 0.4895666488327648,
+        "max": 0.4984426429038816
+      },
+      "merged_acc": {
+        "mean": 0.7039854128679345,
+        "min": 0.6984891898932013,
+        "max": 0.7122948684553269
+      },
+      "mean_train_artists": {
+        "mean": 393.6,
+        "min": 393.6,
+        "max": 393.6
+      },
+      "mean_train_songs": {
+        "mean": 3193.6,
+        "min": 3193.6,
+        "max": 3193.6
+      }
+    }
+  },
+  "D": [
+    0.022662151601979708,
+    0.025136754363115354,
+    0.010679864548059359,
+    0.015498827819744765,
+    0.02070851784318839
+  ],
+  "E": [
+    0.021750455847877048,
+    0.023052878353737927,
+    0.00989841104454281,
+    0.02201094034904927,
+    0.02044803334201617
+  ],
+  "interpretations": {
+    "D": "部分趨平",
+    "E": "同樣的歌數，多一些歌手比較有用"
+  },
+  "power_law": {
+    "a": 0.7010108799458511,
+    "b": 0.6107881966349185,
+    "c": 0.2546686457515069,
+    "predictions": {
+      "486": 0.574627892945525,
+      "972": 0.5950792355023191
+    },
+    "n": [
+      52.52,
+      101.6,
+      198.84,
+      298.08000000000004,
+      393.6
+    ],
+    "song_acc": [
+      0.47968220890856994,
+      0.5086220369887993,
+      0.5443344620995051,
+      0.5629591039333159,
+      0.5632716853347226
+    ]
+  },
+  "seconds": 357.5088484999724
+}
