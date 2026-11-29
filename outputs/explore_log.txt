@@ -130,4 +130,4 @@ features: num=171  raw=154  tags=4786  title=8000
   tabm_r4    OOF bal-acc=0.7129  (57s)
   tabpfn_r4  OOF bal-acc=0.6907  (408s)
 [ 153.4 min]   train+valid refit test {'test_acc': 0.5561, 'test_macro_f1': 0.5622, 'test_ci95': [0.5093, 0.6028]}
-[ 153.4 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\explore_results.json
+[ 153.4 min] saved outputs/explore_results.json

@@ -1,7 +1,7 @@
 # 研究路線圖與 GPU 排程（2026-11-27）
 
 研究目標：回答原始問題第 4 點（舊模型為何卡在約 52%、新方法進步多少、原因），以有預先登記、可重現的方法比較為準，不是部署。
-報告草稿：`docs/report_draft.md`（目前在 worktree `C:\software-dev\wt-report-draft`，分支 `work/report-draft`）。
+報告草稿：`docs/report_draft.md`（目前在 worktree `<workspace>/wt-report-draft`，分支 `work/report-draft`）。
 
 ## 各路線狀態
 
@@ -46,7 +46,7 @@
 
 - 是否 commit 本日新增的檔案（目前全部未 commit；分支 `feat/gpu-ensemble-exploration` 未 push）。
 - 報告的讀者（給自己或給他人；若給他人，發佈成可分享的頁面）。
-- 研究結束後是否刪除 Hugging Face 模型快取（記錄於 `C:\software-dev\temp-folders.md`）。
+- 研究結束後是否刪除 Hugging Face 模型快取（記錄於 `<workspace>/temp-folders.md`）。
 
 ---
 

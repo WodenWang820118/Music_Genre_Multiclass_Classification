@@ -23,11 +23,11 @@ features: num=171  raw=154  tags=4760  title=8000
 [  13.2 min]   passes {'M1': False, 'M2': False, 'M3': False, 'M4': False, 'M5': True} -> selection before the LOCO gate: M5
 [  13.2 min] C3 under leave-cluster-out (always: shared loco_* caches and outputs/loco_reference.json)
 [  13.5 min]     stacker loco C r0: n_iter [747, 698, 725, 813, 843]
-[  13.5 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\loco_reference.json
+[  13.5 min] saved outputs/loco_reference.json
 [  13.5 min] leave-cluster-out gate for M5
   moe_r0     OOF bal-acc=0.6387  (152s)
 [  16.1 min]     stacker loco M5 r0: n_iter [585, 530, 568, 820, 845]
 [  16.1 min]   LOCO balanced acc: {'C': 0.6207617437419711, 'M5': 0.6215710413317139}
 [  16.1 min] -> round-4 selection: M5
-[  16.1 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\explore4_gpu_results_Sstar+qemb.json
+[  16.1 min] saved outputs/explore4_gpu_results_Sstar+qemb.json
 exit=0

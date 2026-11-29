@@ -8,4 +8,4 @@
 [21:50:27    0.8 min]   test F1 (lyric pairs 14, rows 25, groups [17, 17, 17, 17, 17]): acc R1 0.5271, R2 0.6065; Dmap +0.0794 [+0.0166, +0.1422] (7s)
 [21:50:36    0.9 min]   test F2 (z from repeat 0's 5 fold models): acc R0 0.5350, R1 0.5598, R2 0.7444; Dmap +0.1846 [+0.1265, +0.2426] (8s)
 [21:50:36    0.9 min]   test: holds {'F1': True, 'F2': True, 'F3': True, 'F4': True}
-[21:50:36    0.9 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\round5_diag_followup.json and C:\software-dev\Music_Genre_Multiclass_Classification\outputs\round5_diag_followup_summary.md
+[21:50:36    0.9 min] saved outputs/round5_diag_followup.json and outputs/round5_diag_followup_summary.md

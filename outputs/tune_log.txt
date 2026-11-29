@@ -92,7 +92,7 @@
 [21:46:30  123.0 min]   moe t14: objective 0.7235 (-0.0033 vs C4), single OOF 0.6855  {'n_experts': 3, 'h1': 128, 'h2': 64, 'lr': 0.001, 'wd': 1e-05, 'bs': 256}
 [21:48:54  125.4 min]   moe t15: objective 0.7247 (-0.0021 vs C4), single OOF 0.6926  {'n_experts': 2, 'h1': 384, 'h2': 192, 'lr': 0.0005, 'wd': 0.01, 'bs': 128}
 [21:48:54  125.4 min]   -> moe: winner t09 objective 0.7308 (candidate)
-[21:48:54  125.4 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\tune_search.json
+[21:48:54  125.4 min] saved outputs/tune_search.json
 [21:53:12    0.0 min]   NOTE: search ran with script sha256 cc57faac4c56f4a03c432809ba831366f6dddf1d2e2e71ae404c11f3a88dcf9e; confirm runs 50402672612946b9140b5aa9aa20a569fbb7ad59bd8ed2f4e45363b847a6a4c2
 [21:53:12    0.0 min] === tuning confirm, started 2026-11-27 21:53:12 +0800; script sha256 50402672612946b9140b5aa9aa20a569fbb7ad59bd8ed2f4e45363b847a6a4c2
 [21:53:31    0.3 min]   C4 stack scores [0.7268, 0.7262, 0.7337, 0.7282, 0.7317] mean 0.7293; max |diff| vs round 4 0.00e+00
@@ -117,7 +117,7 @@
 [22:40:44   47.5 min] step 4: leave-cluster-out gate
 [22:48:23   55.2 min]   LOCO balanced acc: C4 0.6216, tuned 0.6334 -> pass
 [22:48:23   55.2 min] -> selection: C5 = {"is_c4": false, "swaps": {"xgb_audio": {"tid": "t12", "hp": {"max_depth": 8, "learning_rate": 0.03, "subsample": 0.8702556891398492, "colsample_bytree": 0.6463065026977195, "min_child_weight": 8.0, "reg_lambda": 2.0, "reg_alpha": 1.0}}, "tabm": {"tid": "t03", "hp": {"lr": 0.002, "wd": 0.0003, "bs": 128}}, "moe": {"tid": "t09", "hp": {"n_experts": 6, "h1": 384, "h2": 192, "lr": 0.001, "wd": 0.001, "bs": 128}}}, "C": 0.01, "train_cv_scores": [0.7389090955361229, 0.7383542972946188, 0.7420603264161431, 0.7397279073624158, 0.7335375796556972], "train_cv_mean": 0.7385178412529996}
-[22:48:23   55.2 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\tune_selection.json
+[22:48:23   55.2 min] saved outputs/tune_selection.json
 [22:48:49    0.0 min] === tuning final, started 2026-11-27 22:48:49 +0800; selection: {'is_c4': False, 'swaps': {'xgb_audio': {'tid': 't12', 'hp': {'max_depth': 8, 'learning_rate': 0.03, 'subsample': 0.8702556891398492, 'colsample_bytree': 0.6463065026977195, 'min_child_weight': 8.0, 'reg_lambda': 2.0, 'reg_alpha': 1.0}}, 'tabm': {'tid': 't03', 'hp': {'lr': 0.002, 'wd': 0.0003, 'bs': 128}}, 'moe': {'tid': 't09', 'hp': {'n_experts': 6, 'h1': 384, 'h2': 192, 'lr': 0.001, 'wd': 0.001, 'bs': 128}}}, 'C': 0.01, 'train_cv_scores': [0.7389090955361229, 0.7383542972946188, 0.7420603264161431, 0.7397279073624158, 0.7335375796556972], 'train_cv_mean': 0.7385178412529996}
 [22:48:52    0.0 min]   C4 held-out probabilities vs analysis_inputs.npz: max |diff| 0.00e+00
 [22:49:01    0.2 min]   C5 train CV scores recomputed from the cache: max |diff| vs the selection 0.00e+00
@@ -126,7 +126,7 @@
 [22:49:02    0.2 min]   C4: valid 0.6533  test 0.5514  macro-F1 0.5594  CI95 [0.5047, 0.5981]
 [22:49:02    0.2 min]   C5: valid 0.6711  test 0.5421  macro-F1 0.5456  CI95 [0.4953, 0.5888]
 [22:49:02    0.2 min]   McNemar C5 vs C4: {'ref_only_correct': 9, 'new_only_correct': 5, 'p_value': 0.424}
-[22:49:02    0.2 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\tune_results.json and C:\software-dev\Music_Genre_Multiclass_Classification\outputs\tune_summary.md
+[22:49:02    0.2 min] saved outputs/tune_results.json and outputs/tune_summary.md
 [22:49:20    0.0 min] === tuning refit (train+valid -> test), started 2026-11-27 22:49:20 +0800
 [23:35:40   46.3 min]   C5 train+valid refit: {'test_acc': 0.5631, 'test_macro_f1': 0.5664, 'test_ci95': [0.5164, 0.6098]} (C4 refit: {'test_acc': 0.5584, 'test_macro_f1': 0.5634, 'test_ci95': [0.5117, 0.6051]})
-[23:35:40   46.3 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\tune_refit.json
+[23:35:40   46.3 min] saved outputs/tune_refit.json

@@ -1,5 +1,8 @@
 # Output files, by round
 
+Archived records and logs use repository-relative paths or placeholders for machine-specific locations.
+Where an archived file cites the hash of another redacted file, the hash refers to the published copy.
+
 The files are kept in one flat folder because the pre-registrations and the report cite them by path. This
 index groups them. `*_log.txt` are run logs, `*_summary.md` are readable summaries, `*.started` are the markers
 written before a one-off held-out step read any label. `outputs/cache/` (models and features, not in git) is
