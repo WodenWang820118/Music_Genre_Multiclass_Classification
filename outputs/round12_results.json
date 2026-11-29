@@ -1,0 +1,317 @@
+{
+  "prereg_sha256": "0b97edd15bab22d1be7e3f0c93b19560bed140ba08083597befee0b91316a87f",
+  "script_sha256": "2c4a6dbf4d988ba202f927f40c7a5ba2b3022736513619ab2d7b217ffe168404",
+  "round9_groups_sha256": "aced08fd4ebffcf4f6ed99831e996957d5f2906eea9d79654d71f1df3ab73dfc",
+  "sklearn_version": "1.9.1",
+  "timestamp": "2026-11-29T08:01:35.015635+00:00",
+  "stage": "round12_final",
+  "gate": {
+    "prereg_sha256": "0b97edd15bab22d1be7e3f0c93b19560bed140ba08083597befee0b91316a87f",
+    "script_sha256": "2c4a6dbf4d988ba202f927f40c7a5ba2b3022736513619ab2d7b217ffe168404",
+    "round9_groups_sha256": "aced08fd4ebffcf4f6ed99831e996957d5f2906eea9d79654d71f1df3ab73dfc",
+    "sklearn_version": "1.9.1",
+    "timestamp": "2026-11-29T08:01:20.843093+00:00",
+    "stage": "round12_gate",
+    "passed": true,
+    "pipeline": {
+      "repeat": 0,
+      "song_acc": 0.5741078405834853,
+      "song_bacc": 0.4939780043698423,
+      "merged_acc": 0.6810367283146653,
+      "merged_bacc": 0.585509647148273
+    },
+    "reference": {
+      "song_acc": 0.5741078405834853,
+      "song_bacc": 0.4939780043698423,
+      "merged_acc": 0.6810367283146653,
+      "merged_bacc": 0.585509647148273
+    },
+    "per_repeat": {
+      "W4": [
+        {
+          "repeat": 0,
+          "song_acc": 0.5608231310237041,
+          "song_bacc": 0.49310786341140433,
+          "merged_acc": 0.7229747330033863,
+          "merged_bacc": 0.6247191270344956
+        },
+        {
+          "repeat": 1,
+          "song_acc": 0.5643396717895285,
+          "song_bacc": 0.49587864200512816,
+          "merged_acc": 0.7119041417035686,
+          "merged_bacc": 0.6180873232805388
+        },
+        {
+          "repeat": 2,
+          "song_acc": 0.5647303985412868,
+          "song_bacc": 0.4984051760974041,
+          "merged_acc": 0.7134670487106017,
+          "merged_bacc": 0.6171912768835041
+        },
+        {
+          "repeat": 3,
+          "song_acc": 0.5631674915342537,
+          "song_bacc": 0.49654152112749594,
+          "merged_acc": 0.7121646262047409,
+          "merged_bacc": 0.6177957805331433
+        },
+        {
+          "repeat": 4,
+          "song_acc": 0.5632977337848398,
+          "song_bacc": 0.49866878292847383,
+          "merged_acc": 0.7162021359729096,
+          "merged_bacc": 0.6222759615181155
+        }
+      ]
+    },
+    "summary": {
+      "W4": {
+        "song_acc": {
+          "mean": 0.5632716853347226,
+          "min": 0.5608231310237041,
+          "max": 0.5647303985412868
+        },
+        "merged_acc": {
+          "mean": 0.7153425371190414,
+          "min": 0.7119041417035686,
+          "max": 0.7229747330033863
+        }
+      }
+    }
+  },
+  "labels_loaded": [
+    "valid",
+    "test"
+  ],
+  "metrics": {
+    "W4-L1": {
+      "valid": {
+        "accuracy": 0.78,
+        "macro_f1": 0.7210813672876055
+      },
+      "test": {
+        "accuracy": 0.677570093457944,
+        "macro_f1": 0.6322700842056013
+      },
+      "pooled": {
+        "accuracy": 0.7300683371298405,
+        "macro_f1": 0.6924445289699044,
+        "seen": {
+          "n": 241,
+          "accuracy": 0.8381742738589212
+        },
+        "unseen": {
+          "n": 637,
+          "accuracy": 0.6891679748822606
+        }
+      }
+    },
+    "C6-L1": {
+      "valid": {
+        "accuracy": 0.8933333333333333,
+        "macro_f1": 0.8904194103185294
+      },
+      "test": {
+        "accuracy": 0.6869158878504673,
+        "macro_f1": 0.6599932980222052
+      },
+      "pooled": {
+        "accuracy": 0.7927107061503417,
+        "macro_f1": 0.7951551605753137,
+        "seen": {
+          "n": 241,
+          "accuracy": 0.8340248962655602
+        },
+        "unseen": {
+          "n": 637,
+          "accuracy": 0.7770800627943485
+        }
+      }
+    },
+    "W4-L0": {
+      "valid": {
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.6243255489932864
+      },
+      "test": {
+        "accuracy": 0.5817757009345794,
+        "macro_f1": 0.5642546896079265
+      },
+      "pooled": {
+        "accuracy": 0.6252847380410023,
+        "macro_f1": 0.5984869774979235,
+        "seen": {
+          "n": 241,
+          "accuracy": 0.7012448132780082
+        },
+        "unseen": {
+          "n": 637,
+          "accuracy": 0.5965463108320251
+        }
+      }
+    },
+    "C6-L0": {
+      "valid": {
+        "accuracy": 0.6933333333333334,
+        "macro_f1": 0.6731140752522331
+      },
+      "test": {
+        "accuracy": 0.5420560747663551,
+        "macro_f1": 0.5394113278323103
+      },
+      "pooled": {
+        "accuracy": 0.6195899772209568,
+        "macro_f1": 0.6128104112845492,
+        "seen": {
+          "n": 241,
+          "accuracy": 0.6514522821576764
+        },
+        "unseen": {
+          "n": 637,
+          "accuracy": 0.6075353218210361
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "L1": {
+      "delta": {
+        "valid": -0.11333333333333333,
+        "test": -0.009345794392523364,
+        "pooled": -0.06264236902050115
+      },
+      "cluster_bootstrap": {
+        "valid": {
+          "mean": -0.11333333333333333,
+          "low": -0.2975248411598911,
+          "high": 0.006898151852148149
+        },
+        "test": {
+          "mean": -0.009345794392523364,
+          "low": -0.03592814371257485,
+          "high": 0.0
+        },
+        "pooled": {
+          "mean": -0.06264236902050115,
+          "low": -0.1549894108586831,
+          "high": 0.0010504754533392296
+        }
+      },
+      "song_bootstrap": {
+        "valid": {
+          "mean": -0.11333333333333333,
+          "low": -0.14444444444444443,
+          "high": -0.08222222222222222
+        },
+        "test": {
+          "mean": -0.009345794392523364,
+          "low": -0.018691588785046728,
+          "high": -0.002336448598130841
+        },
+        "pooled": {
+          "mean": -0.06264236902050115,
+          "low": -0.07972665148063782,
+          "high": -0.04669703872437358
+        }
+      },
+      "mcnemar": {
+        "valid": {
+          "full_only_correct": 54,
+          "candidate_only_correct": 3,
+          "p": 4.2901793229077607e-13
+        },
+        "test": {
+          "full_only_correct": 4,
+          "candidate_only_correct": 0,
+          "p": 0.125
+        },
+        "pooled": {
+          "full_only_correct": 58,
+          "candidate_only_correct": 3,
+          "p": 3.2857397358476703e-14
+        }
+      }
+    },
+    "L0": {
+      "delta": {
+        "valid": -0.02666666666666667,
+        "test": 0.0397196261682243,
+        "pooled": 0.0056947608200455585
+      },
+      "cluster_bootstrap": {
+        "valid": {
+          "mean": -0.02666666666666667,
+          "low": -0.1386993724760472,
+          "high": 0.0574725358559658
+        },
+        "test": {
+          "mean": 0.0397196261682243,
+          "low": -0.05128726287262872,
+          "high": 0.12319180557174492
+        },
+        "pooled": {
+          "mean": 0.0056947608200455585,
+          "low": -0.06340378197997776,
+          "high": 0.06807897165964098
+        }
+      },
+      "song_bootstrap": {
+        "valid": {
+          "mean": -0.02666666666666667,
+          "low": -0.06888888888888889,
+          "high": 0.013333333333333334
+        },
+        "test": {
+          "mean": 0.0397196261682243,
+          "low": 0.002278037383177623,
+          "high": 0.0794392523364486
+        },
+        "pooled": {
+          "mean": 0.0056947608200455585,
+          "low": -0.022779043280182234,
+          "high": 0.03416856492027335
+        }
+      },
+      "mcnemar": {
+        "valid": {
+          "full_only_correct": 51,
+          "candidate_only_correct": 39,
+          "p": 0.24610644971627832
+        },
+        "test": {
+          "full_only_correct": 29,
+          "candidate_only_correct": 46,
+          "p": 0.06394991646706692
+        },
+        "pooled": {
+          "full_only_correct": 80,
+          "candidate_only_correct": 85,
+          "p": 0.7556058753183409
+        }
+      }
+    }
+  },
+  "n": {
+    "valid": 450,
+    "test": 428,
+    "pooled": 878
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 0,
+    "pooled": "shared artists drawn together; valid-only/test-only/both strata"
+  },
+  "guards": {
+    "L0": {
+      "valid": true,
+      "test": true
+    },
+    "L1": {
+      "valid": true,
+      "test": true
+    }
+  },
+  "guard_failed": false,
+  "verdict": "無法判定"
+}
