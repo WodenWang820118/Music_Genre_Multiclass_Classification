@@ -29,6 +29,7 @@ Each round was pre-registered before it ran. The pre-registrations are in [docs/
 | 8 | `round8_match.py`, `round8.py` | `preregistration_round8.md` | Artist of each training song (public MSD metadata), artist-grouped cross-validation | CPU, then GPU |
 | 9 | `round9_match.py`, `round9.py` | `preregistration_round9.md` | Artists of validation and test songs; prediction when the artist is known | CPU, cache only |
 | 10 | `round10.py` | `preregistration_round10.md` | Screen: artist-name n-grams under artist-grouped CV, train only, logistic regression proxy | CPU; artist-name file given on the command line |
+| 11 | `round11.py` | `preregistration_round11.md` | Screen: artist-level model and artist-weighted training under artist-grouped CV, train only | CPU (about 9 minutes) |
 
 Notes
 
