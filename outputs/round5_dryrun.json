@@ -5,10 +5,10 @@
   "prereg": "docs/preregistration_round5.md",
   "prereg_sha256": "d047f630143408d65401452d7227b0470b96e13e86e9dfe4edfb969be8303a49",
   "finished": "2026-11-27 18:40:45 +0800",
-  "root": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608",
+  "root": "<local-temp>",
   "results": {
     "shift": {
-      "dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\shift",
+      "dir": "<local-temp>",
       "passed": [
         "1",
         "4",
@@ -101,7 +101,7 @@
       ]
     },
     "clean": {
-      "dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\clean",
+      "dir": "<local-temp>",
       "passed": [],
       "selected": null,
       "cv_mean_accuracy": {
@@ -186,7 +186,7 @@
       ]
     },
     "fail_after_marker": {
-      "dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\fail_after_marker",
+      "dir": "<local-temp>",
       "traceback_logged": true,
       "rerun_refused": "round5_final.started exists: the test evaluation runs once (pre-registered); not overwriting",
       "files": [
@@ -197,7 +197,7 @@
     },
     "write_failures_and_stale_tmp": {
       "final_write_fail": {
-        "dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\final_write_fail",
+        "dir": "<local-temp>",
         "files": [
           "round5_final.started",
           "round5_log.txt",
@@ -209,7 +209,7 @@
         "rerun_refused": "round5_results.json exists: the test evaluation runs once (pre-registered); not overwriting"
       },
       "diag_write_fail": {
-        "dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\diag_write_fail",
+        "dir": "<local-temp>",
         "files": [
           "round5_diag.started",
           "round5_final.started",
@@ -222,8 +222,8 @@
         ],
         "rerun_refused": "round5_diag.started exists: diag runs once; not overwriting"
       },
-      "final_stale_tmp": "stale temp file(s) ['round5_results.json.tmp'] in C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\final_stale_tmp: an earlier write was interrupted; inspect them before running again",
-      "diag_stale_tmp": "stale temp file(s) ['round5_summary.md.tmp'] in C:\\Users\\User\\AppData\\Local\\Temp\\claude\\138e1fc9337331f6\\2954fcb9-1c25-49d8-a486-dff5c9af9220\\scratchpad\\r5_dryrun\\dryrun_20261127_183608\\diag_stale_tmp: an earlier write was interrupted; inspect them before running again"
+      "final_stale_tmp": "stale temp file(s) ['round5_results.json.tmp'] in <local-temp>: an earlier write was interrupted; inspect them before running again",
+      "diag_stale_tmp": "stale temp file(s) ['round5_summary.md.tmp'] in <local-temp>: an earlier write was interrupted; inspect them before running again"
     }
   },
   "versions": {

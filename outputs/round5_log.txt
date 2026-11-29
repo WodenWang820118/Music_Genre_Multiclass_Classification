@@ -11,7 +11,7 @@
 [18:51:22    1.7 min]   w=inf: correct per repeat [367, 364, 363, 365, 370] / 450  mean acc 0.8129  stacker n_iter max 1044  (4s)
 [18:51:22    1.7 min]   passed ['1', '4', '21', 'inf']; selected inf -> 採用 w = inf (adopt w = inf)
 [18:51:22    1.7 min]   per-class recall change, w=inf vs w=0: classic pop and rock: +0.265, dance and electronica: +0.102, folk: +0.109, jazz and blues: +0.173, metal: +0.352, pop: +0.014, punk: +0.059, soul and reggae: +0.193
-[18:51:22    1.7 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\round5_selection.json (sha256 11c3a24dfb4a37d84e9adee8771d1fa275fbc1f03185c291ef01a414411d57a8)
+[18:51:22    1.7 min] saved outputs/round5_selection.json (sha256 11c3a24dfb4a37d84e9adee8771d1fa275fbc1f03185c291ef01a414411d57a8)
 [18:52:53    0.0 min] === round 5 final (B on test, once) on real, started 2026-11-27 18:52:53 +0800; script sha256 8a903eda5411b292a16119ac206c0708ac96b4989335a55f988234d47c4d2964; pre-registration sha256 d047f630143408d65401452d7227b0470b96e13e86e9dfe4edfb969be8303a49
 [18:52:53    0.0 min]   selection round5_selection.json (sha256 11c3a24dfb4a37d84e9adee8771d1fa275fbc1f03185c291ef01a414411d57a8): selected inf -> adopt w = inf
 [18:52:53    0.0 min]   selection re-derived from the stored per-repeat counts: passed ['1', '4', '21', 'inf'], selected inf -> identical to the record: True
@@ -26,5 +26,5 @@
 [18:52:58    0.1 min]   test w = inf (train OOF + all valid rows): acc 0.5304  macro-F1 0.5132  CI95 [0.4836, 0.5771]
 [18:52:58    0.1 min]   McNemar vs C4 train-only (ref = C4): {'ref_only_correct': 45, 'new_only_correct': 36, 'p_value': 0.3742}
 [18:52:58    0.1 min]   McNemar vs C4 train+valid refit: not available (outputs/explore4_results_Sstar+qemb.json stores only aggregate refit numbers and explore4 `final` writes no per-song predictions; the test_predictions*.csv files in outputs/ are v1 (train.py) and the round-2 train+valid refit (explore.py), not C4. McNemar is reported vs C4 train-only only.)
-[18:52:58    0.1 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\round5_results.json
-[18:52:58    0.1 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\round5_summary.md
+[18:52:58    0.1 min] saved outputs/round5_results.json
+[18:52:58    0.1 min] saved outputs/round5_summary.md
