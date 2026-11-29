@@ -1,0 +1,8 @@
+  T0       test acc 0.5280   <- selected
+  T1       test acc 0.5187
+  T2s      test acc 0.5467
+  T3s      test acc 0.5397
+  T1+T3s   test acc 0.5397
+  T4 (exploratory) valid acc 0.6733 vs T0 0.6778
+  T4 (exploratory) test acc 0.5374 vs T0 0.5280
+exit=0

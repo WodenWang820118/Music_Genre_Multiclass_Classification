@@ -1,0 +1,55 @@
+[   0.0 min] round8: 外部資訊只用於 train 分組；主路線模型不變
+[   0.0 min] round8: cache tag r6ag_1299035a_*
+[   0.0 min] round8: 訓練／讀取 full 的 ag 成員
+[   0.0 min] features num=171 raw=154 text=12760
+[   1.6 min] full: balanced accuracy=0.502498; Δ full=+0.000000
+[   1.6 min] round8: 訓練／讀取 drop_a_tmean 的 ag 成員
+[   1.6 min] features num=159 raw=142 text=12760
+[   1.6 min]   cache r6ag_1299035a_text_lr_82abc2a8b0_r0
+[   3.0 min] drop_a_tmean: balanced accuracy=0.490965; Δ full=-0.011532
+[   3.0 min] round8: 訓練／讀取 drop_a_tvar 的 ag 成員
+[   3.0 min] features num=159 raw=142 text=12760
+[   3.0 min]   cache r6ag_1299035a_text_lr_82abc2a8b0_r0
+[   4.4 min] drop_a_tvar: balanced accuracy=0.497981; Δ full=-0.004517
+[   4.4 min] round8: 訓練／讀取 drop_a_spec 的 ag 成員
+[   4.4 min] features num=155 raw=138 text=12760
+[   4.4 min]   cache r6ag_1299035a_text_lr_82abc2a8b0_r0
+[   5.8 min] drop_a_spec: balanced accuracy=0.501408; Δ full=-0.001090
+[   5.8 min] round8: 訓練／讀取 drop_a_mfcc 的 ag 成員
+[   5.8 min] features num=119 raw=102 text=12760
+[   5.8 min]   cache r6ag_1299035a_text_lr_82abc2a8b0_r0
+[   7.4 min] drop_a_mfcc: balanced accuracy=0.503384; Δ full=+0.000887
+[   7.4 min] round8: 訓練／讀取 drop_a_chroma 的 ag 成員
+[   7.5 min] features num=123 raw=106 text=12760
+[   7.5 min]   cache r6ag_1299035a_text_lr_82abc2a8b0_r0
+[   9.2 min] drop_a_chroma: balanced accuracy=0.495288; Δ full=-0.007209
+[   9.2 min] round8: 訓練／讀取 drop_a_csum 的 ag 成員
+[   9.2 min] features num=163 raw=146 text=12760
+[   9.2 min]   cache r6ag_1299035a_text_lr_82abc2a8b0_r0
+[  10.8 min] drop_a_csum: balanced accuracy=0.505997; Δ full=+0.003499
+[  10.8 min] round8: 訓練／讀取 drop_m_num 的 ag 成員
+[  10.8 min] features num=168 raw=151 text=12760
+[  10.8 min]   cache r6ag_1299035a_text_lr_82abc2a8b0_r0
+[  12.3 min] drop_m_num: balanced accuracy=0.492754; Δ full=-0.009743
+[  12.3 min] round8: 訓練／讀取 drop_m_cat 的 ag 成員
+[  12.4 min] features num=151 raw=151 text=12760
+[  12.4 min]   cache r6ag_1299035a_text_lr_82abc2a8b0_r0
+[  14.0 min] drop_m_cat: balanced accuracy=0.506470; Δ full=+0.003973
+[  14.0 min] round8: 訓練／讀取 drop_t_tags 的 ag 成員
+[  14.0 min] features num=171 raw=154 text=8000
+[  14.1 min]   cache r6ag_1299035a_xgb_audio_a1be3a89c7_r0
+[  15.1 min] drop_t_tags: balanced accuracy=0.457997; Δ full=-0.044501
+[  15.1 min] round8: 訓練／讀取 drop_t_title 的 ag 成員
+[  15.1 min] features num=171 raw=154 text=4760
+[  15.2 min]   cache r6ag_1299035a_xgb_audio_a1be3a89c7_r0
+[  16.1 min] drop_t_title: balanced accuracy=0.517829; Δ full=+0.015331
+[  16.1 min] round8: 訓練／讀取 corr95 的 ag 成員
+[  16.1 min] features num=128 raw=111 text=12760
+[  16.1 min]   cache r6ag_1299035a_text_lr_82abc2a8b0_r0
+[  17.6 min] corr95: balanced accuracy=0.497419; Δ full=-0.005079
+[  17.6 min] round8: 訓練／讀取 tags_mindf10 的 ag 成員
+[  17.6 min] features num=171 raw=154 text=11970
+[  17.8 min]   cache r6ag_1299035a_xgb_audio_a1be3a89c7_r0
+[  18.8 min] tags_mindf10: balanced accuracy=0.504583; Δ full=+0.002086
+[  18.8 min] round8: 開始五折歌手抽樣平滑模擬
+[  28.3 min] round8 完成：P8-1 強支持；H8-b 成立：平滑在成群的稀疏目標集合上有效（train 支持）

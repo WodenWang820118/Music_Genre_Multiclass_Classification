@@ -1,0 +1,268 @@
+{
+  "status": "ok",
+  "script": "round5_diag.py",
+  "script_sha256": "e9a5b8b92c9789316d095ee9c9658645f4dd266a5a67b28a40c17caf2ded43f9",
+  "prereg": "docs/preregistration_round5_diag.md",
+  "prereg_sha256": "fe492b7ce35f47513add941e8b09d0842c968ca77ad68b1586c06785f5594031",
+  "round5_script_sha256": "8a903eda5411b292a16119ac206c0708ac96b4989335a55f988234d47c4d2964",
+  "finished": "2026-11-27 19:21:35 +0800",
+  "results": {
+    "unit": {
+      "prior_shift_example": {
+        "accuracy": {
+          "R0": 0.98125,
+          "R1": 0.9779166666666667,
+          "R2": 0.9791666666666666,
+          "R2raw": 0.9791666666666666
+        },
+        "delta_prior_R1_minus_R0": {
+          "diff": -0.0033333333333333335,
+          "ci95": [
+            -0.009166666666666667,
+            0.0033333333333333335
+          ]
+        },
+        "delta_map_R2_minus_R1": {
+          "diff": 0.0012500000000000007,
+          "ci95": [
+            -0.008552083333333332,
+            0.010833333333333334
+          ]
+        }
+      }
+    },
+    "gates": {
+      "N1_easy": {
+        "scenario": "N1",
+        "setting": "easy",
+        "replicates": 100,
+        "n_flagged": 0,
+        "requirement": "<= 5",
+        "passes": true,
+        "accuracy_R0_mean": 0.9853777777777778,
+        "delta_map_mean": -0.008017777777777778,
+        "delta_map_min": -0.021333333333333336,
+        "delta_map_max": 0.003555555555555556,
+        "delta_prior_mean": -0.0006266666666666666,
+        "target_redraws": 0,
+        "base_seed": 10000,
+        "seconds": 88.8
+      },
+      "N2_easy": {
+        "scenario": "N2",
+        "setting": "easy",
+        "replicates": 100,
+        "n_flagged": 1,
+        "requirement": "<= 5",
+        "passes": true,
+        "accuracy_R0_mean": 0.9839111111111108,
+        "delta_map_mean": -0.0034622222222222224,
+        "delta_map_min": -0.023111111111111114,
+        "delta_map_max": 0.010666666666666666,
+        "delta_prior_mean": -0.0006755555555555552,
+        "target_redraws": 0,
+        "base_seed": 20000,
+        "seconds": 81.2
+      },
+      "N3_easy": {
+        "scenario": "N3",
+        "setting": "easy",
+        "replicates": 100,
+        "n_flagged": 0,
+        "requirement": "<= 5",
+        "passes": true,
+        "accuracy_R0_mean": 0.9832444444444444,
+        "delta_map_mean": -0.008542222222222222,
+        "delta_map_min": -0.022222222222222223,
+        "delta_map_max": 0.005777777777777776,
+        "delta_prior_mean": -0.0008488888888888887,
+        "target_redraws": 2,
+        "base_seed": 30000,
+        "seconds": 86.2
+      },
+      "P1_easy": {
+        "scenario": "P1",
+        "setting": "easy",
+        "replicates": 100,
+        "n_flagged": 100,
+        "requirement": ">= 80",
+        "passes": true,
+        "accuracy_R0_mean": 0.6887333333333332,
+        "delta_map_mean": 0.23226666666666668,
+        "delta_map_min": 0.1791111111111111,
+        "delta_map_max": 0.2817777777777778,
+        "delta_prior_mean": -0.0022622222222222223,
+        "target_redraws": 0,
+        "base_seed": 40000,
+        "seconds": 91.6
+      },
+      "N1_hard": {
+        "scenario": "N1",
+        "setting": "hard",
+        "replicates": 100,
+        "n_flagged": 0,
+        "requirement": "<= 5",
+        "passes": true,
+        "accuracy_R0_mean": 0.6978666666666667,
+        "delta_map_mean": -0.043257777777777784,
+        "delta_map_min": -0.07955555555555555,
+        "delta_map_max": -0.012444444444444442,
+        "delta_prior_mean": 0.01337777777777778,
+        "target_redraws": 2,
+        "base_seed": 110000,
+        "seconds": 220.0
+      },
+      "N2_hard": {
+        "scenario": "N2",
+        "setting": "hard",
+        "replicates": 100,
+        "n_flagged": 0,
+        "requirement": "<= 5",
+        "passes": true,
+        "accuracy_R0_mean": 0.6938666666666667,
+        "delta_map_mean": -0.03788444444444444,
+        "delta_map_min": -0.07111111111111111,
+        "delta_map_max": -0.009333333333333332,
+        "delta_prior_mean": -0.001133333333333333,
+        "target_redraws": 0,
+        "base_seed": 120000,
+        "seconds": 176.2
+      },
+      "N3_hard": {
+        "scenario": "N3",
+        "setting": "hard",
+        "replicates": 100,
+        "n_flagged": 0,
+        "requirement": "<= 5",
+        "passes": true,
+        "accuracy_R0_mean": 0.6479333333333334,
+        "delta_map_mean": -0.04140888888888889,
+        "delta_map_min": -0.08133333333333334,
+        "delta_map_max": -0.011555555555555553,
+        "delta_prior_mean": 0.014222222222222223,
+        "target_redraws": 2,
+        "base_seed": 130000,
+        "seconds": 164.3
+      },
+      "P1_hard": {
+        "scenario": "P1",
+        "setting": "hard",
+        "replicates": 100,
+        "n_flagged": 100,
+        "requirement": ">= 80",
+        "passes": true,
+        "accuracy_R0_mean": 0.45324444444444445,
+        "delta_map_mean": 0.27394222222222225,
+        "delta_map_min": 0.21466666666666664,
+        "delta_map_max": 0.3608888888888888,
+        "delta_prior_mean": 0.004644444444444446,
+        "target_redraws": 0,
+        "base_seed": 140000,
+        "seconds": 144.8
+      }
+    },
+    "gates_pass": true,
+    "dry_run": {
+      "dir": "<local-temp>",
+      "files": [
+        "round5_diag_log.txt",
+        "round5_diag_results.json",
+        "round5_diag_run.started",
+        "round5_diag_summary.md",
+        "round5_final.started",
+        "round5_log.txt",
+        "round5_results.json",
+        "round5_selection.json",
+        "round5_summary.md"
+      ],
+      "A1": {
+        "valid": {
+          "accuracy": {
+            "R0": 0.6955555555555556,
+            "R1": 0.6804444444444445,
+            "R2": 0.9173333333333332,
+            "R2raw": 0.9164444444444444
+          },
+          "delta_map": {
+            "diff": 0.23688888888888887,
+            "ci95": [
+              0.18664444444444445,
+              0.28181111111111107
+            ]
+          },
+          "flagged": true
+        },
+        "test": {
+          "accuracy": {
+            "R0": 0.6939252336448598,
+            "R1": 0.6962616822429907,
+            "R2": 0.9191588785046728,
+            "R2raw": 0.9191588785046728
+          },
+          "delta_map": {
+            "diff": 0.22289719626168225,
+            "ci95": [
+              0.1756658878504673,
+              0.2706308411214952
+            ]
+          },
+          "flagged": true
+        }
+      },
+      "placebo": {
+        "n_drawn": 3,
+        "n_computed": 3,
+        "n_flagged": 0,
+        "unreliable_threshold": 3,
+        "unreliable": false,
+        "delta_map": {
+          "mean": -0.0017777777777777774,
+          "min": -0.012,
+          "max": 0.005777777777777778
+        },
+        "delta_prior_mean": 0.0007407407407407409
+      },
+      "A2_skipped": [
+        "only 192 rows (< 450)",
+        "only 202 rows (< 450)",
+        "only 244 rows (< 450)",
+        "only 214 rows (< 450)",
+        "only 294 rows (< 450)",
+        "only 332 rows (< 450)",
+        "only 88 rows (< 450)",
+        "only 310 rows (< 450)",
+        "only 285 rows (< 450)",
+        "only 239 rows (< 450)"
+      ],
+      "A3": {
+        "valid": true,
+        "test": true
+      },
+      "A4_matrix": {
+        "train": {
+          "train": 0.48083333333333333,
+          "valid": 0.6955555555555556,
+          "test": 0.6939252336448598
+        },
+        "valid": {
+          "train": null,
+          "valid": 0.9164444444444444,
+          "test": 0.927570093457944
+        },
+        "test": {
+          "train": null,
+          "valid": 0.9133333333333333,
+          "test": 0.9191588785046728
+        }
+      }
+    }
+  },
+  "versions": {
+    "python": "3.14.6",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.1"
+  }
+}

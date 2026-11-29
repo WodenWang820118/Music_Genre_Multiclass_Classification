@@ -1,0 +1,30 @@
+[18:49:39    0.0 min] === round 5 cv (B selection) on real, started 2026-11-27 18:49:39 +0800; script sha256 8a903eda5411b292a16119ac206c0708ac96b4989335a55f988234d47c4d2964; pre-registration sha256 d047f630143408d65401452d7227b0470b96e13e86e9dfe4edfb969be8303a49
+[18:49:41    0.0 min]   inputs: 7 base models, train OOF (7678, 56), valid (450, 56)
+[18:49:42    0.1 min]   C4 probability check (valid, no labels): max |p - recorded| = 0, argmax identical True -> match=True
+[18:49:42    0.1 min]   C4 metric check (valid): {'accuracy': (0.6533, 0.6533)} -> match=True
+[18:49:43    0.1 min]   zero-weight diagnostic: {'fold': 'repeat 1, fold 1', 'max_abs_diff_probabilities': 0.002576553743486476, 'argmax_identical': False, 'n_iter': 584, 'note': "diagnostic only: the fold's valid rows included with sample weight 0 vs the train-only fit"}
+[18:49:43    0.1 min] valid-internal CV
+[18:49:44    0.1 min]   w=  0: correct per repeat [294, 294, 294, 294, 294] / 450  mean acc 0.6533  stacker n_iter max 569  (0s)
+[18:50:08    0.5 min]   w=  1: correct per repeat [312, 316, 313, 315, 312] / 450  mean acc 0.6969  stacker n_iter max 838  (25s)
+[18:50:41    1.0 min]   w=  4: correct per repeat [330, 332, 331, 325, 332] / 450  mean acc 0.7333  stacker n_iter max 898  (33s)
+[18:51:18    1.7 min]   w= 21: correct per repeat [352, 356, 351, 350, 353] / 450  mean acc 0.7831  stacker n_iter max 1325  (37s)
+[18:51:22    1.7 min]   w=inf: correct per repeat [367, 364, 363, 365, 370] / 450  mean acc 0.8129  stacker n_iter max 1044  (4s)
+[18:51:22    1.7 min]   passed ['1', '4', '21', 'inf']; selected inf -> 採用 w = inf (adopt w = inf)
+[18:51:22    1.7 min]   per-class recall change, w=inf vs w=0: classic pop and rock: +0.265, dance and electronica: +0.102, folk: +0.109, jazz and blues: +0.173, metal: +0.352, pop: +0.014, punk: +0.059, soul and reggae: +0.193
+[18:51:22    1.7 min] saved outputs/round5_selection.json (sha256 11c3a24dfb4a37d84e9adee8771d1fa275fbc1f03185c291ef01a414411d57a8)
+[18:52:53    0.0 min] === round 5 final (B on test, once) on real, started 2026-11-27 18:52:53 +0800; script sha256 8a903eda5411b292a16119ac206c0708ac96b4989335a55f988234d47c4d2964; pre-registration sha256 d047f630143408d65401452d7227b0470b96e13e86e9dfe4edfb969be8303a49
+[18:52:53    0.0 min]   selection round5_selection.json (sha256 11c3a24dfb4a37d84e9adee8771d1fa275fbc1f03185c291ef01a414411d57a8): selected inf -> adopt w = inf
+[18:52:53    0.0 min]   selection re-derived from the stored per-repeat counts: passed ['1', '4', '21', 'inf'], selected inf -> identical to the record: True
+[18:52:57    0.1 min]   C4 probability check (valid, no labels): max |p - recorded| = 0, argmax identical True -> match=True
+[18:52:57    0.1 min]   C4 metric check (valid): {'accuracy': (0.6533, 0.6533)} -> match=True
+[18:52:57    0.1 min]   C4 probability check (test, no labels): max |p - recorded| = 0, argmax identical True -> match=True
+[18:52:58    0.1 min]   final stacker w=inf: train OOF + all 450 valid rows, n_iter 1150
+[18:52:58    0.1 min] started marker written: round5_final.started
+[18:52:58    0.1 min] reading test labels
+[18:52:58    0.1 min]   C4 metric check (test): {'accuracy': (0.5514, 0.5514), 'macro_f1': (0.5594, 0.5594), 'ci95': ([0.5047, 0.5981], [0.5047, 0.5981])} -> match=True
+[18:52:58    0.1 min]   test w = 0 (C4, train-only stacker): acc 0.5514  macro-F1 0.5594  CI95 [0.5047, 0.5981]
+[18:52:58    0.1 min]   test w = inf (train OOF + all valid rows): acc 0.5304  macro-F1 0.5132  CI95 [0.4836, 0.5771]
+[18:52:58    0.1 min]   McNemar vs C4 train-only (ref = C4): {'ref_only_correct': 45, 'new_only_correct': 36, 'p_value': 0.3742}
+[18:52:58    0.1 min]   McNemar vs C4 train+valid refit: not available (outputs/explore4_results_Sstar+qemb.json stores only aggregate refit numbers and explore4 `final` writes no per-song predictions; the test_predictions*.csv files in outputs/ are v1 (train.py) and the round-2 train+valid refit (explore.py), not C4. McNemar is reported vs C4 train-only only.)
+[18:52:58    0.1 min] saved outputs/round5_results.json
+[18:52:58    0.1 min] saved outputs/round5_summary.md

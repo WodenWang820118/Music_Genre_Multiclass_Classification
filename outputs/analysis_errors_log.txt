@@ -1,0 +1,21 @@
+[   0.0 min] error analysis (pre-registered) on cpu; inputs analysis_inputs.npz sha256 4a49ce371f5c756ac617d94bcb16b79266bd3f97582f41ca183e0b7e704b0091; script sha256 2793933c4c089bd6216f34a85819a62528b4678e559c5b986beb136073d870cf
+[   0.0 min]   NOTE: pre-registration sha256 differs from the one at reproduce time (87a9d1cf584b96e7d6e6fc6cc504c0235622dce7758efcb20855dbfce08576cb)
+[   0.0 min] A2 typicality t(x): domain classifiers (features only, no labels)
+[   0.1 min]   train vs valid: cross-fitted AUC 0.8056
+[   0.2 min]   train vs test: cross-fitted AUC 0.8298
+[   0.2 min] started marker written: analysis_errors.started {'started': '2026-11-27 15:59:27 +0800', 'inputs_sha256': '4a49ce371f5c756ac617d94bcb16b79266bd3f97582f41ca183e0b7e704b0091', 'prereg': 'docs\\preregistration_analysis.md', 'prereg_sha256': '505b93b44df88ebc82e72812c4dccca0456e557575a4993779673fa7b8f1c559', 'script': 'analysis_errors.py', 'script_sha256': '2793933c4c089bd6216f34a85819a62528b4678e559c5b986beb136073d870cf'}
+[   0.2 min] reading valid/test labels
+[   0.2 min]   recorded C4 / C3 accuracies reproduced from the inputs
+[   0.2 min] A1 per-class tables and confusion
+[   0.2 min] A2 valid: H1 permutation test (10000), quintiles, risk-coverage, logistic bootstrap (10000)
+[   0.8 min]   valid: rho=-0.1792  one-sided p=1.0000
+[   0.8 min]   valid: lbfgs iteration cap 10000 hit (point fit, bootstrap fits): {'primary_rank': (False, 0), 'secondary_linear': (False, 0)}
+[   0.8 min] A2 test: H1 permutation test (10000), quintiles, risk-coverage, logistic bootstrap (10000)
+[   1.5 min]   test: rho=-0.2268  one-sided p=1.0000
+[   1.5 min]   test: lbfgs iteration cap 10000 hit (point fit, bootstrap fits): {'primary_rank': (False, 0), 'secondary_linear': (False, 0)}
+[   1.5 min]   H1 wording rule -> 錯誤無法由相似度解釋 (the errors cannot be explained by similarity)
+[   1.5 min] A3 prior reweighting
+[   1.5 min] A4 class x typicality (test)
+[   1.5 min] A5 jazz and blues
+[   1.5 min] saved outputs/analysis_errors.json
+[   1.5 min] saved outputs/analysis_errors_summary.md

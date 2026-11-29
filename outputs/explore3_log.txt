@@ -1,0 +1,111 @@
+[   0.0 min] round 3 on cuda
+[   0.0 min] song-level features: LLM zero-shot
+[   0.4 min]   LLM: Qwen/Qwen3-4B-Instruct-2507 (4-bit NF4)
+[   0.4 min]     llm 8/7678  (1s)
+[   1.1 min]     llm 808/7678  (44s)
+[   2.0 min]     llm 1608/7678  (98s)
+[   3.0 min]     llm 2408/7678  (157s)
+[   4.1 min]     llm 3208/7678  (221s)
+[   5.3 min]     llm 4008/7678  (293s)
+[   6.5 min]     llm 4808/7678  (366s)
+[   7.8 min]     llm 5608/7678  (444s)
+[   9.2 min]     llm 6408/7678  (529s)
+[  10.8 min]     llm 7208/7678  (626s)
+[  13.7 min]     llm 8/450  (0s)
+[  14.5 min]     llm 8/428  (0s)
+[  15.3 min]     llm 8/2000  (0s)
+[  16.4 min]     llm 808/2000  (65s)
+[  18.1 min]     llm 1608/2000  (168s)
+[  20.0 min] song-level features: Qwen3 embeddings
+[  22.6 min] diagnostics: {'llm_model': 'Qwen/Qwen3-4B-Instruct-2507 (4-bit NF4)', 'llm_zero_shot_train_tags_only(acc, bal_acc)': (0.2333, 0.2236), 'memorisation_subset_tags_only': (0.2435, 0.2328), 'memorisation_subset_tags_plus_title': (0.2825, 0.2691)}
+features: num=171  raw=154  tags=4760  title=8000
+[  22.7 min]   k-means loss on train: {'km': 65.43993377685547, 'em': 67.35668182373047}
+[  22.7 min] step 1: each candidate vs S*
+[  23.1 min]   S*: [0.7235, 0.7214, 0.7324, 0.7221, 0.7249] mean=0.7248
+  mlp_r3_llm_r0 OOF bal-acc=0.6887  (49s)
+  xgb_stack_r3_llm_r0 OOF bal-acc=0.6767  (52s)
+  mlp_r3_llm_r1 OOF bal-acc=0.6821  (53s)
+  xgb_stack_r3_llm_r1 OOF bal-acc=0.6722  (70s)
+  mlp_r3_llm_r2 OOF bal-acc=0.6908  (57s)
+  xgb_stack_r3_llm_r2 OOF bal-acc=0.6817  (62s)
+  mlp_r3_llm_r3 OOF bal-acc=0.6827  (47s)
+  xgb_stack_r3_llm_r3 OOF bal-acc=0.6817  (60s)
+  mlp_r3_llm_r4 OOF bal-acc=0.6860  (47s)
+  xgb_stack_r3_llm_r4 OOF bal-acc=0.6790  (64s)
+[  32.9 min]   +llm: [0.7237, 0.7205, 0.7273, 0.7219, 0.7225] mean=0.7232  passes=False
+  mlp_r3_qemb_r0 OOF bal-acc=0.6847  (53s)
+
+===== resume 2026-11-27 11:40 +0800 (cached features/OOF reused) =====
+[   0.0 min] round 3 on cuda
+[   0.0 min] song-level features: LLM zero-shot
+[   0.0 min] song-level features: Qwen3 embeddings
+[   0.0 min] diagnostics: {'llm_model': 'Qwen/Qwen3-4B-Instruct-2507 (4-bit NF4)', 'llm_zero_shot_train_tags_only(acc, bal_acc)': (0.2333, 0.2236), 'memorisation_subset_tags_only': (0.2435, 0.2328), 'memorisation_subset_tags_plus_title': (0.2825, 0.2691)}
+features: num=171  raw=154  tags=4760  title=8000
+[   0.1 min]   k-means loss on train: {'km': 65.43993377685547, 'em': 67.35668182373047}
+[   0.1 min] step 1: each candidate vs S*
+[   0.3 min]   S*: [0.7235, 0.7214, 0.7324, 0.7221, 0.7249] mean=0.7248
+[   0.8 min]   +llm: [0.7237, 0.7205, 0.7273, 0.7219, 0.7225] mean=0.7232  passes=False
+  xgb_stack_r3_qemb_r0 OOF bal-acc=0.6647  (66s)
+  mlp_r3_qemb_r1 OOF bal-acc=0.6835  (42s)
+  xgb_stack_r3_qemb_r1 OOF bal-acc=0.6654  (54s)
+  mlp_r3_qemb_r2 OOF bal-acc=0.6801  (41s)
+  xgb_stack_r3_qemb_r2 OOF bal-acc=0.6696  (49s)
+  mlp_r3_qemb_r3 OOF bal-acc=0.6818  (41s)
+  xgb_stack_r3_qemb_r3 OOF bal-acc=0.6679  (50s)
+  mlp_r3_qemb_r4 OOF bal-acc=0.6822  (60s)
+  xgb_stack_r3_qemb_r4 OOF bal-acc=0.6720  (64s)
+[   9.1 min]   +qemb: [0.7247, 0.7229, 0.7308, 0.7264, 0.7272] mean=0.7264  passes=True
+  mlp_r3_km_r0 OOF bal-acc=0.6836  (56s)
+  xgb_stack_r3_km_r0 OOF bal-acc=0.6803  (63s)
+  mlp_r3_km_r1 OOF bal-acc=0.6822  (55s)
+  xgb_stack_r3_km_r1 OOF bal-acc=0.6750  (65s)
+  mlp_r3_km_r2 OOF bal-acc=0.6878  (52s)
+  xgb_stack_r3_km_r2 OOF bal-acc=0.6785  (73s)
+  mlp_r3_km_r3 OOF bal-acc=0.6894  (43s)
+  xgb_stack_r3_km_r3 OOF bal-acc=0.6793  (52s)
+  mlp_r3_km_r4 OOF bal-acc=0.6847  (60s)
+  xgb_stack_r3_km_r4 OOF bal-acc=0.6833  (52s)
+[  19.1 min]   +km: [0.7233, 0.7228, 0.7306, 0.7229, 0.7255] mean=0.7250  passes=False
+  mlp_r3_em_r0 OOF bal-acc=0.6879  (46s)
+  xgb_stack_r3_em_r0 OOF bal-acc=0.6820  (50s)
+  mlp_r3_em_r1 OOF bal-acc=0.6813  (41s)
+  xgb_stack_r3_em_r1 OOF bal-acc=0.6825  (47s)
+  mlp_r3_em_r2 OOF bal-acc=0.6931  (41s)
+  xgb_stack_r3_em_r2 OOF bal-acc=0.6808  (51s)
+  mlp_r3_em_r3 OOF bal-acc=0.6858  (42s)
+  xgb_stack_r3_em_r3 OOF bal-acc=0.6790  (49s)
+  mlp_r3_em_r4 OOF bal-acc=0.6836  (39s)
+  xgb_stack_r3_em_r4 OOF bal-acc=0.6856  (49s)
+[  27.1 min]   +em: [0.7207, 0.7226, 0.7304, 0.7225, 0.7229] mean=0.7238  passes=False
+[  27.1 min] step 3: leave-cluster-out gate for ('qemb',)
+  text_lr_r0 OOF bal-acc=0.4282  (8s)
+  xgb_audio_r0 OOF bal-acc=0.5420  (38s)
+  mlp_F0_r0  OOF bal-acc=0.6321  (40s)
+  xgb_stack_F0_r0 OOF bal-acc=0.6084  (39s)
+  tabm_r0    OOF bal-acc=0.6352  (52s)
+  tabpfn_r0  OOF bal-acc=0.6188  (473s)
+  mlp_r3_qemb_r0 OOF bal-acc=0.6216  (45s)
+  xgb_stack_r3_qemb_r0 OOF bal-acc=0.5998  (39s)
+[  39.5 min]   LOCO balanced acc: {'S*': 0.6172626139631381, 'qemb': 0.6207617437419711}
+[  39.5 min] -> round-3 selection: S* + qemb
+[  39.5 min] final report (held-out, once)
+[  39.5 min]   S*               valid 0.6800  test 0.5327
+[  39.5 min]   S*+llm           valid 0.6778  test 0.5350
+[  39.5 min]   S*+qemb          valid 0.6733  test 0.5444   <- selected
+[  39.5 min]   S*+km            valid 0.6756  test 0.5444
+[  39.6 min]   S*+em            valid 0.6778  test 0.5397
+[  39.6 min]   {'selected': 'S*+qemb', 'test_ci95': [0.4977, 0.5911], 'mcnemar_vs_v1': {'ref_only_correct': 19, 'new_only_correct': 18, 'p_value': 1.0}, 'mcnemar_vs_S*': {'ref_only_correct': 5, 'new_only_correct': 10, 'p_value': 0.3018}}
+[  39.6 min] train+valid refit of the selected model -> test
+features: num=171  raw=154  tags=4786  title=8000
+  mlp_r3_qemb_r0 OOF bal-acc=0.6874  (48s)
+  xgb_stack_r3_qemb_r0 OOF bal-acc=0.6764  (55s)
+  mlp_r3_qemb_r1 OOF bal-acc=0.6882  (45s)
+  xgb_stack_r3_qemb_r1 OOF bal-acc=0.6741  (56s)
+  mlp_r3_qemb_r2 OOF bal-acc=0.6912  (46s)
+  xgb_stack_r3_qemb_r2 OOF bal-acc=0.6736  (55s)
+  mlp_r3_qemb_r3 OOF bal-acc=0.6817  (43s)
+  xgb_stack_r3_qemb_r3 OOF bal-acc=0.6807  (56s)
+  mlp_r3_qemb_r4 OOF bal-acc=0.6879  (45s)
+  xgb_stack_r3_qemb_r4 OOF bal-acc=0.6779  (53s)
+[  48.1 min]   {'test_acc': 0.5537, 'test_ci95': [0.507, 0.6005]}
+[  48.1 min] saved outputs/explore3_results.json

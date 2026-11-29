@@ -1,0 +1,72 @@
+{
+  "round": 4,
+  "stage": "final",
+  "forced": false,
+  "held_out": {
+    "C": {
+      "valid_acc": 0.6733,
+      "test_acc": 0.5444,
+      "test_macro_f1": 0.5503,
+      "selected": false
+    },
+    "M5": {
+      "valid_acc": 0.6533,
+      "test_acc": 0.5514,
+      "test_macro_f1": 0.5594,
+      "selected": true
+    }
+  },
+  "summary": {
+    "selected": "M5",
+    "control": "S*+qemb",
+    "test_ci95": [
+      0.5047,
+      0.5981
+    ],
+    "mcnemar_vs_v1": {
+      "ref_only_correct": 18,
+      "new_only_correct": 20,
+      "p_value": 0.8714
+    },
+    "mcnemar_vs_C3": {
+      "ref_only_correct": 3,
+      "new_only_correct": 6,
+      "p_value": 0.5078
+    },
+    "train_valid_refit": {
+      "test_acc": 0.5584,
+      "test_macro_f1": 0.5634,
+      "test_ci95": [
+        0.5117,
+        0.6051
+      ]
+    }
+  },
+  "stacker_n_iter": [
+    {
+      "label": "train held-out C",
+      "n_iter": [
+        549
+      ]
+    },
+    {
+      "label": "train held-out M5",
+      "n_iter": [
+        569
+      ]
+    },
+    {
+      "label": "tv held-out M5",
+      "n_iter": [
+        737
+      ]
+    }
+  ],
+  "seconds": {
+    "moe_r0": 140.52,
+    "moe_r1": 112.11,
+    "moe_r2": 129.38,
+    "moe_r3": 114.77,
+    "moe_r4": 142.37
+  }
+}

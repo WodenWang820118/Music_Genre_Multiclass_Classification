@@ -1,0 +1,254 @@
+{
+  "status": "ok",
+  "script": "round5.py",
+  "script_sha256": "8a903eda5411b292a16119ac206c0708ac96b4989335a55f988234d47c4d2964",
+  "prereg": "docs/preregistration_round5.md",
+  "prereg_sha256": "d047f630143408d65401452d7227b0470b96e13e86e9dfe4edfb969be8303a49",
+  "finished": "2026-11-27 18:35:04 +0800",
+  "results": {
+    "weight4_vs_duplicated_max_abs_diff": 2.1094237467877974e-15,
+    "weight0_vs_left_out_max_abs_diff": 1.1102230246251565e-15,
+    "negative_control_w4_vs_w1_max_abs_diff": 0.43065380854792823,
+    "synthetic_shift_cv_correct": {
+      "0": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "21": [
+        267,
+        271,
+        273,
+        272,
+        272
+      ],
+      "inf": [
+        278,
+        280,
+        274,
+        281,
+        284
+      ]
+    },
+    "A1_null_characterisation": {
+      "expectation": "primary CI usually contains 0 without conditional shift",
+      "holds": false,
+      "equal_priors_covariate_shift": {
+        "runs": [
+          {
+            "primary": 0.006670231121019721,
+            "primary_ci95": [
+              0.002333581503355886,
+              0.01112268161645561
+            ],
+            "secondary": 0.0003687642007170755,
+            "secondary_ci95": [
+              -0.004365646677851137,
+              0.004992513911077272
+            ],
+            "y_perm_prior_gap": 0.020105388147771103
+          },
+          {
+            "primary": 0.001988441414913944,
+            "primary_ci95": [
+              -0.002103768285457508,
+              0.006276434551276674
+            ],
+            "secondary": 0.00305032414857509,
+            "secondary_ci95": [
+              -0.0018690542019798417,
+              0.007979572390406245
+            ],
+            "y_perm_prior_gap": 0.038189549830501573
+          },
+          {
+            "primary": 0.004766989776859631,
+            "primary_ci95": [
+              0.0003102383160754202,
+              0.009172537650808502
+            ],
+            "secondary": 0.004899697621051469,
+            "secondary_ci95": [
+              -4.078508435107763e-05,
+              0.009809837346313209
+            ],
+            "y_perm_prior_gap": 0.021256149609293867
+          },
+          {
+            "primary": 0.00666152334519865,
+            "primary_ci95": [
+              0.0024596448286131833,
+              0.010674006307554211
+            ],
+            "secondary": -0.00023292697267274232,
+            "secondary_ci95": [
+              -0.005119251734090257,
+              0.004936603622147506
+            ],
+            "y_perm_prior_gap": 0.007753760824634304
+          },
+          {
+            "primary": 0.015784194186525546,
+            "primary_ci95": [
+              0.009556578354608963,
+              0.02227026992767108
+            ],
+            "secondary": 0.014580592516395097,
+            "secondary_ci95": [
+              0.007963617916303714,
+              0.021045938768295244
+            ],
+            "y_perm_prior_gap": 0.03381025479067215
+          }
+        ],
+        "primary_ci_contains_0": 1,
+        "primary_ci_positive": 4,
+        "secondary_ci_contains_0": 4,
+        "n_runs": 5
+      },
+      "prior_shift_only": {
+        "runs": [
+          {
+            "primary": -0.14406314754636895,
+            "primary_ci95": [
+              -0.17881788849801314,
+              -0.10786819349011384
+            ],
+            "secondary": -0.005088386592837724,
+            "secondary_ci95": [
+              -0.01831401313565148,
+              0.008237970904498826
+            ],
+            "y_perm_prior_gap": 0.3207971700208806
+          },
+          {
+            "primary": -0.13901736339430637,
+            "primary_ci95": [
+              -0.1708455871422171,
+              -0.10760707505318885
+            ],
+            "secondary": 0.00012471153421256265,
+            "secondary_ci95": [
+              -0.010585552688882668,
+              0.010792427701439154
+            ],
+            "y_perm_prior_gap": 0.3358779401210478
+          },
+          {
+            "primary": -0.15577048286650563,
+            "primary_ci95": [
+              -0.19654197565325604,
+              -0.11919447709034528
+            ],
+            "secondary": -0.002995454727028668,
+            "secondary_ci95": [
+              -0.014923484783904935,
+              0.008907208452431219
+            ],
+            "y_perm_prior_gap": 0.32399736069073776
+          },
+          {
+            "primary": -0.15144856146551455,
+            "primary_ci95": [
+              -0.1864985184061394,
+              -0.11795769114984511
+            ],
+            "secondary": 0.0006847062173764851,
+            "secondary_ci95": [
+              -0.01160095934794736,
+              0.013217090489429649
+            ],
+            "y_perm_prior_gap": 0.303279416656389
+          },
+          {
+            "primary": -0.17055779047296316,
+            "primary_ci95": [
+              -0.20623597906125402,
+              -0.13444051274133367
+            ],
+            "secondary": -0.0028889045167453387,
+            "secondary_ci95": [
+              -0.01555948728499885,
+              0.011036924674976134
+            ],
+            "y_perm_prior_gap": 0.32059473949283873
+          }
+        ],
+        "primary_ci_contains_0": 0,
+        "primary_ci_positive": 0,
+        "secondary_ci_contains_0": 5,
+        "n_runs": 5
+      }
+    },
+    "warnings": [
+      "A1 placebo (amendment 2, literal): without a conditional shift the primary CI contains 0 in equal_priors_covariate_shift 1/5 (positive 4), prior_shift_only 0/5 (positive 0); y_perm keeps its domain's class proportions under the true-y weights, and random one-hot columns are noise while true y is redundant with x"
+    ],
+    "A1_synthetic": {
+      "unweighted_typicality_auc_prior_shift": 0.6691213333333333,
+      "prior_only": {
+        "auc_x": 0.5101047303511312,
+        "auc_x_plus_onehot_y": 0.5091042868686877,
+        "auc_x_plus_onehot_y_perm": 0.6777725069745077,
+        "primary_difference_ci95": [
+          -0.2005498887538114,
+          -0.13765239487791833
+        ],
+        "secondary_difference_ci95": [
+          -0.011375811051337847,
+          0.009860476167426543
+        ]
+      },
+      "conditional": {
+        "auc_x": 0.5024756743613679,
+        "auc_x_plus_onehot_y": 0.8533304561799553,
+        "auc_x_plus_onehot_y_perm": 0.5051108967567648,
+        "primary_difference_ci95": [
+          0.32158735426791873,
+          0.3744293594043061
+        ],
+        "secondary_difference_ci95": [
+          0.32506983054171446,
+          0.37681316834538126
+        ]
+      }
+    },
+    "logit_estimate_vs_truth": [
+      [
+        0.406,
+        -0.491,
+        0.814,
+        0.291
+      ],
+      [
+        0.4,
+        -0.5,
+        0.8,
+        0.3
+      ]
+    ],
+    "timings_s": {
+      "stacker_fit_8038_rows_s_per_iter": 0.0028,
+      "stacker_fit_360_rows_s": 0.0579,
+      "xgb_domain_fit_s": 1.5064,
+      "auc_bootstrap_s_per_resample": 0.0004,
+      "knn_train_loo_s": 0.2872,
+      "logistic3_bootstrap_s_per_fit": 0.0031
+    },
+    "estimated_minutes": {
+      "cv": 4.6,
+      "final": 2.2,
+      "diag": 2.7
+    },
+    "estimate_assumptions": "stacker n_iter 737 (C4's largest), ~2 min data loading for cv/final (not measured: selftest reads no project data)"
+  },
+  "versions": {
+    "python": "3.14.6",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.1"
+  }
+}

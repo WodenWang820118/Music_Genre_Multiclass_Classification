@@ -1,0 +1,15 @@
+T0 groups ['qemb'] from explore3_results.json summary.selected
+check: T0 pooled LOCO bal-acc 0.6224794562 (reference 0.6224794562)
+  loco0: n_target=1017  domain AUC=0.871  ESS T2s=663 T3s=4450
+  loco1: n_target=1645  domain AUC=0.992  ESS T2s=112 T3s=1300
+  loco2: n_target=1657  domain AUC=0.988  ESS T2s=175 T3s=1739
+  loco3: n_target=1654  domain AUC=0.957  ESS T2s=220 T3s=4693
+  loco4: n_target=1705  domain AUC=0.960  ESS T2s=178 T3s=4155
+  valid: n_target=450  domain AUC=0.660  ESS T2s=4285 T3s=6234
+  T0       LOCO acc [0.6323, 0.7459, 0.5468, 0.6342, 0.5818] mean=0.6282  valid acc=0.6778  (bal: LOCO 0.5542, valid 0.6610)  passes=-
+  T1       LOCO acc [0.5939, 0.7155, 0.4369, 0.6137, 0.4381] mean=0.5596  valid acc=0.6667  (bal: LOCO 0.3936, valid 0.6488)  passes=False
+  T2s      LOCO acc [0.6047, 0.7052, 0.5775, 0.6312, 0.5648] mean=0.6167  valid acc=0.6733  (bal: LOCO 0.5360, valid 0.6559)  passes=False
+  T3s      LOCO acc [0.6205, 0.7131, 0.5643, 0.6493, 0.5666] mean=0.6227  valid acc=0.6822  (bal: LOCO 0.5860, valid 0.6678)  passes=False
+  T1+T3s   LOCO acc [0.6254, 0.7435, 0.5492, 0.6354, 0.4563] mean=0.6020  valid acc=0.6733  (bal: LOCO 0.4541, valid 0.6552)  passes=False
+selected: T0; stage-2 runs: {'T2': False, 'T3': False, 'T5': True}; convergence: {'lr_fits': 108, 'lr_not_converged': 0, 'bcts_all_success': True, 'bcts_max_grad': 2.403020261843043e-08, 'em_all_converged': True}
+exit=0

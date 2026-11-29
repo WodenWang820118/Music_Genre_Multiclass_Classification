@@ -1,0 +1,181 @@
+{
+  "control_groups": [
+    "qemb"
+  ],
+  "control_confirmed": true,
+  "candidate_groups": [
+    "qemb",
+    "llm9b"
+  ],
+  "diagnostics": {
+    "llm9b_model": "Qwen/Qwen3.5-9B@c202236 (text decoder, 4-bit NF4, lm_head 8 letter rows, CPU embeddings)",
+    "llm9b_run_info": {
+      "sessions": 1,
+      "seconds": 2280.7,
+      "oom_splits": 0,
+      "max_batch_tokens": [
+        4096
+      ],
+      "run_key": {
+        "code": "explore3b-rev2",
+        "device": "cuda",
+        "double_quant": false,
+        "embedding": "disk rows",
+        "letter_ids": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "loader": "stream",
+        "model": "Qwen/Qwen3.5-9B",
+        "n_layers": null,
+        "prompt_sha1": "93c975b5c50df673cff4f03cdfb5994670d46ccc",
+        "quant": {
+          "bnb_4bit_compute_dtype": "bfloat16",
+          "bnb_4bit_quant_storage": "uint8",
+          "bnb_4bit_quant_type": "nf4",
+          "bnb_4bit_use_double_quant": "False",
+          "load_in_4bit": "True",
+          "load_in_8bit": "False"
+        },
+        "snapshot": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+      },
+      "letter_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "double_quant": false,
+      "tf32_matmul": true,
+      "peak_reserved_gib_last_session": 6.42,
+      "process_peak_commit_gib_last_session": 10.23
+    },
+    "zero_shot_train_tags_only(acc, bal_acc)": {
+      "9B": [
+        0.2576,
+        0.2554
+      ],
+      "4B": [
+        0.2333,
+        0.2236
+      ]
+    },
+    "memorisation_subset_tags_only": {
+      "9B": [
+        0.267,
+        0.2665
+      ],
+      "4B": [
+        0.2435,
+        0.2328
+      ]
+    },
+    "memorisation_subset_tags_plus_title": {
+      "9B": [
+        0.308,
+        0.3062
+      ],
+      "4B": [
+        0.2825,
+        0.2691
+      ]
+    },
+    "argmax_agreement_9B_vs_4B_train": 0.476,
+    "argmax_letter_histogram_train_9B": {
+      "A": 130,
+      "B": 417,
+      "C": 961,
+      "D": 410,
+      "E": 1002,
+      "F": 2409,
+      "G": 756,
+      "H": 1593
+    },
+    "memorisation_gap_acc_pt_9B": 4.1,
+    "memorisation_gap_acc_pt_4B": 3.9
+  },
+  "repeated_cv": {
+    "S*+qemb": [
+      0.7247324816243756,
+      0.7229499414069857,
+      0.7307511464166592,
+      0.7263859026834398,
+      0.7272063590768216
+    ],
+    "S*+qemb+llm9b": [
+      0.7250587649216078,
+      0.7214353020499724,
+      0.7279291995788402,
+      0.7241588578288236,
+      0.727791547731408
+    ],
+    "S*": [
+      0.7234675919709117,
+      0.7213648893818829,
+      0.7323706625338412,
+      0.7220913717436599,
+      0.7248528498053798
+    ],
+    "S*+llm9b": [
+      0.7227216581103022,
+      0.7218313088315045,
+      0.73240770108438,
+      0.7241962862201426,
+      0.7242228940630446
+    ]
+  },
+  "passes_cv": false,
+  "loco": {
+    "S*+qemb": 0.6207617437419711,
+    "S*+qemb+llm9b": 0.6272287235651758
+  },
+  "selected": "S*+qemb",
+  "selected_groups": [
+    "qemb"
+  ],
+  "held_out": {
+    "S*+qemb": {
+      "valid_acc": 0.6733,
+      "test_acc": 0.5444,
+      "test_macro_f1": 0.5503,
+      "test_ci95": [
+        0.4977,
+        0.5911
+      ],
+      "selected": true
+    },
+    "S*+qemb+llm9b": {
+      "valid_acc": 0.6667,
+      "test_acc": 0.535,
+      "test_macro_f1": 0.5374,
+      "test_ci95": [
+        0.4883,
+        0.5818
+      ],
+      "selected": false
+    }
+  },
+  "summary": {
+    "selected": "S*+qemb",
+    "mcnemar_vs_v1": {
+      "ref_only_correct": 19,
+      "new_only_correct": 18,
+      "p_value": 1.0
+    },
+    "mcnemar_cand_vs_C3": {
+      "ref_only_correct": 7,
+      "new_only_correct": 3,
+      "p_value": 0.3438
+    }
+  }
+}

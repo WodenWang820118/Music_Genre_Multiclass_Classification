@@ -1,0 +1,167 @@
+{
+  "selected": "T0",
+  "passed": {
+    "T1": false,
+    "T2s": false,
+    "T3s": false,
+    "T5": false,
+    "T1+T3s": false
+  },
+  "components": [
+    "text_lr",
+    "xgb_audio",
+    "mlp_r3_qemb",
+    "xgb_stack_r3_qemb",
+    "tabm",
+    "tabpfn"
+  ],
+  "structure": "repeat 0, one fold model per target row (section 5.12 item 3); the main-track S* figure is separate",
+  "stage2_merged": [
+    "T5"
+  ],
+  "stage2_results_recheck": "T5 LOCO and valid results recomputed from the t5loco_/t5r0_ files: identical",
+  "test": {
+    "T0": {
+      "acc": 0.528,
+      "bal_acc": 0.5274,
+      "macro_f1": 0.534,
+      "ci95": [
+        0.4813,
+        0.5748
+      ],
+      "mcnemar_vs_T0": {
+        "T0_only": 0,
+        "method_only": 0,
+        "p_value": 1.0
+      },
+      "selected": true
+    },
+    "T1": {
+      "acc": 0.5187,
+      "bal_acc": 0.5053,
+      "macro_f1": 0.5087,
+      "ci95": [
+        0.472,
+        0.5654
+      ],
+      "mcnemar_vs_T0": {
+        "T0_only": 16,
+        "method_only": 12,
+        "p_value": 0.5716
+      },
+      "selected": false
+    },
+    "T2s": {
+      "acc": 0.5467,
+      "bal_acc": 0.5458,
+      "macro_f1": 0.5551,
+      "ci95": [
+        0.5,
+        0.5935
+      ],
+      "mcnemar_vs_T0": {
+        "T0_only": 8,
+        "method_only": 16,
+        "p_value": 0.1516
+      },
+      "selected": false
+    },
+    "T3s": {
+      "acc": 0.5397,
+      "bal_acc": 0.542,
+      "macro_f1": 0.5503,
+      "ci95": [
+        0.493,
+        0.5864
+      ],
+      "mcnemar_vs_T0": {
+        "T0_only": 4,
+        "method_only": 9,
+        "p_value": 0.2668
+      },
+      "selected": false
+    },
+    "T1+T3s": {
+      "acc": 0.5397,
+      "bal_acc": 0.528,
+      "macro_f1": 0.5347,
+      "ci95": [
+        0.493,
+        0.5841
+      ],
+      "mcnemar_vs_T0": {
+        "T0_only": 15,
+        "method_only": 20,
+        "p_value": 0.4996
+      },
+      "selected": false
+    }
+  },
+  "t5_test": null,
+  "exploratory_T4_not_selectable": {
+    "valid": {
+      "T0": {
+        "acc": 0.6778,
+        "bal_acc": 0.661,
+        "macro_f1": 0.6569,
+        "ci95": [
+          0.6333,
+          0.72
+        ],
+        "mcnemar_vs_T0": {
+          "T0_only": 0,
+          "method_only": 0,
+          "p_value": 1.0
+        }
+      },
+      "T4": {
+        "acc": 0.6733,
+        "bal_acc": 0.6522,
+        "macro_f1": 0.6485,
+        "ci95": [
+          0.6289,
+          0.7156
+        ],
+        "mcnemar_vs_T0": {
+          "T0_only": 12,
+          "method_only": 10,
+          "p_value": 0.8318
+        }
+      }
+    },
+    "test": {
+      "T0": {
+        "acc": 0.528,
+        "bal_acc": 0.5274,
+        "macro_f1": 0.534,
+        "ci95": [
+          0.4813,
+          0.5748
+        ],
+        "mcnemar_vs_T0": {
+          "T0_only": 0,
+          "method_only": 0,
+          "p_value": 1.0
+        }
+      },
+      "T4": {
+        "acc": 0.5374,
+        "bal_acc": 0.534,
+        "macro_f1": 0.5319,
+        "ci95": [
+          0.4907,
+          0.5841
+        ],
+        "mcnemar_vs_T0": {
+          "T0_only": 19,
+          "method_only": 23,
+          "p_value": 0.644
+        }
+      }
+    }
+  },
+  "sha256_test_inputs": {
+    "data/test_features.csv": "f6e0996454c3bc1435709c4ea7c164b5ea03a2dbebbfe335be1f8145d3cb3865",
+    "data/test_labels.csv": "0c1f847c7ea8b74627e961e52e3c265b62e590f19274268177c68cf4be65f3f4"
+  }
+}

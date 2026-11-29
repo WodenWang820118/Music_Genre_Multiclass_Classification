@@ -1,0 +1,133 @@
+[   0.0 min] device cuda; stages ['stopwords', 'curve', 'select', 'final']
+features: num=171  raw=154  tags=4760  title=8000
+[   0.0 min] diagnostic: stop-word removal (text-only LR, as in the old notebooks)
+[   0.2 min]   keep stop-words                  {'oof_bal_acc': 0.4764, 'valid_acc': 0.5622, 'test_acc': 0.4252}
+[   0.3 min]   remove NLTK English stop-words   {'oof_bal_acc': 0.4675, 'valid_acc': 0.5844, 'test_acc': 0.4252}
+[   0.3 min] diagnostic: learning curve (fusion MLP / xgb audio / text LR)
+[   0.4 min]   frac=0.1   rep=0 mlp_fusion_hold=0.6172 mlp_fusion_valid=0.6156 mlp_fusion_test=0.4322
+[   0.5 min]   frac=0.1   rep=1 mlp_fusion_hold=0.6163 mlp_fusion_valid=0.5778 mlp_fusion_test=0.4509
+[   0.6 min]   frac=0.1   rep=2 mlp_fusion_hold=0.6042 mlp_fusion_valid=0.6044 mlp_fusion_test=0.493
+[   0.8 min]   frac=0.25  rep=0 mlp_fusion_hold=0.6597 mlp_fusion_valid=0.6756 mlp_fusion_test=0.507
+[   1.0 min]   frac=0.25  rep=1 mlp_fusion_hold=0.651 mlp_fusion_valid=0.6222 mlp_fusion_test=0.507
+[   1.2 min]   frac=0.25  rep=2 mlp_fusion_hold=0.6589 mlp_fusion_valid=0.64 mlp_fusion_test=0.5491
+[   1.5 min]   frac=0.5   rep=0 mlp_fusion_hold=0.678 mlp_fusion_valid=0.6689 mlp_fusion_test=0.521
+[   1.8 min]   frac=0.5   rep=1 mlp_fusion_hold=0.6944 mlp_fusion_valid=0.66 mlp_fusion_test=0.5187
+[   2.0 min]   frac=0.5   rep=2 mlp_fusion_hold=0.6736 mlp_fusion_valid=0.6533 mlp_fusion_test=0.5771
+[   2.4 min]   frac=0.75  rep=0 mlp_fusion_hold=0.6944 mlp_fusion_valid=0.6578 mlp_fusion_test=0.5748
+[   2.8 min]   frac=0.75  rep=1 mlp_fusion_hold=0.6884 mlp_fusion_valid=0.6956 mlp_fusion_test=0.5748
+[   3.2 min]   frac=0.75  rep=2 mlp_fusion_hold=0.6918 mlp_fusion_valid=0.6711 mlp_fusion_test=0.5444
+[   3.6 min]   frac=1.0   rep=0 mlp_fusion_hold=0.6814 mlp_fusion_valid=0.6511 mlp_fusion_test=0.5561
+[   3.6 min] stage A: feature variants (stack = text_lr, xgb_audio, mlp_F, xgb_stack_F)
+  text_lr_r0 OOF bal-acc=0.4740  (11s)
+  xgb_audio_r0 OOF bal-acc=0.6228  (77s)
+  mlp_F0_r0  OOF bal-acc=0.6863  (59s)
+  xgb_stack_F0_r0 OOF bal-acc=0.6793  (73s)
+  text_lr_r1 OOF bal-acc=0.4709  (10s)
+  xgb_audio_r1 OOF bal-acc=0.6165  (72s)
+  mlp_F0_r1  OOF bal-acc=0.6803  (54s)
+  xgb_stack_F0_r1 OOF bal-acc=0.6776  (53s)
+  text_lr_r2 OOF bal-acc=0.4653  (12s)
+  xgb_audio_r2 OOF bal-acc=0.6226  (80s)
+  mlp_F0_r2  OOF bal-acc=0.6867  (52s)
+  xgb_stack_F0_r2 OOF bal-acc=0.6777  (49s)
+  text_lr_r3 OOF bal-acc=0.4657  (7s)
+  xgb_audio_r3 OOF bal-acc=0.6168  (53s)
+  mlp_F0_r3  OOF bal-acc=0.6850  (51s)
+  xgb_stack_F0_r3 OOF bal-acc=0.6776  (47s)
+  text_lr_r4 OOF bal-acc=0.4675  (7s)
+  xgb_audio_r4 OOF bal-acc=0.6189  (55s)
+  mlp_F0_r4  OOF bal-acc=0.6830  (39s)
+  xgb_stack_F0_r4 OOF bal-acc=0.6785  (49s)
+[  19.1 min]   F0: [0.7196, 0.7146, 0.722, 0.7168, 0.7171]  mean=0.7180
+  mlp_F1_r0  OOF bal-acc=0.6886  (54s)
+  xgb_stack_F1_r0 OOF bal-acc=0.6785  (61s)
+  mlp_F1_r1  OOF bal-acc=0.6890  (63s)
+  xgb_stack_F1_r1 OOF bal-acc=0.6781  (77s)
+  mlp_F1_r2  OOF bal-acc=0.6899  (62s)
+  xgb_stack_F1_r2 OOF bal-acc=0.6802  (81s)
+  mlp_F1_r3  OOF bal-acc=0.6820  (45s)
+  xgb_stack_F1_r3 OOF bal-acc=0.6758  (70s)
+  mlp_F1_r4  OOF bal-acc=0.6884  (48s)
+  xgb_stack_F1_r4 OOF bal-acc=0.6828  (63s)
+[  29.9 min]   F1: [0.7166, 0.7171, 0.722, 0.7157, 0.7198]  mean=0.7182
+  mlp_F2_r0  OOF bal-acc=0.6355  (59s)
+  xgb_stack_F2_r0 OOF bal-acc=0.6705  (63s)
+  mlp_F2_r1  OOF bal-acc=0.6259  (48s)
+  xgb_stack_F2_r1 OOF bal-acc=0.6686  (49s)
+  mlp_F2_r2  OOF bal-acc=0.6236  (38s)
+  xgb_stack_F2_r2 OOF bal-acc=0.6719  (48s)
+  mlp_F2_r3  OOF bal-acc=0.6337  (45s)
+  xgb_stack_F2_r3 OOF bal-acc=0.6694  (81s)
+  mlp_F2_r4  OOF bal-acc=0.6346  (58s)
+  xgb_stack_F2_r4 OOF bal-acc=0.6713  (60s)
+[  39.5 min]   F2: [0.7123, 0.7104, 0.7153, 0.7153, 0.7153]  mean=0.7137
+  mlp_F3_r0  OOF bal-acc=0.6354  (62s)
+  xgb_stack_F3_r0 OOF bal-acc=0.6702  (69s)
+  mlp_F3_r1  OOF bal-acc=0.6235  (55s)
+  xgb_stack_F3_r1 OOF bal-acc=0.6695  (66s)
+  mlp_F3_r2  OOF bal-acc=0.6293  (54s)
+  xgb_stack_F3_r2 OOF bal-acc=0.6728  (69s)
+  mlp_F3_r3  OOF bal-acc=0.6281  (61s)
+  xgb_stack_F3_r3 OOF bal-acc=0.6738  (67s)
+  mlp_F3_r4  OOF bal-acc=0.6390  (53s)
+  xgb_stack_F3_r4 OOF bal-acc=0.6712  (50s)
+[  50.0 min]   F3: [0.713, 0.7118, 0.7129, 0.7145, 0.7125]  mean=0.7130
+[  50.0 min]   -> selected feature variant: F0
+[  50.0 min] stage B: model additions
+[  50.4 min]   S: [0.7196, 0.7146, 0.722, 0.7168, 0.7171]  mean=0.7180
+  tabm_r0    OOF bal-acc=0.7022  (55s)
+  tabm_r1    OOF bal-acc=0.7035  (53s)
+  tabm_r2    OOF bal-acc=0.7003  (56s)
+  tabm_r3    OOF bal-acc=0.7073  (56s)
+  tabm_r4    OOF bal-acc=0.7067  (60s)
+[  55.5 min]   S+TabM: [0.7213, 0.7196, 0.73, 0.7217, 0.7248]  mean=0.7235
+  tabpfn_r0  OOF bal-acc=0.6825  (518s)
+  tabpfn_r1  OOF bal-acc=0.6817  (512s)
+  tabpfn_r2  OOF bal-acc=0.6835  (499s)
+  tabpfn_r3  OOF bal-acc=0.6813  (476s)
+  tabpfn_r4  OOF bal-acc=0.6790  (478s)
+[  97.2 min]   S+TabPFN: [0.7181, 0.7197, 0.7222, 0.7177, 0.7146]  mean=0.7185
+[  97.7 min]   S+TabM+TabPFN: [0.7235, 0.7214, 0.7324, 0.7221, 0.7249]  mean=0.7248
+[  97.7 min]   single tabm OOF bal-acc: 0.7040
+[  97.7 min]   single tabpfn OOF bal-acc: 0.6816
+[  97.7 min]   -> selected stack: S+TabM+TabPFN
+[  97.7 min] final (train only): every stage-B config on valid/test, AFTER selection
+[  97.7 min]   S               valid 0.6622  test 0.5537
+[  97.8 min]   S+TabM          valid 0.6822  test 0.5374
+[  97.8 min]   S+TabPFN        valid 0.6711  test 0.5327
+[  97.8 min]   S+TabM+TabPFN   valid 0.6800  test 0.5327   <- selected
+[  97.8 min]   selected test CI95 [0.486, 0.5794]; McNemar vs v1: {'v1_acc': 0.5467, 'new_acc': 0.5327, 'v1_only_correct': 18, 'new_only_correct': 12, 'p_value': np.float64(0.3616)}
+[  97.8 min] final (train+valid refit) -> test only
+features: num=171  raw=154  tags=4786  title=8000
+  text_lr_r0 OOF bal-acc=0.4739  (9s)
+  xgb_audio_r0 OOF bal-acc=0.6287  (71s)
+  mlp_F0_r0  OOF bal-acc=0.6868  (45s)
+  xgb_stack_F0_r0 OOF bal-acc=0.6863  (51s)
+  tabm_r0    OOF bal-acc=0.7106  (57s)
+  tabpfn_r0  OOF bal-acc=0.6858  (399s)
+  text_lr_r1 OOF bal-acc=0.4777  (8s)
+  xgb_audio_r1 OOF bal-acc=0.6232  (62s)
+  mlp_F0_r1  OOF bal-acc=0.6876  (49s)
+  xgb_stack_F0_r1 OOF bal-acc=0.6841  (69s)
+  tabm_r1    OOF bal-acc=0.7154  (62s)
+  tabpfn_r1  OOF bal-acc=0.6898  (409s)
+  text_lr_r2 OOF bal-acc=0.4783  (12s)
+  xgb_audio_r2 OOF bal-acc=0.6217  (95s)
+  mlp_F0_r2  OOF bal-acc=0.6852  (60s)
+  xgb_stack_F0_r2 OOF bal-acc=0.6846  (62s)
+  tabm_r2    OOF bal-acc=0.7057  (59s)
+  tabpfn_r2  OOF bal-acc=0.6892  (398s)
+  text_lr_r3 OOF bal-acc=0.4687  (8s)
+  xgb_audio_r3 OOF bal-acc=0.6231  (75s)
+  mlp_F0_r3  OOF bal-acc=0.6842  (60s)
+  xgb_stack_F0_r3 OOF bal-acc=0.6872  (62s)
+  tabm_r3    OOF bal-acc=0.7069  (57s)
+  tabpfn_r3  OOF bal-acc=0.6836  (405s)
+  text_lr_r4 OOF bal-acc=0.4785  (12s)
+  xgb_audio_r4 OOF bal-acc=0.6262  (92s)
+  mlp_F0_r4  OOF bal-acc=0.6907  (48s)
+  xgb_stack_F0_r4 OOF bal-acc=0.6877  (55s)
+  tabm_r4    OOF bal-acc=0.7129  (57s)
+  tabpfn_r4  OOF bal-acc=0.6907  (408s)
+[ 153.4 min]   train+valid refit test {'test_acc': 0.5561, 'test_macro_f1': 0.5622, 'test_ci95': [0.5093, 0.6028]}
+[ 153.4 min] saved outputs/explore_results.json

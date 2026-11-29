@@ -1,0 +1,26 @@
+[   0.0 min] smoke test: 6.94 of 8.00 GiB free
+W1127 12:29:36.679000 31936 .venv\Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+Traceback (most recent call last):
+  File "explore3b.py", line 919, in <module>
+    main()
+    ~~~~^^
+  File "explore3b.py", line 914, in main
+    {"dryrun": stage_dryrun, "smoke": stage_smoke, "features": stage_features, "select": stage_select,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "final": stage_final}[args.stage](args)
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "explore3b.py", line 533, in stage_smoke
+    M = load_llm9b(double_quant=args.double_quant)
+  File "explore3b.py", line 256, in load_llm9b
+    lm, info = decoder_class().from_pretrained(path, config=cfg, device_map={"": device}, output_loading_info=True, **kw)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".venv/Lib/site-packages/transformers/modeling_utils.py", line 4444, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model, state_dict, checkpoint_files, load_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ".venv/Lib/site-packages/transformers/modeling_utils.py", line 4579, in _load_pretrained_model
+    file_pointer = safe_open(file, framework="pt", device=device, backend=backend)
+OSError: 分頁檔太小，無法完成操作。 (os error 1455)

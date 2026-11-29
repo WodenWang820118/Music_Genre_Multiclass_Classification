@@ -1,0 +1,75 @@
+device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+features: num=171  raw=154  tags=4760  title=8000
+level-1
+  text_lr    OOF bal-acc=0.4740  (10s)
+  xgb_audio  OOF bal-acc=0.6228  (82s)
+  mlp_all    OOF bal-acc=0.6897  (83s)
+level-2
+  xgb_stack  OOF bal-acc=0.6793  (52s)
+held-out results (no held-out data used for fitting or selection)
+model                valid acc   valid F1    test acc    test F1
+text_lr                 0.5578     0.5009      0.4369     0.4132
+xgb_audio               0.5333     0.5328      0.4626     0.4486
+mlp_all                 0.6756     0.6506      0.5421     0.5341
+xgb_stack               0.6867     0.6626      0.5467     0.5361
+final                   0.6867     0.6657      0.5467     0.5433
+avg_mlp_xgbstack        0.7044     0.6822      0.5491     0.5345
+final model on test
+                       precision    recall  f1-score   support
+ classic pop and rock      0.306     0.297     0.302        64
+dance and electronica      0.593     0.500     0.542        64
+                 folk      0.628     0.740     0.679        73
+       jazz and blues      0.171     0.194     0.182        36
+                metal      0.960     0.571     0.716        42
+                  pop      0.695     0.932     0.796        44
+                 punk      0.792     0.475     0.594        40
+      soul and reggae      0.494     0.585     0.535        65
+             accuracy                          0.547       428
+            macro avg      0.580     0.537     0.543       428
+         weighted avg      0.570     0.547     0.546       428
+saved outputs/results_train.json
+=========== ABLATION
+features: num=171  raw=154  tags=4760  title=8000
+
+[0] distribution shift (adversarial validation AUC, 0.5 = same distribution)
+  train vs valid  audio+meta AUC=0.806   tags AUC=0.690
+  train vs test   audio+meta AUC=0.826   tags AUC=0.695
+  valid vs test   audio+meta AUC=0.851   tags AUC=0.726
+  KS test train vs test: 76/151 numeric columns differ at p<0.001; largest: vect_19(D=0.20), vect_15(D=0.20), vect_125(D=0.19), vect_67(D=0.19), vect_68(D=0.19)
+
+[1] scaler bug - replica of the audio MLP notebook (8 seeds)
+  per-split fit (old notebooks)  valid 0.509 กำ 0.025   test 0.409 กำ 0.028
+  train-fitted (correct)         valid 0.491 กำ 0.030   test 0.435 กำ 0.029
+
+[2] text factors - logistic regression, deterministic
+  tags, first 150 words (old maxlen)   valid 0.567   test 0.416
+  tags, all words                      valid 0.562   test 0.425
+  tags + title char n-grams            valid 0.542   test 0.435
+
+[3] fusion - same MLP as train.py, 5 seeds, early stopping on a 10% slice of train
+  audio+meta             single: valid 0.531 กำ 0.008 test 0.447 กำ 0.003 | 5-seed ens: valid 0.540 test 0.449 | valid@test-mix 0.540
+  tags                   single: valid 0.578 กำ 0.006 test 0.436 กำ 0.009 | 5-seed ens: valid 0.584 test 0.449 | valid@test-mix 0.539
+  audio+meta+tags        single: valid 0.675 กำ 0.013 test 0.530 กำ 0.011 | 5-seed ens: valid 0.693 test 0.526 | valid@test-mix 0.657
+  audio+meta+tags+title  single: valid 0.661 กำ 0.012 test 0.541 กำ 0.008 | 5-seed ens: valid 0.669 test 0.547 | valid@test-mix 0.632
+
+[4] final model test accuracy 0.547, 95% bootstrap CI [0.500, 0.593] (n=428)
+Traceback (most recent call last):
+  File "ablation.py", line 254, in <module>
+    main()
+    ~~~~^^
+  File "ablation.py", line 249, in main
+    (OUT / "ablation.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<python-stdlib>/json/__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "<python-stdlib>/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "<python-stdlib>/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "<python-stdlib>/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable
+when serializing dict item 'ks_train_vs_test_sig_cols'
+when serializing dict item 'shift'
