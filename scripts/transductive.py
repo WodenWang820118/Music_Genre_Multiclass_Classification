@@ -1065,7 +1065,8 @@ CODE_FILES = ("transductive.py", "train.py", "explore.py", "explore3.py")  # the
 
 
 def code_sha256() -> dict[str, str]:
-    return {name: sha256(ROOT / name) for name in CODE_FILES}
+    script_dir = Path(__file__).resolve().parent
+    return {name: sha256(script_dir / name) for name in CODE_FILES}
 
 
 def code_array(code: dict[str, str] | None = None) -> np.ndarray:
