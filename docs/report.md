@@ -103,6 +103,8 @@ test 已經**不是**「完全沒看過」的資料。下表列出至今所有�
 | 27 | 第 7 輪 7B | C6 與一組事前預設的平滑設定在 valid／test／合併上的準確率、McNemar、群集 bootstrap CI、預測改變的筆數（`outputs/round7b_results.json`）。平滑設定的選擇只用 train；valid／test 的**特徵**用於建立 split 內的相似圖。 |
 | 28 | 第 8 輪 | 沒有讀取任何 held-out 標籤，也沒有新的 held-out 計分。使用了**外部資訊**：以 Million Song Dataset 的歌曲中繼資料（歌名、長度、歌手 ID；不含曲風）查出 train 每首歌的歌手，只用於 train 的分組。valid／test 的歌沒有比對。 |
 | 29 | 第 9 輪 | **valid／test 的歌手**（以 MSD 的歌曲中繼資料比對，匿名群號）及其與 train 的重疊；C6、7B 平滑、同歌手合併、歌手查表四個層級在 valid／test／合併以及「歌手是否出現在 train」兩個子集上的準確率；held-out 內歌手的曲風純度（`outputs/round9_results.json`）。**從此 valid／test 已去匿名化到歌手層級。** |
+| 30 | 2026-11-28 的雲端 session（不屬於任何登記的輪次，違反第 8、9 輪的規則） | 開啟了 MSD genre dataset 的原始檔（`msd_genre_dataset.txt`，同一列有歌手與曲風），並把它的**曲風欄與三個 split 的標籤比對：一致率 100%**。也就是說，valid／test 的標籤可以直接在公開資料中查到。另外用一個在 valid 上調參的 sklearn 模型，在 valid／test 上逐首計分了 6 個設定（audio + lyrics 0.69／0.54；只用歌手名字 0.52／0.43；加歌手名字 0.71／0.58；再按歌手合併 0.80／0.58）。這些數字只記在 `docs/preregistration_round10.md` §1.4、§2，該 session 沒有在儲存庫留下輸出檔。 |
+| 31 | 第 10、11 輪 | 沒有讀取 held-out 的特徵或標籤，也沒有新的 held-out 計分。第 10 輪讀了 #30 那個檔案的 `trackID`、`artist_name` 兩欄，只取 train 的歌（`outputs/round10_results.json`、`outputs/round11_results.json`）。 |
 
 ---
 
@@ -778,7 +780,7 @@ C6 的準確率，逐首重抽與以群為單位重抽的 95% CI：
 
 - 使用者的判斷（2026-11-28）：公開、可核對的資料用來比對，不算作弊。我的建議與登記的範圍是：只比對 train、只用於分組、不進入模型、不碰 valid／test。
 - 唯一使用的外部檔案：Million Song Dataset 的 `track_metadata.db`（歌名、長度、歌手 ID 等 14 個欄位，沒有曲風、tag、term）。程式在讀取內容前先檢查欄位名稱。
-- 沒有開啟的檔案：MSD genre dataset 的原始檔（同一列有歌手與曲風）、任何 tag／term 資料。
+- 沒有開啟的檔案：MSD genre dataset 的原始檔（同一列有歌手與曲風）、任何 tag／term 資料。（這是第 8 輪本身的情形。之後 2026-11-28 另一個雲端 session 開啟過那個原始檔，見 §3.2 #30。）
 - 比對只針對 train（歌名相同、長度相差 < 0.01 秒）；輸出只有匿名群號（`outputs/round8_train_groups.csv`）。全程不讀 held-out 標籤。
 - 另外查證到的事實（資料說明頁）：這份曲風資料的標籤是**歌手層級**的——挑出只帶單一曲風 tag 的歌手，把該歌手所有的歌標成那個曲風。
 
