@@ -29,6 +29,7 @@ where later rounds find the fitted models of earlier rounds.
 | 10 | `round10_results.json`, `round10_summary.md`, `round10_log.txt` | Screen: artist-name n-grams under artist-grouped CV (train only); not passed |
 | 11 | `round11_results.json`, `round11_summary.md`, `round11_log.txt` | Screen: artist-level model and artist-weighted training under artist-grouped CV (train only); not passed |
 | 12 | `round12_gate.json`, `round12_results.json`, `round12_summary.md`, `round12_log.txt`, `round12.started` | One CPU linear model with per-artist pooling against C6 on valid/test; inconclusive |
+| 13 | `round13_results.json`, `round13_summary.md`, `round13_log.txt` | Screen: artist-routed mixture of two logistic experts under artist-grouped CV (train only); not passed |
 
 The group files of rounds 8 and 9 hold anonymous integer codes only: no artist names and no Million Song
 Dataset identifiers.
