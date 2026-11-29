@@ -17,5 +17,5 @@
 [   1.5 min] A3 prior reweighting
 [   1.5 min] A4 class x typicality (test)
 [   1.5 min] A5 jazz and blues
-[   1.5 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\analysis_errors.json
-[   1.5 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\analysis_errors_summary.md
+[   1.5 min] saved outputs/analysis_errors.json
+[   1.5 min] saved outputs/analysis_errors_summary.md

@@ -54,5 +54,5 @@
 [19:23:27    1.5 min]   analysis_errors logistic replication (test): max |diff| = 0
 [19:23:42    1.7 min]   valid: z(rank t) -0.2477 CI95 [-0.5179, +0.0150]; z(rank d) +0.3178 -> 反向關係可能來自落在曲風重疊的密集區域 (15s)
 [19:23:55    1.9 min]   test: z(rank t) -0.2838 CI95 [-0.5340, -0.0441]; z(rank d) -0.1488 -> 反向關係無法由 train 的局部難度解釋 (13s)
-[19:23:55    1.9 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\round5_diag_results.json
-[19:23:55    1.9 min] saved C:\software-dev\Music_Genre_Multiclass_Classification\outputs\round5_diag_summary.md
+[19:23:55    1.9 min] saved outputs/round5_diag_results.json
+[19:23:55    1.9 min] saved outputs/round5_diag_summary.md
