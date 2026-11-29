@@ -161,7 +161,7 @@
     }
   },
   "sha256_test_inputs": {
-    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\data\\test_features.csv": "f6e0996454c3bc1435709c4ea7c164b5ea03a2dbebbfe335be1f8145d3cb3865",
-    "C:\\software-dev\\Music_Genre_Multiclass_Classification\\data\\test_labels.csv": "0c1f847c7ea8b74627e961e52e3c265b62e590f19274268177c68cf4be65f3f4"
+    "data/test_features.csv": "f6e0996454c3bc1435709c4ea7c164b5ea03a2dbebbfe335be1f8145d3cb3865",
+    "data/test_labels.csv": "0c1f847c7ea8b74627e961e52e3c265b62e590f19274268177c68cf4be65f3f4"
   }
 }
