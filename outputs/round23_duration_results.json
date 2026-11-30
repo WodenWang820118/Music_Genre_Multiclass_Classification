@@ -1,0 +1,165 @@
+{
+  "created_utc": "2026-11-30T05:45:23.212758+00:00",
+  "baseline": "duration",
+  "comparisons_family_coverage": 0.95,
+  "interval_coverage": 0.9916666666666667,
+  "practical_gains": {
+    "song_acc": 0.0025,
+    "song_bacc": 0.005
+  },
+  "source_sha256": {
+    "data/test_features.csv": "f6e0996454c3bc1435709c4ea7c164b5ea03a2dbebbfe335be1f8145d3cb3865",
+    "data/train_features.csv": "562df2da5b42962b0f3cba8e8e5e8d7e3d2dccac655dce73572c12a345b65310",
+    "data/valid_features.csv": "75273363f459c70a7cde612ad20aa6627dd105e39d88c3a5fdbcae51ec4b62b9",
+    "docs/preregistration_round18.md": "bd2dcb62864aab338d416334d1ef84d61621aa707bad20c507a18415d6dd5a13",
+    "outputs/cache/external/msd_track_metadata/track_metadata.db": "a29aff0bca1ccac8a9ba699ba6f4d41509a64ced6d6dcfd5573567244db375b4",
+    "outputs/cache/external/round17_validation/msd-marsyas-timbral-v1.0.arff.gz": "6f2ecded4c242ca51aebcb4c4f1d685511a9611a27dd0019f3c8ddf372225846",
+    "outputs/cache/external/round17_validation/msd_duplicates.txt": "4ebb95723c975bcdab330128a05266d86fe66c322313ef0dc42c6ca9d71b38b1",
+    "outputs/cache/external/round17_validation/msd_genre_dataset.zip": "ca5483b7c5de6cad8a60006cf63e668d94433365e5a6cb48f6b1df144d2d8dfd",
+    "outputs/cache/external/round17_validation/mxm_dataset_test.txt.zip": "bfc4616eda68ad864838b180f137e7282206627b81af14c76f4f6189bcf26021",
+    "outputs/cache/external/round17_validation/mxm_dataset_train.txt.zip": "ef7550ea85e95acca0a7feb7ad0235319684c782f0489a05dd31e990367527ac",
+    "scripts/round18_prepare.py": "5bf448ecfa3658166ac7ded8f20bf1425441c5ed12f8bd6db3f496e0cd02db49",
+    "data/train_labels.csv": "83960e3bf1732eb81dfe33ac1a2b18c708c69012e4bc32b73c9c434c29a50c43",
+    "outputs/round9_groups.csv": "a90fd6ea5b68f09439d539d0ddfb9e8c8979a8df03378fbd77891db0e90ae5fe",
+    "scripts/round15.py": "895704864326848fdfa52ecb77ceade39d17f31ecf7a751dfea14492d7c0aec2",
+    "scripts/round17.py": "02bb81649e9b83cd6e551f36900f359d91ff74913087e50f5aff4013d69ea719",
+    "outputs/round18_recording_coverage.json": "e4600506400927d8c925ce87135fd7dcd9c0c2cce6ef0f8696da79299937745b",
+    "docs/preregistration_round19.md": "1d1c6ef76f01ff372b47c512abc1e965065e53c7d40dd15cc9c5ececd2bff626",
+    "scripts/round19.py": "3845f727051668dab153f7c761402f4edd393d2a2a022ce12bf4db8c0866c93d",
+    "outputs/round17_results.json": "410fa22b58a0b0a7048eb8d397ee93d5a33e0f5a84675ff3b1b18ff2475e713d",
+    "scripts/round18_recording_coverage.py": "a49e44ddb95e75cd307f59eb617972fe7d23bb3253716b2b4fddcdca03883925",
+    "scripts/round21_coverage.py": "ece0d732a7bd46fa053641320647569adac8106b0e561877faf28464d037e44f",
+    "outputs/cache/external/round17_validation/round19_manifest.json": "ec5f575f7d2dbf1cd5316301097156a420718758b32ee47da6625129ceedb28b",
+    "outputs/cache/external/round17_validation/artist_term.db": "b1d23f984e545e9dddff23bd8d27995272d5f0048780efb4f1fb8656b8b7762d",
+    "outputs/cache/external/round17_validation/msd_tagtraum_cd2c.cls.zip": "9c7e3437978a9adc823cabe14260fdaa6cb272e1dbaafa68cb3d65c1a93bcb11",
+    "outputs/cache/external/round17_validation/lakh_match_scores.json": "267bc606dfa21f0ad0601a4a080972cd4ae8088fe4003b9bb2811b5be060a102",
+    "outputs/cache/external/round17_validation/msd_create_genre_dataset.py.txt": "3758964d1351701c1dfd880d7a4e70c28e9ecc618045f889a04c1738747bf9d6",
+    "docs/preregistration_round21.md": "7d925d168408e2e6f6e318af6c931f31be97d33a60313ffb613966be1ac062f0",
+    "scripts/round11.py": "1fc9db330f1ade03ce186817cd5a275de75e21119fc0c1657e9df1856b90bf05",
+    "scripts/round13.py": "5c179a6952eb318c9ffbcf2d0450d88907d2b63ff94f39dfa487c96a9511576f",
+    "docs/preregistration_round20.md": "6d728ac9c212ab8eda833d95e15ed9078f88a992ecbd6105c7328fa028cdcca5",
+    "scripts/round20.py": "5ff378fffd82a400ec7803b45822062dafd07be5501f01e0cb581a4d1f8edab9",
+    "docs/preregistration_round22.md": "9e34a6b78b682215c74a0dacea985538233d6ed951b4924f6bdda276897614b2",
+    "outputs/round20_results.json": "83b925ef9279801394ff6e40c124344c3a694bf3d2487858edcd61151d025695",
+    "scripts/round22.py": "84d9d49c7ae58913d51c557b88d8100106a6036c967974ae0b778bdb463ce7a2",
+    "outputs/round21_coverage.json": "979687cd822c9be69843b69759ab4b99a7372265fdd6db4be1415a899b1ac712",
+    "outputs/round22_results.json": "568946c72ddcf0734b7edcf1c8a7c42ab85c6bd56dfe72b74aba4e18c295e1be",
+    "outputs/cache/external/round17_validation/round22_score.started": "a6ba24540cf479116288f1f7f4218a4b89a38e7dd5c9ca480f42742fa0239920",
+    "docs/round23_duration_plan.md": "309e6ffcd41e16fc25154e5694da1500aac4a3546460add68430d02eea619b5c",
+    "scripts/round23_duration.py": "eca773dfed7fa761310b00cff48c17f75496aeb0880915947a99db73096b10c1"
+  },
+  "train_grouped_cv_replay": {
+    "songs": 7678,
+    "artists": 492,
+    "comparisons": {
+      "tempo+duration": {
+        "decision": "inconclusive",
+        "song_acc": {
+          "delta": 0.0014847616566814284,
+          "ci": [
+            -0.0012576685721447137,
+            0.004226841002895335
+          ]
+        },
+        "song_bacc": {
+          "delta": 0.0017264632562188629,
+          "ci": [
+            -0.0008808088600367016,
+            0.004519848506617675
+          ]
+        }
+      },
+      "loudness+duration": {
+        "decision": "inconclusive",
+        "song_acc": {
+          "delta": 0.0004949205522271426,
+          "ci": [
+            -0.002548875055740734,
+            0.003444645545050096
+          ]
+        },
+        "song_bacc": {
+          "delta": 0.001110376890449526,
+          "ci": [
+            -0.0019480462458743432,
+            0.003950364310439353
+          ]
+        }
+      },
+      "tempo+loudness+duration": {
+        "decision": "inconclusive",
+        "song_acc": {
+          "delta": 0.002135972909611876,
+          "ci": [
+            -0.0017259520647864705,
+            0.0062058919777435075
+          ]
+        },
+        "song_bacc": {
+          "delta": 0.0026686100985063767,
+          "ci": [
+            -0.0010955118145177009,
+            0.006652780399557578
+          ]
+        }
+      }
+    }
+  },
+  "round22_transfer_reanalysis": {
+    "songs": 2296,
+    "artists": 1201,
+    "comparisons": {
+      "tempo+duration": {
+        "decision": "inconclusive",
+        "song_acc": {
+          "delta": 0.0013066202090592336,
+          "ci": [
+            -0.006247390578855136,
+            0.008815821704491987
+          ]
+        },
+        "song_bacc": {
+          "delta": 0.00022425562410081034,
+          "ci": [
+            -0.008314836522952965,
+            0.007280319664032638
+          ]
+        }
+      },
+      "loudness+duration": {
+        "decision": "inconclusive",
+        "song_acc": {
+          "delta": 0.0013066202090592336,
+          "ci": [
+            -0.007076604215176979,
+            0.009985777927048248
+          ]
+        },
+        "song_bacc": {
+          "delta": 0.004773210283200869,
+          "ci": [
+            -0.007952544244118169,
+            0.018587443102012036
+          ]
+        }
+      },
+      "tempo+loudness+duration": {
+        "decision": "inconclusive",
+        "song_acc": {
+          "delta": 0.006097560975609756,
+          "ci": [
+            -0.003446130206606494,
+            0.016217389941051034
+          ]
+        },
+        "song_bacc": {
+          "delta": 0.008929372293415222,
+          "ci": [
+            -0.004098710387468361,
+            0.0242190966959295
+          ]
+        }
+      }
+    }
+  }
+}

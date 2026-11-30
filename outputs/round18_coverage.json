@@ -1,0 +1,72 @@
+{
+  "sources_sha256": {
+    "docs/preregistration_round18.md": "bd2dcb62864aab338d416334d1ef84d61621aa707bad20c507a18415d6dd5a13",
+    "scripts/round18_prepare.py": "5bf448ecfa3658166ac7ded8f20bf1425441c5ed12f8bd6db3f496e0cd02db49",
+    "outputs/cache/external/round17_validation/msd_genre_dataset.zip": "ca5483b7c5de6cad8a60006cf63e668d94433365e5a6cb48f6b1df144d2d8dfd",
+    "outputs/cache/external/round17_validation/msd-marsyas-timbral-v1.0.arff.gz": "6f2ecded4c242ca51aebcb4c4f1d685511a9611a27dd0019f3c8ddf372225846",
+    "outputs/cache/external/round17_validation/msd_duplicates.txt": "4ebb95723c975bcdab330128a05266d86fe66c322313ef0dc42c6ca9d71b38b1",
+    "outputs/cache/external/msd_track_metadata/track_metadata.db": "a29aff0bca1ccac8a9ba699ba6f4d41509a64ced6d6dcfd5573567244db375b4",
+    "outputs/cache/external/round17_validation/mxm_dataset_train.txt.zip": "ef7550ea85e95acca0a7feb7ad0235319684c782f0489a05dd31e990367527ac",
+    "outputs/cache/external/round17_validation/mxm_dataset_test.txt.zip": "bfc4616eda68ad864838b180f137e7282206627b81af14c76f4f6189bcf26021",
+    "data/train_features.csv": "562df2da5b42962b0f3cba8e8e5e8d7e3d2dccac655dce73572c12a345b65310",
+    "data/valid_features.csv": "75273363f459c70a7cde612ad20aa6627dd105e39d88c3a5fdbcae51ec4b62b9",
+    "data/test_features.csv": "f6e0996454c3bc1435709c4ea7c164b5ea03a2dbebbfe335be1f8145d3cb3865"
+  },
+  "source_eight_genre_songs": 57292,
+  "fully_covered_before_exclusions": 17270,
+  "known_train_crosswalk": {
+    "n": 7680,
+    "numeric_match": 7678,
+    "tags_match": 6641,
+    "tags_mean_jaccard": 0.9973535180539825
+  },
+  "cross_boundary_excluded": 9080,
+  "existing_catalog_track_candidates": 8578,
+  "old_signatures_matched_directly": 8550,
+  "old_signatures_with_catalog_fallback": 0,
+  "audited_overlap_count": 0,
+  "within_cohort_duplicate_excluded": 32,
+  "songs": 8158,
+  "artists": 483,
+  "songs_per_genre": {
+    "classic pop and rock": 6320,
+    "dance and electronica": 0,
+    "folk": 1838,
+    "jazz and blues": 0,
+    "metal": 0,
+    "pop": 0,
+    "punk": 0,
+    "soul and reggae": 0
+  },
+  "artists_per_genre": {
+    "classic pop and rock": 364,
+    "dance and electronica": 0,
+    "folk": 119,
+    "jazz and blues": 0,
+    "metal": 0,
+    "pop": 0,
+    "punk": 0,
+    "soul and reggae": 0
+  },
+  "complete_before_exclusion_per_genre": {
+    "classic pop and rock": 8354,
+    "dance and electronica": 587,
+    "folk": 3846,
+    "jazz and blues": 383,
+    "metal": 1251,
+    "pop": 775,
+    "punk": 1021,
+    "soul and reggae": 1053
+  },
+  "audio_metadata_nonoverlap_per_genre_before_requiring_lyrics_or_within_cohort_dedup": {
+    "classic pop and rock": 18577,
+    "dance and electronica": 2020,
+    "folk": 7696,
+    "jazz and blues": 2309,
+    "metal": 58,
+    "pop": 52,
+    "punk": 754,
+    "soul and reggae": 470
+  },
+  "coverage_passed": false
+}

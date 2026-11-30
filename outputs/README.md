@@ -34,6 +34,17 @@ where later rounds find the fitted models of earlier rounds.
 | 12 | `round12_gate.json`, `round12_results.json`, `round12_summary.md`, `round12_log.txt`, `round12.started` | One CPU linear model with per-artist pooling against C6 on valid/test; inconclusive |
 | 13 | `round13_results.json`, `round13_summary.md`, `round13_log.txt` | Screen: artist-routed mixture of two logistic experts under artist-grouped CV (train only); not passed |
 | 14 | `round14_results.json`, `round14_summary.md`, `round14_log.txt` | Diagnostic: learning curve in the number of artists (train only); flattens after about 300 artists |
+| 15 | `round15_results.json` | Screen: artist-level lyrics IDF versus W4 in artist-grouped CV (train only) |
+| 16 | `round16_results.json` | Screen: Marsyas audio variability ratios added to W4 in artist-grouped CV (train only) |
+| 17 | `round17_results.json` | Screen: tempo, loudness, and duration added to W4 in artist-grouped CV (train only) |
+| 18 | `round18_coverage.json`, `round18_lyricfind_coverage.json` | External data overlap and feature coverage audits. The original inputs covered only two genres after exclusions, so scoring did not start. |
+| 18, follow-up | `round18_recording_coverage.json`, `round18_lrclib_coverage.json` | Audit of recording and partner-ID aliases in the original words, plus a bounded sample of LRCLIB recording coverage and word-set agreement. |
+| 19 | `round19_results.json` | Paired external scores for audio-only and audio plus tempo, loudness, and duration, with artist-clustered uncertainty and source hashes. |
+| 20 | `round20_results.json` | All eight W4 metadata combinations, paired artist bootstrap intervals, factorial effects, and the pre-registered simplification decision. |
+| 21 | `round21_coverage.json` | Original-label reconstruction and Tagtraum transfer cohort coverage audit. |
+| 22 | `round22_results.json` | Eight paired W4 comparisons on Tagtraum CD2C labels with verified original audio inputs and artist-clustered intervals. |
+| 23 | `round23_duration_results.json` | Paired song and balanced accuracy increments beyond W4 plus duration in the original CV and the Tagtraum reanalysis. |
+| 24 | `round24_results.json` | Pooled 543-group artist-stratified 5×5 CV results comparing pre-training artist and genre weighting schemes on `W4 + duration`. |
 
 The group files of rounds 8 and 9 hold anonymous integer codes only: no artist names and no Million Song
 Dataset identifiers.

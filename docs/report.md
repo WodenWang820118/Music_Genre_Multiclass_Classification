@@ -37,6 +37,7 @@
 - **任務**：8 類曲風（classic pop and rock、dance and electronica、folk、jazz and blues、metal、pop、punk、soul and reggae）；隨機猜測為 12.5%（`README.md`）。
 - **資料量**：train 7678 首（`notebooks/basic_analysis.ipynb`）、valid 450 首（`data/valid_labels.csv`）、test 428 首（`outputs/run_log.txt`）。
 - **特徵**：148 維預先抽取的音訊向量 `vect_1…vect_148`；meta：loudness、tempo、duration、key、mode、time_signature；歌名 `title`；歌詞詞袋 `tags`（`train.py`）。v1 的特徵維度：num=171、raw=154、tags 詞彙 4760、title 字元 n-gram 8000（`outputs/run_log.txt`）。
+- **音訊欄位來源**。第 15 輪用 TU Wien 的 Marsyas ARFF 和 38 首訓練歌曲，逐欄核對 `vect_25…148` 為四組各 31 維，見下方欄位對照。第 18 輪確認 `vect_1…24` 為原始 Echo Nest 片段的 12 維音色均值、再接 12 維母體變異數，見 §9r。[MSD 作者的產生程式](http://labrosa.ee.columbia.edu/millionsong/sites/default/files/create_genre_dataset.py.txt)
 - **`tags` 的性質**：去重、Porter stemming 後的歌詞詞，依全域詞彙索引排序；是**詞袋**，不是句子，沒有語序可用（`train.py` 的 `split_tags` 註解；stemmer 種類：工作紀錄）。
 - **多語言**：pop 有 46%、punk 有 16% 的歌是西班牙語歌詞（第 1 輪資料檢查的工作紀錄，未另存成輸出檔）。
 - **類別分布**：train 類別不平衡；valid、test 較接近平衡，但兩者的分布不同。test 每類 36–73 首（`outputs/run_log.txt` 的 support 欄）。因此 CV 選擇一律用 balanced accuracy（`train.py`）。
@@ -51,6 +52,19 @@
 
 （`outputs/run_log.txt`）KS 檢定：train vs test 有 76/151 個數值欄在 p<0.001 下分布不同（`outputs/run_log.txt`）。
 重點：valid↔test 的 AUC 最高，**valid 不是 test 的好代理**；任何在 valid 上調出來的分數，都會高估 test。
+
+### 音訊欄位來源
+
+從 [TU Wien 下載頁](https://www.ifs.tuwien.ac.at/mir/msd/download.html) 的 Marsyas 壓縮 ARFF 取檔頭及前 2 MiB 的壓縮內容，得到 4,822 組完整的參考向量。每欄取七位有效數字，保持欄位順序，比對本專案訓練集的 `vect_25…148`。有 **38 首訓練歌**在全部 124 欄吻合。比對只使用數值，無須歌曲 ID 或曲風標籤。
+
+| 專案欄位 | 官方 ARFF 欄名的統計前綴 |
+|---|---|
+| `vect_25…55` | `Mean_Acc5_Mean_Mem20` |
+| `vect_56…86` | `Mean_Acc5_Std_Mem20` |
+| `vect_87…117` | `Std_Acc5_Mean_Mem20` |
+| `vect_118…148` | `Std_Acc5_Std_Mem20` |
+
+每組內依序是 zero crossings、spectral centroid、rolloff、flux，接著是 13 個 MFCC、12 個 chroma（A 至 G♯）、chroma 平均與最小。四組是同一批描述量的兩層均值／標準差，適合比較同項指標的平均與波動。這項核對涵蓋後 124 維，`vect_1…24` 仍沿用暫定名稱。 [Schindler、Mayer 與 Rauber，ISMIR 2012](https://www.ifs.tuwien.ac.at/~schindler/pubs/ISMIR2012.pdf)
 
 ---
 
@@ -108,6 +122,16 @@ test 已經**不是**「完全沒看過」的資料。下表列出至今所有�
 | 32 | 第 12 輪 | W4（CPU 線性模型）與 C6 在逐首與同歌手合併兩個層級的 valid／test／合併 acc、macro-F1，歌手在／不在 train 兩個子集的 acc，配對差、歌手層級與逐首的 CI、McNemar（`outputs/round12_results.json`）。標籤只讀一次；模型只用 train 訓練，沒有調參。 |
 | 33 | 第 13 輪 | 沒有讀取任何 held-out 的特徵或標籤，也沒有新的 held-out 計分（只用 train 的歌手分組 CV）。 |
 | 34 | 第 14 輪 | 同上，只用 train 的歌手分組 CV。登記時查看了 train 各曲風的歌手數（`docs/preregistration_round14.md` §2）。 |
+| 35 | 第 15 輪 | CPU、只用 train 的歌手分組 CV。音訊欄位另外與 TU Wien 的無標籤特徵比對，該資料只用來查證欄位。 |
+| 36 | 第 16 輪 | CPU、只用 train 的歌手分組 CV，檢驗第 15 輪查證的 Marsyas 欄位。 |
+| 37 | 第 17 輪 | CPU、只用 train 的歌手分組 CV，檢驗 W4 加上 tempo、loudness、duration。 |
+| 38 | 第 18 輪 | 舊 valid/test 的特徵只用來排除重疊。查核外部資料的八類覆蓋，未讀取舊 valid/test 標籤，未擬合或計分。 |
+| 39 | 第 19 輪 | 只用原 train 擬合兩組純音訊模型。凍結預測後開啟獨立外部八類標籤一次。舊 valid/test 特徵用於排除重疊。 |
+| 40 | 第 20 輪 | 只用原 train 的歷史歌手分組折，比較 W4 加入三欄 metadata 的八種組合。 |
+| 41 | 第 21 輪 | 重建原始標註，並查替代來源覆蓋。舊三個分割與第 19 輪資料的身分只用於排除重疊。 |
+| 42 | 第 22 輪 | 只用原 train 擬合八組 W4。凍結預測後開啟跨標註評估集一次。 |
+| 43 | 第 23 輪 | 重建原 train 的四組折外預測，並重用第 22 輪的凍結標籤與預測，計算以 duration 為基準的配對差。 |
+| 44 | 第 24 輪 | 合併原三個分割（8,556 首、543 個歌手群）建立歌手層級分層 5×5 CV，於 `W4 + duration` 篩選四組訓練前樣本權重配置。屬新的乾淨切分基準，不與原題 `test` 直接並比（`outputs/round24_results.json`）。 |
 
 ---
 
@@ -1087,7 +1111,189 @@ W4 − C6 的配對差（同一首歌；CI 以真正的歌手為單位重抽，�
 - **結論**：
   1. 對沒聽過的歌手，這組特徵在約 300 位訓練歌手時，逐首準確率就已接近平台（約 0.56）；全部 train 只比 75% 多出不到 0.1 pt。
   2. 資料上能幫忙的只有「更多位歌手」，不是「同一批歌手更多首歌」；外推的幅度是每加倍 +2 pt 以內。
-  3. 與第 4、7A、8–13 輪合起來：增加模型容量沒有用，增加同一批歌手的歌沒有用，增加歌手的效益也在遞減。剩下的上限在**特徵本身**：148 維預先抽取的音訊向量與詞袋歌詞，對一位沒聽過的歌手能說的曲風資訊，大約就是逐首 56% 左右（8 類，隨機 12.5%）。要再往上，需要新的資訊來源（例如原始音訊的預訓練表徵），這份資料沒有提供。
+  3. 與第 4、7A、8–13 輪合起來，已測過的容量擴充與相同歌手多收歌曲的效益有限。逐首約 56% 是固定 W4 和本輪取樣範圍觀察到的平臺。現有特徵的最佳表示與可達準確率仍待驗證。
+
+## 9o. 第 15 輪：按歌手計算歌詞 IDF
+
+預先登記見 [第 15 輪](preregistration_round15.md)。程式是 `scripts/round15.py`，彙總數據在 `outputs/round15_results.json`。W4 與候選使用同一詞表、音訊處理、分類器和歌手訓練權重。每折只把歌詞 IDF 的計數從歌曲改成訓練歌手。5×5 歌手分組 CV 涵蓋 7,678 首歌、492 群（含 6 個未比對成功的單首群）。
+
+| 指標 | W4 歌曲級 IDF | 歌手級 IDF | 差（百分點） |
+|---|---:|---:|---:|
+| 逐首 accuracy | 56.33% | 56.56% | +0.23 |
+| 逐首 balanced accuracy | 49.65% | 49.87% | +0.22 |
+| 逐首 macro-F1 | 50.80% | 51.04% | +0.24 |
+| 同歌手合併 accuracy（描述） | 71.53% | 71.68% | +0.14 |
+
+**結果未達登記的 +1.0 個百分點門檻。** 逐首 accuracy 的五次差為 +0.09、+0.22、+0.07、+0.12、+0.65 個百分點。歌手叢集 bootstrap 的配對 95% 區間是 +0.07 至 +0.40 個百分點，描述這批既有 OOF 預測差異。八類召回中七類小幅上升，pop 小幅下降 0.03 個百分點。這組設定的估計增益一致但小，保留 W4 作為後續比較的基準。
+
+合成自測通過。最初限制數值函式庫使用單執行緒，第 3 個 repeat 的歷史 W4 守門未通過，該次停止且未輸出結果。採用本機預設執行緒設定後，五次 repeat 的逐首、balanced 及合併基準均重現歷史值。本輪同時確認了 `vect_25…148` 的 Marsyas 欄位對照（§2）。可在後續以同一描述量的平均與波動設計候選音訊特徵。
+
+## 9p. 第 16 輪：音訊波動比例
+
+預先登記見 [第 16 輪](preregistration_round16.md)。本輪用 CPU 做 5×5 歌手分組 CV，涵蓋 train 的 7,678 首歌曲與 492 群。候選在 W4 原有欄位上加了 31 個音訊特徵，分別取同一個 Marsyas 描述量的局部波動和跨區段變化的對數比例。平滑與尺度均在各訓練折決定。程式是 `scripts/round16.py`，彙總數據在 `outputs/round16_results.json`。
+
+| 指標 | W4 | W4 + 波動比例 | 差（百分點） |
+|---|---:|---:|---:|
+| 逐首 accuracy | 56.33% | 56.13% | −0.20 |
+| 逐首 balanced accuracy | 49.65% | 49.50% | −0.16 |
+| 逐首 macro-F1 | 50.80% | 50.63% | −0.17 |
+| 同歌手合併 accuracy（描述） | 71.53% | 71.57% | +0.03 |
+
+**候選未達登記門檻。** 五次逐首差為 −0.31、−0.26、−0.12、+0.09、−0.40 個百分點，只有一次上升。配對歌手 bootstrap 的 95% 區間為 −0.54 至 +0.15 個百分點。保留 W4 為比較基準。此結果適用於這個 31 維比例區塊及登記的縮放方式。下一個候選為 W4 尚未使用的 tempo、loudness、duration。
+
+合成自測通過。五個 repeat 的 W4 四項指標逐一等於第 15 輪基準。來源雜湊在執行前後一致。
+
+## 9q. 第 17 輪：tempo、loudness、duration
+
+預先登記見 [第 17 輪](preregistration_round17.md)。本輪用 CPU 做 5×5 歌手分組 CV，涵蓋 train 的 7,678 首歌曲與 492 群。候選在 W4 上加入 tempo、loudness、duration 三欄。有效值的補值中位數與 RobustScaler 都在各訓練折擬合。整個 train 有 7 筆無有效 tempo，另外兩欄均有有效值。程式是 `scripts/round17.py`，彙總數據在 `outputs/round17_results.json`。
+
+| 指標 | W4 | W4 + 三欄 metadata | 差（百分點） |
+|---|---:|---:|---:|
+| 逐首 accuracy | 56.33% | 57.50% | +1.18 |
+| 逐首 balanced accuracy | 49.65% | 50.96% | +1.31 |
+| 逐首 macro-F1 | 50.80% | 52.11% | +1.31 |
+| 同歌手合併 accuracy（描述） | 71.53% | 72.04% | +0.51 |
+
+**候選通過登記門檻。** 五次逐首差為 +1.26、+1.03、+1.08、+1.42、+1.09 個百分點。歌手叢集 bootstrap 的配對 95% 區間為 +0.54 至 +1.86 個百分點，描述這批 OOF 預測的差異。逐類召回的變化供描述，punk +6.04、jazz and blues +2.05、metal +1.61 個百分點，soul and reggae −0.04。這組結果支持把三欄 metadata 合起來納入候選，個別欄位的貢獻尚未量測。
+
+合成自測通過，五個 repeat 的 W4 四項指標逐一等於第 16 輪基準，來源雜湊在執行前後一致。這組固定候選可用全新、與訓練集無歌手及錄音重疊的資料獨立確認。
+
+## 9r. 第 18 輪獨立驗證的資料覆蓋
+
+依[第 18 輪預先登記](preregistration_round18.md)，比較固定的 W4 與 W4 加上 tempo、loudness、duration，評估資料須涵蓋八類，且與既有三個分割沒有已知的歌手或錄音重疊。外部資料沿用 MSD 作者以歌手為基礎的曲風標註。前 24 維與三欄數值來自原始曲風資料，後 124 維取自 TU Wien 的 Marsyas 存檔，歌詞取自 musiXmatch 詞袋，各檔以 MSD track ID 對合。[MSD 曲風標註](http://labrosa.ee.columbia.edu/millionsong/blog/11-2-28-deriving-genre-dataset) · [TU Wien Marsyas](https://www.ifs.tuwien.ac.at/mir/msd/download.html) · [musiXmatch 詞袋](https://zenodo.org/records/4965322)
+
+既有 8,556 首的 8,550 個相異 Marsyas 數值指紋全數對到公開目錄，涵蓋 8,578 個可能的 catalog track ID。在 7,680 筆用於交叉核對的公開對應中，7,678 筆同時核對到 24 維音色與三欄數值。其中 6,641 筆詞集合完全相同，平均 Jaccard 相似度 99.74%。
+
+共有 17,270 首八類歌曲可對合完整的輸入。排除與舊資料重疊的 9,080 首及新資料內重複的 32 首後，已檢查的歌手及錄音識別鍵零重疊。留下的 8,158 首、483 個歌手群僅涵蓋兩類。下表的音訊欄統計已排除與舊資料的重疊，尚未要求歌詞或執行新資料內的錄音去重。[資料覆蓋結果](../outputs/round18_coverage.json)
+
+| 曲風 | 音訊與數值可用 | 去重後完整歌曲 | 歌手群 |
+|---|---:|---:|---:|
+| classic pop and rock | 18,577 | 6,320 | 364 |
+| dance and electronica | 2,020 | 0 | 0 |
+| folk | 7,696 | 1,838 | 119 |
+| jazz and blues | 2,309 | 0 | 0 |
+| metal | 58 | 0 | 0 |
+| pop | 52 | 0 | 0 |
+| punk | 754 | 0 | 0 |
+| soul and reggae | 470 | 0 | 0 |
+
+另查 LyricFind 詞袋。以正規化歌手名與曲名找唯一詞袋，有同專輯候選時以同專輯優先。將詞幹限制在原始 musiXmatch 詞表，拿 2,087 筆既有訓練歌曲的公開對應作核對。三種轉換中，以 Snowball English 的平均 Jaccard 83.99% 最高，71 筆完全相同。同專輯的 1,186 筆平均 84.07%。六個缺類找到候選的歌曲數分別為 dance and electronica 6、jazz and blues 8、metal 9、pop 1、punk 2、soul and reggae 1，其中後四類各只有一個歌手群。這批是用曲名與歌手名搜尋的候選，尚未與原先完整的 8,158 首合併去重。WASABI 的公開資料提供主題等衍生特徵，Orfium 的對應資料提供 BERT 向量，兩者提供的欄位無法還原原詞袋。[LyricFind 覆蓋查核](../outputs/round18_lyricfind_coverage.json) · [LyricFind Corpus](https://robjellis.github.io/lyricfind/) · [WASABI](https://github.com/micbuffa/WasabiDataset#downloading-lyrics) · [Orfium](https://github.com/Orfium/hsp-lyrics-dataset#description)
+
+**八類覆蓋未達登記條件。** 本輪停在資料查核，未凍結評估集、擬合或計分。第 17 輪的 +1.18 個百分點仍是原訓練集的歌手分組 CV 結果，獨立確認尚未完成。
+
+### 9r.1 補查錄音對照與歌詞來源
+
+用全數 237,662 筆原始詞袋反查同一 Echo Nest song ID、7digital track ID 及 MSD 官方重複錄音群。要求歌手相符，候選詞集合必須一致，再與已收錄的歌曲共同去重。只用這些本地識別碼補到 42 首，classic pop and rock 35 首、folk 7 首。六個缺類的候選，即使用較寬鬆的歌手、曲名與 ±2 秒曲長查找，仍沒有對到同一詞袋來源。[musiXmatch 詞袋](https://zenodo.org/records/4965322)
+
+再用 AcousticBrainz 的 Echo Nest 存檔找 musiXmatch song ID，並核對對照兩側及詞袋來源的歌手和曲名。存檔對到 24,929 個相關 song profiles，其中 9,463 個有 musiXmatch song ID。在能回接詞袋的 2,935 筆已知訓練歌曲上，詞集合全數相同，此對照可用原詞袋的同一列驗證。合併本地識別碼與 AcousticBrainz 後，去重後共補到 57 首，classic pop and rock 49 首、folk 8 首。其餘六類仍無可用的原始詞袋。[錄音對照覆蓋查核](../outputs/round18_recording_coverage.json) · [AcousticBrainz 對照檔](https://labs.acousticbrainz.org/million-song-dataset-echonest-archive/)
+
+另用 LRCLIB 查詢六類中所有 58 首 metal、52 首 pop，以及其他四類各 16 首固定種子抽樣。要求正規化後歌手及曲名相同、曲長差至多兩秒，優先同專輯，且排除詞集合互相衝突的候選。得到 38 筆候選，分別為 metal 31（2 個歌手群）、pop 4（4 群，無同專輯匹配）、dance and electronica 2（2 群）及 punk 1（1 群）。jazz and blues 與 soul and reggae 的抽樣各 16 首皆未配到。另查 80 首已知對照，有 60 首可比。三種轉換中，Snowball English 的平均詞集合 Jaccard 相似度最高，為 90.48%，其中 8 首完全相同。這次抽查尚未提供可代入本輪的八類資料。[LRCLIB 覆蓋查核](../outputs/round18_lrclib_coverage.json) · [LRCLIB API](https://lrclib.net/docs)
+
+若改成比較純音訊模型與純音訊加三欄 metadata，在相同歌手及錄音排除條件下，去重後有 29,133 首且涵蓋八類。其中 metal 剩 55 首、4 個歌手群，pop 剩 51 首、9 個歌手群。這兩類的歌手數限制了對各類泛化表現的推論。本次只查資料可行性。
+
+## 9s. 第 19 輪純音訊的三欄 metadata 比較
+
+兩個模型各用同一批 7,678 首訓練歌曲擬合一次，固定 148 維音訊、歌手等權 logistic regression 及 `C=4`。候選額外使用 tempo、loudness、duration，補值與縮放均在 train 擬合。外部八類共 29,133 首、978 個歌手群，與三個既有分割的已核對歌手及錄音識別鍵重疊為零。凍結兩組預測後才開啟評估標籤。標註沿用 MSD 的歌手曲風標註。[預先登記](preregistration_round19.md) · [結果與來源雜湊](../outputs/round19_results.json)
+
+| 指標 | 純音訊 | 純音訊加三欄 | 差（百分點） |
+|---|---:|---:|---:|
+| 逐首 accuracy | 49.27% | 49.74% | +0.47 |
+| Balanced accuracy | 44.58% | 47.40% | +2.82 |
+| Macro-F1 | 31.29% | 32.20% | +0.91 |
+| 歌手等權逐首 accuracy | 49.51% | 50.59% | +1.09 |
+
+逐首多判對 137 首。以歌手重抽的配對 95% 區間為 +0.02 至 +0.92 個百分點。區間下界及 balanced accuracy 條件通過，逐首增益低於預先登記的 1 個百分點，因此整體未達門檻。
+
+| 曲風 | 歌曲 | 歌手群 | 召回差（百分點） |
+|---|---:|---:|---:|
+| classic pop and rock | 16,449 | 468 | +0.07 |
+| dance and electronica | 1,874 | 91 | −1.33 |
+| folk | 7,331 | 252 | −0.19 |
+| jazz and blues | 2,205 | 66 | +5.80 |
+| metal | 55 | 4 | +7.27 |
+| pop | 51 | 9 | +7.84 |
+| punk | 722 | 75 | +5.12 |
+| soul and reggae | 446 | 13 | −2.02 |
+
+兩個最大類別涵蓋 81.6% 的歌曲，召回變化小，因此等類權的 balanced accuracy 與逐首 accuracy 的提升幅度不同。metal 與 pop 的增益各相當於多判對四首，來自歌手數偏少的評估集。這輪支持三欄在外部純音訊資料中帶來小幅逐首增益，並改善平均類別召回。第 17 輪含歌詞的 W4 增益仍待獨立確認。
+
+## 9t. 第 20 輪三欄完整消融
+
+沿用第 17 輪的 W4、5×5 歌手分組 CV 與模型配置，資料為原 train 的 7,678 首與 492 個歌手群。每欄補值、縮放和權重在相同訓練折的八個組合中一致。零欄與三欄的四項指標在五次 repeat 均重現第 17 輪。[預先登記](preregistration_round20.md) · [完整分數與來源雜湊](../outputs/round20_results.json)
+
+| W4 加入的欄位 | 逐首 accuracy | 相對 W4（百分點） | Balanced accuracy | 逐次優於 W4 |
+|---|---:|---:|---:|---:|
+| 零欄 | 56.33% | 0.00 | 49.65% | — |
+| tempo | 56.41% | +0.09 | 49.73% | 3/5 |
+| loudness | 56.43% | +0.11 | 49.84% | 3/5 |
+| duration | 57.29% | +0.96 | 50.69% | 5/5 |
+| tempo、loudness | 56.51% | +0.19 | 49.89% | 5/5 |
+| tempo、duration | 57.44% | +1.11 | 50.87% | 5/5 |
+| loudness、duration | 57.34% | +1.01 | 50.80% | 5/5 |
+| 全部三欄 | 57.50% | +1.18 | 50.96% | 5/5 |
+
+**選出 tempo、duration 作為精簡候選。** 兩種含 duration 的兩欄組合都通過登記門檻，依預定決勝規則選逐首 accuracy 較高的一組。它保留三欄逐首增益的 94.5%，相對 W4 的歌手配對 95% 區間為 +0.51 至 +1.77 個百分點，相對三欄為 −0.284 至 +0.152 個百分點。只加 duration 也保留約 82% 的增益，五次皆優於 W4，但相對三欄的區間下界為 −0.509 個百分點，低於 −0.50 的門檻。
+
+跨其餘欄位的有無取平均，加入 duration、tempo、loudness 的逐首差依序為 +0.972、+0.120、+0.081 個百分點。最大的兩欄交互作用是 tempo 與 duration，差中之差為 +0.073 個百分點。這些是原訓練資料的效果描述。精簡組合仍待以新歌手及錄音獨立確認。
+
+## 9u. 第 21 輪外部資料的來源查核
+
+從原版 `artist_term.db` 和 MSD 曲目目錄重建作者的歌手標註規則。原八類的 57,292 首與公開檔逐首一致，沒有額外歌曲。另重建第 19 輪的 29,133 首與 978 個歌手群，納入新候選的重疊排除。[MSD 作者的標註程式](http://labrosa.ee.columbia.edu/millionsong/sites/default/files/create_genre_dataset.py.txt) · [資料查核結果](../outputs/round21_coverage.json)
+
+以 Tagtraum CD2C 的類別名稱映回原八類，已排除三個舊分割及第 19 輪的歌手和錄音，並在候選中去重。63,131 首取得原版 musiXmatch 詞袋和 Marsyas 音訊。當中 2,296 首列在 Lakh 原版 HDF5 索引，涵蓋八類，punk 7 首來自 7 個歌手群，folk 10 首來自 10 群。在原始公開檔與 Tagtraum 共有的 15,541 首上，映回同一類的比例是 62.3%，其中 punk 38.7%、folk 46.4%。使用這批資料可檢驗跨標註的表現，原第 21 輪仍等待合格資料。[Tagtraum CD2C](https://www.tagtraum.com/msd_genre_datasets.html) · [Lakh HDF5 索引](https://colinraffel.com/projects/lmd/)
+
+## 9v. 第 22 輪八組跨標註驗證
+
+第 21 輪的 2,296 首 Lakh 索引候選均取得有效原版音色與三欄數值，涵蓋 1,201 個未見歌手群。用 40 首原始標註檔的對照曲驗證前 24 維及三欄數值，全部在既有來源核對的數值容差內吻合。評估曲風採 Tagtraum 映射。八組只用原 train 擬合，預測凍結後才開啟評估標籤。[預先登記](preregistration_round22.md) · [結果與來源雜湊](../outputs/round22_results.json)
+
+| W4 加入的欄位 | 逐首 accuracy | 較 W4（百分點） | Balanced accuracy |
+|---|---:|---:|---:|
+| 零欄 | 36.85% | 0.00 | 44.36% |
+| tempo | 37.15% | +0.30 | 44.95% |
+| loudness | 36.76% | −0.09 | 44.46% |
+| duration | 37.50% | +0.65 | 45.25% |
+| tempo、loudness | 37.06% | +0.22 | 44.96% |
+| tempo、duration | 37.63% | +0.78 | 45.27% |
+| loudness、duration | 37.63% | +0.78 | 45.73% |
+| 全部三欄 | 38.11% | +1.26 | 46.14% |
+
+Duration 的逐首點估計仍是三個單欄中最高，較 W4 多 0.65 個百分點，歌手配對 95% 區間約 −0.09 至 +1.40。全三欄的逐首與 balanced accuracy 點估計均最高，較 W4 增加 1.26 和 1.78 個百分點。所有組合相對 W4 的區間供描述。
+
+**Loudness 保留判定仍不確定。** 在 tempo、duration 之上加入 loudness，逐首淨多判對 11 首，增益為 +0.48 個百分點，雙側 97.5% 歌手配對區間為 −0.21 至 +1.17。Balanced accuracy 增益為 +0.87 個百分點，區間為 +0.06 至 +1.88。兩個區間各自跨過實用門檻 +0.25、+0.50 個百分點。Folk 及 punk 各只有 10 及 7 個歌手群。以上結果反映另一套標註下的表現，原標註的第 21 輪仍待驗證。
+
+## 9w. 第 23 輪以 duration 為基準的配對重分析
+
+固定 `W4 + duration` 為研究基準。重建原 train 四組的五次五折預測，五次均重現第 20 輪的四項指標與逐類召回。另核對並重用第 22 輪的 2,296 首、1,201 個歌手群的凍結預測。以下都是相對 `W4 + duration` 的增量，單位是百分點。括號為雙側 99.17% 歌手配對區間。計畫中 98.33% 為筆誤，實作按六個區間套用 Bonferroni，單一區間的涵蓋率為 1 − 0.05/6，每批資料的整體涵蓋率至少為 95%。[分析計畫](round23_duration_plan.md) · [結果](../outputs/round23_duration_results.json)
+
+| 資料 | 在 duration 上加欄 | 逐首 accuracy | Balanced accuracy |
+|---|---|---:|---:|
+| 原 train 歌手分組 | tempo | +0.15（−0.13 至 +0.42） | +0.17（−0.09 至 +0.45） |
+| 原 train 歌手分組 | loudness | +0.05（−0.25 至 +0.34） | +0.11（−0.19 至 +0.40） |
+| 原 train 歌手分組 | tempo、loudness | +0.21（−0.17 至 +0.62） | +0.27（−0.11 至 +0.67） |
+| Tagtraum 跨標註 | tempo | +0.13（−0.62 至 +0.88） | +0.02（−0.83 至 +0.73） |
+| Tagtraum 跨標註 | loudness | +0.13（−0.71 至 +1.00） | +0.48（−0.80 至 +1.86） |
+| Tagtraum 跨標註 | tempo、loudness | +0.61（−0.34 至 +1.62） | +0.89（−0.41 至 +2.42） |
+
+六個方案判定皆不確定。訓練資料上，tempo 與 loudness 各自的 balanced accuracy 區間上界低於 +0.50，但逐首區間仍跨過 +0.25。跨標註的兩欄一起加入時點估計較高，區間仍跨過兩個實用門檻。後續以 `W4 + duration` 為優先研究基準，保留加欄方案。這次重分析沿用既有資料，原標註下的外部驗證仍等待第 21 輪合格資料。
+
+## 9x. 第 24 輪：合併 543 群乾淨切分與訓練前權重分布調整
+
+預先登記見 [第 24 輪](preregistration_round24.md)。程式為 `scripts/round24.py`（純 CPU，合成自測通過），彙總結果與來源雜湊在 [round24_results.json](../outputs/round24_results.json)。本輪先以原 `train` 492 群重現第 20 輪 `W4 + duration` repeat 0 作為歷史守門（四項指標與八類召回誤差皆 `< 1e-12`），再合併原三個分割的全部 8,556 首、543 個獨立歌手群（含 7 個未比對成功的單首群；曲風純度 100%），以**歌手層級分層 5×5 CV**（每折零歌手重疊，且每折八類皆至少有 7 位獨立歌手）檢驗訓練前樣本權重調整。
+
+因本輪合併了過去已檢視的 `valid` 與 `test` 標籤（§3.2），分數屬新的乾淨切分基準，不與原題 `test` 直接並比。主指標為逐首 balanced accuracy（`song_bacc`），副指標為逐首 accuracy（`song_acc`）。所有配置固定採 `W4 + duration`、`C=4`，且每折 `sample_weight` 總和固定等於訓練折歌數。
+
+| 權重配置 | `song_bacc` | 相對基準（pt） | Bonferroni 99.17% CI | `song_acc` | 相對基準（pt） | `macro-F1` | `merged_acc` | `merged_bacc` |
+|---|---:|---:|---|---:|---:|---:|---:|---:|
+| `baseline`（歌手等權 `α=1`） | 52.17% | — | — | 57.46% | — | 53.27% | 70.56% | 62.48% |
+| `sublinear_a05`（次線性 `α=0.5`） | 51.78% | −0.40 | −1.01 至 +0.10 | 57.23% | −0.23 | 52.81% | 70.03% | 61.91% |
+| `genre_balanced_a1`（曲風等權 × `α=1`） | **53.07%** | **+0.90** | **+0.20 至 +1.66** | 56.82% | −0.64 | 53.07% | 71.17% | 64.12% |
+| `genre_balanced_a05`（曲風等權 × `α=0.5`） | 53.00% | +0.83 | +0.03 至 +1.55 | 56.55% | −0.91 | 53.03% | 71.49% | 64.89% |
+
+**判定：三個候選皆未達預先登記門檻，維持 `baseline`。**
+
+- **`genre_balanced_a1` 呈現穩定且統計顯著的平衡召回提升，但略低於門檻**：五次 repeat 皆優於基準（+0.77 至 +1.06 個百分點），Bonferroni 99.17% 配對區間下界為 +0.20 個百分點（> 0），`song_acc` 降幅 −0.64 個百分點也未觸及 −1.00 護欄；惟平均 `song_bacc` 增量 +0.90 個百分點距 +1.00 門檻差 0.10 個百分點。逐類召回上，`jazz and blues` 由 15.2% 升至 25.1%（+9.9 個百分點），`soul and reggae` +3.8、`metal` +2.8、`pop` +2.6；代價是 `folk` 由 69.1% 降至 60.6%（−8.5）、`classic pop and rock` −1.5。`song_macro_f1` 幾乎持平（53.27% → 53.07%），顯示重加權主要重分配類別決策邊界，未創造額外可分性。描述性的同歌手合併 balanced accuracy 則由 62.48% 升至 64.12%（+1.64 個百分點）。
+- **次線性歌手加權（`α=0.5`）全面不如嚴格歌手等權（`α=1`）**：`sublinear_a05` 在 0/5 次 repeat 優於基準（`song_bacc` −0.40、`song_acc` −0.23、`macro-F1` −0.46），`genre_balanced_a05` 亦在逐首指標全面略遜於 `genre_balanced_a1`。結果支持現行 `W4` 的「每位歌手嚴格等權」設計，不應向多產歌手傾斜。
+- **合併乾淨切分的基準比較**：在 543 群歌手分層切分下，`baseline` 的 `song_bacc` 為 52.17%（較原 `train` 492 群的 50.69% 高 1.48 個百分點，主要受惠於合併多出的 51 位獨立歌手群）。事前預期高估了重加權的 `song_bacc` 增幅（預期 +2 至 +4，實際 +0.90），也誤判 `sublinear_a05` 對 `song_acc` 有小幅正向幫助（實際 −0.23）。
 
 ## 10. 限制與未來方向
 
@@ -1098,7 +1304,7 @@ W4 − C6 的配對差（同一首歌；CI 以真正的歌手為單位重抽，�
 - test n=428，95% CI 約 ±4.7 pt；小於約 2 pt 的進步無法在 held-out 上偵測。
 - valid 與 test 彼此偏移（AUC 0.851），兩者都不能代表對方；train CV 也只能代表 train 的分布。
 - 選擇指標（balanced accuracy）與報告指標（accuracy）不同。
-- 音訊向量是預先抽取的，抽取方式不明（`README.md`）；tags 是 stemmed 詞袋，序列模型沒有語序可用。
+- 音訊向量是預先抽取的。前 24 維的 Echo Nest 音色與後 124 維的 Marsyas 欄位定義已透過公開資料查核（§2、§9r）。tags 是 stemmed 詞袋，序列模型沒有語序可用。
 - 部分歌詞是西班牙語；多語言 embedding（F2）沒有帶來增益。
 - LLM 特徵的記憶效應無法完全排除（§7）。
 - ablation 的 JSON 輸出因序列化錯誤沒有寫出，結果只存在 `outputs/run_log.txt`；現行 `ablation.py` 已修正，但未重跑（GPU 時間優先給後續各輪）。

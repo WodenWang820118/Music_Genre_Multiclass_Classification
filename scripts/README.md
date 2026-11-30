@@ -33,6 +33,17 @@ Each round was pre-registered before it ran. The pre-registrations are in [docs/
 | 12 | `round12.py` | `preregistration_round12.md` | One CPU linear model (no title, artist-weighted) with per-artist pooling against C6, scored once on valid/test | CPU (about 3 minutes); C6 from cache |
 | 13 | `round13.py` | `preregistration_round13.md` | Screen: mixture of two logistic experts routed by artist (EM), artist-grouped CV, train only | CPU (about 25 minutes) |
 | 14 | `round14.py` | `preregistration_round14.md` | Diagnostic: learning curve in the number of training artists (12.5%–100%) and a half-songs-per-artist control, artist-grouped CV, train only | CPU (about 5 minutes) |
+| 15 | `round15.py` | `preregistration_round15.md` | Screen: artist-level lyrics IDF versus the original W4, artist-grouped CV, train only | CPU |
+| 16 | `round16.py` | `preregistration_round16.md` | Screen: add 31 Marsyas audio variability ratios to W4, artist-grouped CV, train only | CPU |
+| 17 | `round17.py` | `preregistration_round17.md` | Screen: add tempo, loudness, and duration to W4, artist-grouped CV, train only | CPU |
+| 18 | `round18_prepare.py`, `round18.py` | `preregistration_round18.md` | Audit overlap and coverage, then score the fixed Round 17 comparison only after all eight external genres are covered | CPU |
+| 18, follow-up | `round18_recording_coverage.py` | `preregistration_round18.md` | Check recording and partner-ID aliases for coverage of the original lyrics | CPU, optional AcousticBrainz Echo Nest mapping archive via `--rosetta` |
+| 19 | `round19.py` | `preregistration_round19.md` | Compare audio-only and audio plus three metadata fields on disjoint external artists and recordings | CPU, Round 18 cached inputs and coverage audit |
+| 20 | `round20.py` | `preregistration_round20.md` | Full eight-combination metadata ablation on the original artist-grouped training folds | CPU, Round 17 reference |
+| 21 | `round21_coverage.py` | `preregistration_round21.md` | Check the extent of the original labels and the coverage of Tagtraum and Lakh candidate data | CPU, cached MSD database, Tagtraum CD2C, and Lakh index |
+| 22 | `round22.py` | `preregistration_round22.md` | Freeze candidates and inputs, then score all eight W4 variants on the Tagtraum transfer cohort | CPU, Lakh HDF5, h5py for feature extraction |
+| 23 | `round23_duration.py` | `round23_duration_plan.md` | Rebuild original grouped CV predictions and compare metadata increments beyond duration in both cohorts | CPU, Round 20 report and frozen Round 22 predictions |
+| 24 | `round24.py` | `preregistration_round24.md` | Pooled 543-group artist-stratified 5×5 CV comparing four pre-training sample-weight distributions on `W4 + duration` | CPU, original three splits and `outputs/round9_groups.csv` |
 
 Notes
 
@@ -41,6 +52,12 @@ Notes
 - Every held-out step writes a `*.started` marker before it reads labels and refuses to run twice.
 - Rounds 8 and 9 need `track_metadata.db` from the Million Song Dataset (746 MB, not in git); the path is given
   on the command line. No file with genre or tag data is used.
+- Round 18 stores its external inputs under `outputs/cache/external/`. The precise input names and hashes are listed
+  in `outputs/round18_coverage.json`. `round18_prepare.py` stops at the coverage audit when any genre is missing.
+- Rounds 21 and 22 use the Round 18 cache and the frozen Round 19 manifest. The extra download locations are linked
+  in report §9u. Put `lmd_matched_h5.tar.gz` in `outputs/cache/external/round17_validation/`. With h5py available,
+  run `round22.py candidates`, `round22.py freeze`, and `round22.py score` in that order. Both frozen cohorts and
+  per-song predictions are kept in the ignored external cache.
 - The scripts were moved here from the repository root on 2026-11-28. Only the line that locates the repository
   root changed (and two paths to a sibling script). Pre-registrations and output files written before the move
   name the scripts without the `scripts/` prefix, and the script hashes recorded in the output files refer to

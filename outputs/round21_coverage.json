@@ -1,0 +1,250 @@
+{
+  "sources_sha256": {
+    "data/test_features.csv": "f6e0996454c3bc1435709c4ea7c164b5ea03a2dbebbfe335be1f8145d3cb3865",
+    "data/train_features.csv": "562df2da5b42962b0f3cba8e8e5e8d7e3d2dccac655dce73572c12a345b65310",
+    "data/valid_features.csv": "75273363f459c70a7cde612ad20aa6627dd105e39d88c3a5fdbcae51ec4b62b9",
+    "docs/preregistration_round18.md": "bd2dcb62864aab338d416334d1ef84d61621aa707bad20c507a18415d6dd5a13",
+    "outputs/cache/external/msd_track_metadata/track_metadata.db": "a29aff0bca1ccac8a9ba699ba6f4d41509a64ced6d6dcfd5573567244db375b4",
+    "outputs/cache/external/round17_validation/msd-marsyas-timbral-v1.0.arff.gz": "6f2ecded4c242ca51aebcb4c4f1d685511a9611a27dd0019f3c8ddf372225846",
+    "outputs/cache/external/round17_validation/msd_duplicates.txt": "4ebb95723c975bcdab330128a05266d86fe66c322313ef0dc42c6ca9d71b38b1",
+    "outputs/cache/external/round17_validation/msd_genre_dataset.zip": "ca5483b7c5de6cad8a60006cf63e668d94433365e5a6cb48f6b1df144d2d8dfd",
+    "outputs/cache/external/round17_validation/mxm_dataset_test.txt.zip": "bfc4616eda68ad864838b180f137e7282206627b81af14c76f4f6189bcf26021",
+    "outputs/cache/external/round17_validation/mxm_dataset_train.txt.zip": "ef7550ea85e95acca0a7feb7ad0235319684c782f0489a05dd31e990367527ac",
+    "scripts/round18_prepare.py": "5bf448ecfa3658166ac7ded8f20bf1425441c5ed12f8bd6db3f496e0cd02db49",
+    "data/train_labels.csv": "83960e3bf1732eb81dfe33ac1a2b18c708c69012e4bc32b73c9c434c29a50c43",
+    "outputs/round9_groups.csv": "a90fd6ea5b68f09439d539d0ddfb9e8c8979a8df03378fbd77891db0e90ae5fe",
+    "scripts/round15.py": "895704864326848fdfa52ecb77ceade39d17f31ecf7a751dfea14492d7c0aec2",
+    "scripts/round17.py": "02bb81649e9b83cd6e551f36900f359d91ff74913087e50f5aff4013d69ea719",
+    "outputs/round18_recording_coverage.json": "e4600506400927d8c925ce87135fd7dcd9c0c2cce6ef0f8696da79299937745b",
+    "docs/preregistration_round19.md": "1d1c6ef76f01ff372b47c512abc1e965065e53c7d40dd15cc9c5ececd2bff626",
+    "scripts/round19.py": "3845f727051668dab153f7c761402f4edd393d2a2a022ce12bf4db8c0866c93d",
+    "outputs/round17_results.json": "410fa22b58a0b0a7048eb8d397ee93d5a33e0f5a84675ff3b1b18ff2475e713d",
+    "scripts/round18_recording_coverage.py": "a49e44ddb95e75cd307f59eb617972fe7d23bb3253716b2b4fddcdca03883925",
+    "scripts/round21_coverage.py": "ece0d732a7bd46fa053641320647569adac8106b0e561877faf28464d037e44f",
+    "outputs/cache/external/round17_validation/round19_manifest.json": "ec5f575f7d2dbf1cd5316301097156a420718758b32ee47da6625129ceedb28b",
+    "outputs/cache/external/round17_validation/artist_term.db": "b1d23f984e545e9dddff23bd8d27995272d5f0048780efb4f1fb8656b8b7762d",
+    "outputs/cache/external/round17_validation/msd_tagtraum_cd2c.cls.zip": "9c7e3437978a9adc823cabe14260fdaa6cb272e1dbaafa68cb3d65c1a93bcb11",
+    "outputs/cache/external/round17_validation/lakh_match_scores.json": "267bc606dfa21f0ad0601a4a080972cd4ae8088fe4003b9bb2811b5be060a102",
+    "outputs/cache/external/round17_validation/msd_create_genre_dataset.py.txt": "3758964d1351701c1dfd880d7a4e70c28e9ecc618045f889a04c1738747bf9d6",
+    "docs/preregistration_round21.md": "7d925d168408e2e6f6e318af6c931f31be97d33a60313ffb613966be1ac062f0"
+  },
+  "original_tagged_tracks_reproduced": 57292,
+  "original_published_tracks": 57292,
+  "original_published_label_disagreements": 0,
+  "tagged_tracks_missing_from_original_archive": 0,
+  "original_rule_candidates_with_original_lyrics_and_marsyas": {
+    "classic pop and rock": {
+      "songs": 0,
+      "artists": 0
+    },
+    "dance and electronica": {
+      "songs": 0,
+      "artists": 0
+    },
+    "folk": {
+      "songs": 0,
+      "artists": 0
+    },
+    "jazz and blues": {
+      "songs": 0,
+      "artists": 0
+    },
+    "metal": {
+      "songs": 0,
+      "artists": 0
+    },
+    "pop": {
+      "songs": 0,
+      "artists": 0
+    },
+    "punk": {
+      "songs": 0,
+      "artists": 0
+    },
+    "soul and reggae": {
+      "songs": 0,
+      "artists": 0
+    }
+  },
+  "round19_exclusion_reproduced_songs": 29133,
+  "round19_exclusion_reproduced_artists": 978,
+  "tagtraum_track_count": 191401,
+  "lakh_index_unique_tracks": 31034,
+  "alternate_label_mapping_for_audit": {
+    "Rock": "classic pop and rock",
+    "Electronic": "dance and electronica",
+    "Folk": "folk",
+    "Jazz": "jazz and blues",
+    "Blues": "jazz and blues",
+    "Metal": "metal",
+    "Pop": "pop",
+    "Punk": "punk",
+    "RnB": "soul and reggae",
+    "Reggae": "soul and reggae"
+  },
+  "tagtraum_labels_on_original_archive": {
+    "classic pop and rock": {
+      "Pop": 860,
+      "Rock": 3696,
+      "RnB": 958,
+      "Reggae": 385,
+      "Jazz": 154,
+      "Country": 179,
+      "Blues": 265,
+      "Folk": 64,
+      "Electronic": 64,
+      "Rap": 50,
+      "Latin": 26,
+      "World": 61,
+      "New Age": 4,
+      "Punk": 9,
+      "Metal": 9
+    },
+    "dance and electronica": {
+      "RnB": 114,
+      "Electronic": 995,
+      "Rock": 155,
+      "Jazz": 15,
+      "Pop": 13,
+      "World": 3,
+      "Rap": 22,
+      "Reggae": 1
+    },
+    "folk": {
+      "Folk": 1499,
+      "Rock": 471,
+      "Country": 959,
+      "Blues": 114,
+      "Pop": 55,
+      "Jazz": 48,
+      "New Age": 38,
+      "World": 38,
+      "Latin": 5,
+      "Reggae": 1,
+      "Electronic": 3,
+      "RnB": 1
+    },
+    "jazz and blues": {
+      "Jazz": 1151,
+      "RnB": 28,
+      "Country": 1,
+      "Blues": 92,
+      "Latin": 1,
+      "Rock": 16,
+      "Pop": 11,
+      "Electronic": 2,
+      "Reggae": 3
+    },
+    "metal": {
+      "Metal": 599,
+      "Blues": 19,
+      "Rock": 48
+    },
+    "pop": {
+      "Reggae": 7,
+      "Pop": 142,
+      "RnB": 12,
+      "Latin": 86,
+      "Rock": 39,
+      "World": 1,
+      "Jazz": 1,
+      "Electronic": 10,
+      "Country": 2,
+      "Folk": 2
+    },
+    "punk": {
+      "Rock": 158,
+      "Punk": 168,
+      "Metal": 19,
+      "Pop": 10,
+      "Reggae": 45,
+      "Latin": 9,
+      "Country": 3,
+      "World": 17,
+      "Electronic": 3,
+      "Rap": 2
+    },
+    "soul and reggae": {
+      "RnB": 679,
+      "Jazz": 34,
+      "Rap": 42,
+      "Reggae": 661,
+      "Rock": 5,
+      "Electronic": 42,
+      "Pop": 28,
+      "Blues": 6,
+      "Folk": 2,
+      "Country": 1
+    }
+  },
+  "alternate_candidates_with_original_lyrics_and_marsyas_before_hdf5": {
+    "classic pop and rock": {
+      "songs": 37345,
+      "artists": 4607
+    },
+    "dance and electronica": {
+      "songs": 2905,
+      "artists": 666
+    },
+    "folk": {
+      "songs": 1066,
+      "artists": 221
+    },
+    "jazz and blues": {
+      "songs": 2408,
+      "artists": 483
+    },
+    "metal": {
+      "songs": 5885,
+      "artists": 730
+    },
+    "pop": {
+      "songs": 6815,
+      "artists": 1513
+    },
+    "punk": {
+      "songs": 1983,
+      "artists": 322
+    },
+    "soul and reggae": {
+      "songs": 4724,
+      "artists": 810
+    }
+  },
+  "alternate_candidates_with_original_lyrics_marsyas_and_listed_hdf5": {
+    "classic pop and rock": {
+      "songs": 1196,
+      "artists": 598
+    },
+    "dance and electronica": {
+      "songs": 58,
+      "artists": 54
+    },
+    "folk": {
+      "songs": 10,
+      "artists": 10
+    },
+    "jazz and blues": {
+      "songs": 40,
+      "artists": 29
+    },
+    "metal": {
+      "songs": 103,
+      "artists": 51
+    },
+    "pop": {
+      "songs": 742,
+      "artists": 386
+    },
+    "punk": {
+      "songs": 7,
+      "artists": 7
+    },
+    "soul and reggae": {
+      "songs": 140,
+      "artists": 94
+    }
+  },
+  "alternate_hdf5_feature_rows_verified": false,
+  "used_for_model_scoring": false
+}

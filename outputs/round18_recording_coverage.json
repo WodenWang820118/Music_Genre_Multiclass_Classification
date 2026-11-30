@@ -1,0 +1,126 @@
+{
+  "audit_script_sha256": "a49e44ddb95e75cd307f59eb617972fe7d23bb3253716b2b4fddcdca03883925",
+  "coverage_passed": false,
+  "external_mapping_sha256": "bda4d086ce3972a1eb8c587401e7c03338c774dfccf10bda0878fdfcde48ddf8",
+  "external_song_profiles_matched": 24929,
+  "external_song_profiles_with_musixmatch_ids": 9463,
+  "genres": {
+    "classic pop and rock": {
+      "additional_after_recording_dedup": 49,
+      "artist_groups_among_additional": 39,
+      "audio_metadata_artist_groups_after_recording_dedup": 468,
+      "audio_metadata_tracks_after_recording_dedup": 16449,
+      "conflicting_aliases": 0,
+      "eligible_aliases_by_method": {
+        "msd_duplicate_group": 35,
+        "musixmatch_partner_id": 16
+      },
+      "title_artist_duration_diagnostic_before_dedup": 346,
+      "with_direct_lyrics": 6320
+    },
+    "dance and electronica": {
+      "additional_after_recording_dedup": 0,
+      "artist_groups_among_additional": 0,
+      "audio_metadata_artist_groups_after_recording_dedup": 91,
+      "audio_metadata_tracks_after_recording_dedup": 1874,
+      "conflicting_aliases": 0,
+      "eligible_aliases_by_method": {},
+      "title_artist_duration_diagnostic_before_dedup": 0,
+      "with_direct_lyrics": 0
+    },
+    "folk": {
+      "additional_after_recording_dedup": 8,
+      "artist_groups_among_additional": 4,
+      "audio_metadata_artist_groups_after_recording_dedup": 252,
+      "audio_metadata_tracks_after_recording_dedup": 7331,
+      "conflicting_aliases": 0,
+      "eligible_aliases_by_method": {
+        "msd_duplicate_group": 7,
+        "musixmatch_partner_id": 1
+      },
+      "title_artist_duration_diagnostic_before_dedup": 32,
+      "with_direct_lyrics": 1838
+    },
+    "jazz and blues": {
+      "additional_after_recording_dedup": 0,
+      "artist_groups_among_additional": 0,
+      "audio_metadata_artist_groups_after_recording_dedup": 66,
+      "audio_metadata_tracks_after_recording_dedup": 2205,
+      "conflicting_aliases": 0,
+      "eligible_aliases_by_method": {},
+      "title_artist_duration_diagnostic_before_dedup": 0,
+      "with_direct_lyrics": 0
+    },
+    "metal": {
+      "additional_after_recording_dedup": 0,
+      "artist_groups_among_additional": 0,
+      "audio_metadata_artist_groups_after_recording_dedup": 4,
+      "audio_metadata_tracks_after_recording_dedup": 55,
+      "conflicting_aliases": 0,
+      "eligible_aliases_by_method": {},
+      "title_artist_duration_diagnostic_before_dedup": 0,
+      "with_direct_lyrics": 0
+    },
+    "pop": {
+      "additional_after_recording_dedup": 0,
+      "artist_groups_among_additional": 0,
+      "audio_metadata_artist_groups_after_recording_dedup": 9,
+      "audio_metadata_tracks_after_recording_dedup": 51,
+      "conflicting_aliases": 0,
+      "eligible_aliases_by_method": {},
+      "title_artist_duration_diagnostic_before_dedup": 0,
+      "with_direct_lyrics": 0
+    },
+    "punk": {
+      "additional_after_recording_dedup": 0,
+      "artist_groups_among_additional": 0,
+      "audio_metadata_artist_groups_after_recording_dedup": 75,
+      "audio_metadata_tracks_after_recording_dedup": 722,
+      "conflicting_aliases": 0,
+      "eligible_aliases_by_method": {},
+      "title_artist_duration_diagnostic_before_dedup": 0,
+      "with_direct_lyrics": 0
+    },
+    "soul and reggae": {
+      "additional_after_recording_dedup": 0,
+      "artist_groups_among_additional": 0,
+      "audio_metadata_artist_groups_after_recording_dedup": 13,
+      "audio_metadata_tracks_after_recording_dedup": 446,
+      "conflicting_aliases": 0,
+      "eligible_aliases_by_method": {},
+      "title_artist_duration_diagnostic_before_dedup": 0,
+      "with_direct_lyrics": 0
+    }
+  },
+  "known_reference_audit": {
+    "artist_title_duration_diagnostic": {
+      "identical_word_sets": 4,
+      "mean_jaccard": 1.0,
+      "tracks": 4
+    },
+    "musixmatch_partner_id": {
+      "identical_word_sets": 2935,
+      "mean_jaccard": 1.0,
+      "tracks": 2935
+    }
+  },
+  "known_reference_method": "Compare to direct archived word sets. Partner identity can use the same archive row on the reference tracks. Local aliases exclude it.",
+  "known_reference_tracks": 7680,
+  "lyric_tracks_total": 237662,
+  "original_coverage_sha256": "be8d1d27f0bb65e0f7cf24b2f8f26c92377e7b4808b2bbacd19a79f322bac35f",
+  "sources_sha256": {
+    "data/test_features.csv": "f6e0996454c3bc1435709c4ea7c164b5ea03a2dbebbfe335be1f8145d3cb3865",
+    "data/train_features.csv": "562df2da5b42962b0f3cba8e8e5e8d7e3d2dccac655dce73572c12a345b65310",
+    "data/valid_features.csv": "75273363f459c70a7cde612ad20aa6627dd105e39d88c3a5fdbcae51ec4b62b9",
+    "docs/preregistration_round18.md": "bd2dcb62864aab338d416334d1ef84d61621aa707bad20c507a18415d6dd5a13",
+    "outputs/cache/external/msd_track_metadata/track_metadata.db": "a29aff0bca1ccac8a9ba699ba6f4d41509a64ced6d6dcfd5573567244db375b4",
+    "outputs/cache/external/round17_validation/msd-marsyas-timbral-v1.0.arff.gz": "6f2ecded4c242ca51aebcb4c4f1d685511a9611a27dd0019f3c8ddf372225846",
+    "outputs/cache/external/round17_validation/msd_duplicates.txt": "4ebb95723c975bcdab330128a05266d86fe66c322313ef0dc42c6ca9d71b38b1",
+    "outputs/cache/external/round17_validation/msd_genre_dataset.zip": "ca5483b7c5de6cad8a60006cf63e668d94433365e5a6cb48f6b1df144d2d8dfd",
+    "outputs/cache/external/round17_validation/mxm_dataset_test.txt.zip": "bfc4616eda68ad864838b180f137e7282206627b81af14c76f4f6189bcf26021",
+    "outputs/cache/external/round17_validation/mxm_dataset_train.txt.zip": "ef7550ea85e95acca0a7feb7ad0235319684c782f0489a05dd31e990367527ac",
+    "scripts/round18_prepare.py": "5bf448ecfa3658166ac7ded8f20bf1425441c5ed12f8bd6db3f496e0cd02db49"
+  },
+  "used_for_scoring": false,
+  "without_direct_lyrics": 23746
+}

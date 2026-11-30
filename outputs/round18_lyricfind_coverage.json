@@ -1,0 +1,82 @@
+{
+  "source_url": "https://robjellis.net/lyricfind_corpus_txt.zip",
+  "scope": "Feature compatibility and track coverage only, before any model fitting or scoring.",
+  "method": {
+    "track_matching": "NFKC, casefold and punctuation-normalized artist and song title. Use a matching album when available, and require one canonical LyricFind lyric ID.",
+    "known_reference": "Public musiXmatch active-word sets for existing training tracks whose Echo Nest features and metadata match.",
+    "word_mapping": "Stem LyricFind dictionary words with each listed algorithm, project onto the musiXmatch vocabulary, and compare active-word sets with Jaccard similarity.",
+    "additional_tracks": "Nonempty Porter-original projection, after the original cross-boundary exclusions and recording deduplication within these additional candidates. Counts are before deduplication against the retained musiXmatch cohort."
+  },
+  "source_sha256": "7fe54587d249633a356d130d91466e22f53fe094f97a43c621d9d97f11b52cf9",
+  "known_mxm_tracks": 7678,
+  "known_mxm_covered": 2087,
+  "known_mxm_compatible": {
+    "porter_original": {
+      "checked": 2087,
+      "mean": 0.7470512303160269,
+      "median": 0.7971014492753623,
+      "exact": 1,
+      "exact_album_n": 1186,
+      "exact_album_mean": 0.7484867500701875
+    },
+    "porter_nltk": {
+      "checked": 2087,
+      "mean": 0.8190324706035255,
+      "median": 0.8783783783783784,
+      "exact": 22,
+      "exact_album_n": 1186,
+      "exact_album_mean": 0.8199842859296625
+    },
+    "snowball": {
+      "checked": 2087,
+      "mean": 0.8399132089700787,
+      "median": 0.9032258064516129,
+      "exact": 71,
+      "exact_album_n": 1186,
+      "exact_album_mean": 0.8407056612355874
+    }
+  },
+  "additional_only_audio_rows": {
+    "classic pop and rock": {
+      "tracks": 1008,
+      "album_match_tracks": 259,
+      "artists": 222
+    },
+    "dance and electronica": {
+      "tracks": 6,
+      "album_match_tracks": 0,
+      "artists": 3
+    },
+    "folk": {
+      "tracks": 242,
+      "album_match_tracks": 113,
+      "artists": 65
+    },
+    "jazz and blues": {
+      "tracks": 8,
+      "album_match_tracks": 4,
+      "artists": 7
+    },
+    "metal": {
+      "tracks": 9,
+      "album_match_tracks": 8,
+      "artists": 1
+    },
+    "pop": {
+      "tracks": 1,
+      "album_match_tracks": 0,
+      "artists": 1
+    },
+    "punk": {
+      "tracks": 2,
+      "album_match_tracks": 0,
+      "artists": 1
+    },
+    "soul and reggae": {
+      "tracks": 1,
+      "album_match_tracks": 0,
+      "artists": 1
+    }
+  },
+  "used_for_holdout": false
+}

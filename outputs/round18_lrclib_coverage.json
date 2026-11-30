@@ -1,0 +1,141 @@
+{
+  "source_api": "https://lrclib.net/api/search",
+  "source_docs": "https://lrclib.net/docs",
+  "panel_sha256": "a68aca6fe60a2f349843a7b9f914d5cce2b554388dc276b89b72a18e7472d8d8",
+  "sampling": "All pop/metal; 16 seeded random tracks in each other missing genre; 10 known public reference tracks per genre.",
+  "recording_match": "Normalized exact title and performer, plus duration within two seconds. Prefer exact album and accept only mutually consistent active word sets.",
+  "note": "Search result coverage for the sampled recordings. No source genre tags or raw lyrics were stored or used for scoring.",
+  "coverage": {
+    "candidates:dance and electronica": {
+      "queried": 16,
+      "no_exact_recording": 14,
+      "matched": 2,
+      "matched_album": 2,
+      "matched_artist_groups": 2
+    },
+    "candidates:jazz and blues": {
+      "queried": 16,
+      "no_exact_recording": 16,
+      "matched_artist_groups": 0
+    },
+    "candidates:metal": {
+      "queried": 58,
+      "matched": 31,
+      "matched_album": 29,
+      "no_exact_recording": 26,
+      "inconsistent_word_sets": 1,
+      "matched_artist_groups": 2
+    },
+    "candidates:pop": {
+      "queried": 52,
+      "no_exact_recording": 48,
+      "matched": 4,
+      "matched_album": 0,
+      "matched_artist_groups": 4
+    },
+    "candidates:punk": {
+      "queried": 16,
+      "no_exact_recording": 14,
+      "matched": 1,
+      "matched_album": 0,
+      "inconsistent_word_sets": 1,
+      "matched_artist_groups": 1
+    },
+    "candidates:soul and reggae": {
+      "queried": 16,
+      "no_exact_recording": 16,
+      "matched_artist_groups": 0
+    },
+    "reference:classic pop and rock": {
+      "queried": 10,
+      "matched": 9,
+      "matched_album": 9,
+      "no_exact_recording": 1,
+      "matched_artist_groups": 9
+    },
+    "reference:dance and electronica": {
+      "queried": 10,
+      "matched": 5,
+      "matched_album": 4,
+      "no_exact_recording": 4,
+      "inconsistent_word_sets": 1,
+      "matched_artist_groups": 4
+    },
+    "reference:folk": {
+      "queried": 10,
+      "matched": 7,
+      "matched_album": 7,
+      "no_exact_recording": 3,
+      "matched_artist_groups": 7
+    },
+    "reference:jazz and blues": {
+      "queried": 10,
+      "matched": 8,
+      "matched_album": 8,
+      "no_exact_recording": 2,
+      "matched_artist_groups": 4
+    },
+    "reference:metal": {
+      "queried": 10,
+      "matched": 10,
+      "matched_album": 9,
+      "matched_artist_groups": 9
+    },
+    "reference:pop": {
+      "queried": 10,
+      "matched": 8,
+      "matched_album": 7,
+      "inconsistent_word_sets": 1,
+      "no_exact_recording": 1,
+      "matched_artist_groups": 7
+    },
+    "reference:punk": {
+      "queried": 10,
+      "matched": 7,
+      "matched_album": 7,
+      "no_exact_recording": 3,
+      "matched_artist_groups": 6
+    },
+    "reference:soul and reggae": {
+      "queried": 10,
+      "matched": 6,
+      "matched_album": 4,
+      "no_exact_recording": 3,
+      "inconsistent_word_sets": 1,
+      "matched_artist_groups": 6
+    }
+  },
+  "reference_word_set_similarity": {
+    "porter_nltk": {
+      "checked": 60,
+      "mean": 0.87293661793553,
+      "median": 0.9103520857252201,
+      "exact": 2,
+      "album_matches": 55,
+      "album_mean": 0.8672665308579663
+    },
+    "porter_original": {
+      "checked": 60,
+      "mean": 0.7984357627844804,
+      "median": 0.8279569892473119,
+      "exact": 0,
+      "album_matches": 55,
+      "album_mean": 0.7944163691757464
+    },
+    "snowball_english": {
+      "checked": 60,
+      "mean": 0.9047681221070475,
+      "median": 0.9350539811066128,
+      "exact": 8,
+      "album_matches": 55,
+      "album_mean": 0.8999677922261217
+    }
+  },
+  "used_for_scoring": false,
+  "unique_panel_rows": 254,
+  "stemmer_library_version": "3.10.4",
+  "preprocessing_script_sha256": "a08f5288a89fc81efcd6036c1c6b7ce70c3462551a2316c06abcb9e9d5cc30fb",
+  "panel_script_sha256": "fcd30d8c557d152cd9b3aa875f741a46fdca7c5dbf03f953f3f3a18b8e865bae",
+  "coverage_input_sha256": "be8d1d27f0bb65e0f7cf24b2f8f26c92377e7b4808b2bbacd19a79f322bac35f",
+  "match_output_deduplication": "Counts by catalog track before within-panel recording deduplication."
+}

@@ -1,0 +1,101 @@
+{
+  "scored_utc": "2026-11-30T04:53:29.881289+00:00",
+  "sklearn_version": "1.9.1",
+  "holdout": {
+    "sources_sha256": {
+      "data/test_features.csv": "f6e0996454c3bc1435709c4ea7c164b5ea03a2dbebbfe335be1f8145d3cb3865",
+      "data/train_features.csv": "562df2da5b42962b0f3cba8e8e5e8d7e3d2dccac655dce73572c12a345b65310",
+      "data/valid_features.csv": "75273363f459c70a7cde612ad20aa6627dd105e39d88c3a5fdbcae51ec4b62b9",
+      "docs/preregistration_round18.md": "bd2dcb62864aab338d416334d1ef84d61621aa707bad20c507a18415d6dd5a13",
+      "outputs/cache/external/msd_track_metadata/track_metadata.db": "a29aff0bca1ccac8a9ba699ba6f4d41509a64ced6d6dcfd5573567244db375b4",
+      "outputs/cache/external/round17_validation/msd-marsyas-timbral-v1.0.arff.gz": "6f2ecded4c242ca51aebcb4c4f1d685511a9611a27dd0019f3c8ddf372225846",
+      "outputs/cache/external/round17_validation/msd_duplicates.txt": "4ebb95723c975bcdab330128a05266d86fe66c322313ef0dc42c6ca9d71b38b1",
+      "outputs/cache/external/round17_validation/msd_genre_dataset.zip": "ca5483b7c5de6cad8a60006cf63e668d94433365e5a6cb48f6b1df144d2d8dfd",
+      "outputs/cache/external/round17_validation/mxm_dataset_test.txt.zip": "bfc4616eda68ad864838b180f137e7282206627b81af14c76f4f6189bcf26021",
+      "outputs/cache/external/round17_validation/mxm_dataset_train.txt.zip": "ef7550ea85e95acca0a7feb7ad0235319684c782f0489a05dd31e990367527ac",
+      "scripts/round18_prepare.py": "5bf448ecfa3658166ac7ded8f20bf1425441c5ed12f8bd6db3f496e0cd02db49",
+      "data/train_labels.csv": "83960e3bf1732eb81dfe33ac1a2b18c708c69012e4bc32b73c9c434c29a50c43",
+      "outputs/round9_groups.csv": "a90fd6ea5b68f09439d539d0ddfb9e8c8979a8df03378fbd77891db0e90ae5fe",
+      "scripts/round15.py": "895704864326848fdfa52ecb77ceade39d17f31ecf7a751dfea14492d7c0aec2",
+      "scripts/round17.py": "02bb81649e9b83cd6e551f36900f359d91ff74913087e50f5aff4013d69ea719",
+      "outputs/round18_recording_coverage.json": "e4600506400927d8c925ce87135fd7dcd9c0c2cce6ef0f8696da79299937745b",
+      "docs/preregistration_round19.md": "1d1c6ef76f01ff372b47c512abc1e965065e53c7d40dd15cc9c5ececd2bff626",
+      "scripts/round19.py": "3845f727051668dab153f7c761402f4edd393d2a2a022ce12bf4db8c0866c93d",
+      "outputs/round17_results.json": "410fa22b58a0b0a7048eb8d397ee93d5a33e0f5a84675ff3b1b18ff2475e713d",
+      "scripts/round18_recording_coverage.py": "a49e44ddb95e75cd307f59eb617972fe7d23bb3253716b2b4fddcdca03883925"
+    },
+    "features_sha256": "cdf4231b45e1f6f37f46798a97bc3484ced8fe81094cd0fab013902520ecd415",
+    "labels_sha256": "c0e84f536011db26f6b4fe10f308f5e7ba5f97da808a0c200b7e352d28766919",
+    "songs_per_genre": {
+      "classic pop and rock": 16449,
+      "folk": 7331,
+      "dance and electronica": 1874,
+      "punk": 722,
+      "jazz and blues": 2205,
+      "soul and reggae": 446,
+      "pop": 51,
+      "metal": 55
+    },
+    "artists_per_genre": {
+      "classic pop and rock": 468,
+      "dance and electronica": 91,
+      "folk": 252,
+      "jazz and blues": 66,
+      "metal": 4,
+      "pop": 9,
+      "punk": 75,
+      "soul and reggae": 13
+    },
+    "songs": 29133,
+    "artists": 978,
+    "audited_overlap_count": 0
+  },
+  "manifest_sha256": "ec5f575f7d2dbf1cd5316301097156a420718758b32ee47da6625129ceedb28b",
+  "predictions_sha256": "455ba129fab3915e65ea8610331fda5fb7625fa3f17e90293f829992e4249c76",
+  "summary": {
+    "audio": {
+      "song_acc": 0.492671540864312,
+      "song_bacc": 0.4457606640712515,
+      "song_macro_f1": 0.3128728636081658,
+      "artist_equal_song_acc": 0.4950689317744672,
+      "recall": {
+        "classic pop and rock": 0.3862240865706122,
+        "dance and electronica": 0.5288153681963714,
+        "folk": 0.7394625562679035,
+        "jazz and blues": 0.45170068027210886,
+        "metal": 0.38181818181818183,
+        "pop": 0.1568627450980392,
+        "punk": 0.5512465373961218,
+        "soul and reggae": 0.36995515695067266
+      }
+    },
+    "audio_plus_metadata": {
+      "song_acc": 0.49737411183194313,
+      "song_bacc": 0.4739800488147231,
+      "song_macro_f1": 0.32201173600457234,
+      "artist_equal_song_acc": 0.5059390892666976,
+      "recall": {
+        "classic pop and rock": 0.38695361420147123,
+        "dance and electronica": 0.5154749199573105,
+        "folk": 0.7375528577274587,
+        "jazz and blues": 0.509750566893424,
+        "metal": 0.45454545454545453,
+        "pop": 0.23529411764705882,
+        "punk": 0.6024930747922438,
+        "soul and reggae": 0.34977578475336324
+      }
+    }
+  },
+  "song_acc_delta": 0.004702570967631208,
+  "song_acc_delta_artist_ci95": [
+    0.00021847008328749906,
+    0.009238115194304413
+  ],
+  "song_bacc_delta": 0.02821938474347163,
+  "gates": {
+    "accuracy_gain_at_least_one_point": false,
+    "ci_lower_positive": true,
+    "balanced_accuracy_drop_at_most_half_point": true
+  },
+  "passed": false
+}
