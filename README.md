@@ -143,6 +143,7 @@ The later rounds depend on each other's cached outputs. Section 11 of the report
 | `scripts/round27.py` | Round 27: external transfer validation on frozen Tagtraum (2,296 songs) and MSD audio-only (29,133 songs) unseen artists |
 | `scripts/round28.py` | Round 28: non-linear models (`xgb_fusion`, `mlp_fusion`, blend) vs `linear_repr` on the pooled 543-group split |
 | `scripts/round29.py` | Round 29: closing nested `C` tuning (`linear_bal_tuned`), `xgb_genre_bal`, and winning `blend_lin_xgb_bal` |
+| `scripts/round30.py` | Round 30: zero-`test` `train+valid` (522 groups) 5×5 CV and paired artist-level check on original `data/test` vs C6 |
 | `scripts/make_figures.py` | Generates the four summary figures in `outputs/figures/` |
 | `scripts/README.md`, `outputs/README.md` | Indexes: which script, pre-registration and output files belong to which round |
 | `docs/` | The report, the pre-registrations and the roadmap |

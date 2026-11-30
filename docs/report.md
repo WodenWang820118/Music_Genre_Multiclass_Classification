@@ -137,6 +137,7 @@ test 已經**不是**「完全沒看過」的資料。下表列出至今所有�
 | 47 | 第 27 輪 | 在既有凍結之第 22 輪 Tagtraum 全模態（2,296 首／1,201 群）與第 19 輪原 MSD 標註純音訊（29,133 首／978 群）上檢驗第 26 輪方案的外部遷移表現（`outputs/round27_results.json`）。 |
 | 48 | 第 28 輪 | 在合併 543 群歌手層級分層 5×5 CV 與 `repr_bundle` 特徵上對照非線性模型（`xgb_fusion`、`mlp_fusion`）與三模型等權融合（`outputs/round28_results.json`）。 |
 | 49 | 第 29 輪 | 收尾實驗：在合併 543 群上執行內層 3 折歌手分層巢狀 `C` 調整（`linear_bal_tuned`）、平衡權重梯度提升樹（`xgb_genre_bal`）與線性＋XGB 50/50 融合（`blend_lin_xgb_bal`），並於第 22 輪凍結外部集做描述性遷移確認（`outputs/round29_results.json`）。 |
+| 50 | 第 30 輪 | 排除 `test` 之純 `train+valid`（522 群）5×5 歌手分層 CV，以及僅用 `train`（492 群）／`train+valid`（522 群）訓練後對原 `data/test`（428 首／30 群）與 C6 的配對歌手層級檢定（`outputs/round30_results.json`）。 |
 
 ---
 
@@ -1382,6 +1383,19 @@ Duration 的逐首點估計仍是三個單欄中最高，較 W4 多 0.65 個百�
   2. `fig2_unseen_artist_progression.png`（第 15–29 輪未見歌手進展曲線）
   3. `fig3_round24_29_deltas_ci.png`（第 24–29 輪配對歌手叢集 95% 與 Bonferroni 99.17% 信賴區間森林圖）
   4. `fig4_per_genre_recall_and_external.png`（543 群逐類召回提升與外部 Tagtraum 1,201 未見歌手遷移對照）
+
+## 9ad. 第 30 輪：完全排除 `test` 之 `train+valid` CV 與原 `test` 配對檢定
+
+預先登記見 [第 30 輪](preregistration_round30.md)。程式為 `scripts/round30.py`（純 CPU，合成自測與 C6 `test` 232/428 守門全過），結果在 [round30_results.json](../outputs/round30_results.json)。本輪嚴格禁止 `data/test` 進入任何訓練折或前處理擬合，直接回答「只拿 `train`/`valid`、不碰 `test` 時，新模型是否達統計顯著提升」（並誠實揭露模型架構係於第 24–29 輪合併 CV 選出，原 `test` 標籤過去亦已揭露）。
+
+- **Part A（純 `train + valid` 8,128 首／522 群，零 `test` 之 5×5 歌手分層 CV）**：
+  - `w4_duration`：`song_bacc 51.95%`、`song_acc 57.94%`、`macro-F1 53.09%`。
+  - **`blend_lin_xgb_bal`**：**`song_bacc 55.13%`**（**+3.18 pt**，Bonferroni 99.17% CI **`[+2.15, +4.23]`**）、**`song_acc 60.09%`**（**+2.15 pt**，Bonferroni CI **`[+0.89, +3.41]`**）、`macro-F1 55.56%`（+2.47 pt）。在完全排除 `test` 的 522 群未見歌手基準上，雙指標皆達嚴格統計顯著。
+- **Part B（僅用 `train` 492 群或 `train+valid` 522 群訓練，對原 `data/test` 428 首／30 群計分）**：
+  - 歷史基準：C6（`train`）54.21%（`bacc 53.52%`）、C6（`train+valid` refit）55.84%。
+  - 僅用 `train` 492 群：`repr_bundle` 達 `58.41%`（vs C6 +4.21 pt，逐首 McNemar `p=0.044`，**歌手層級 95% CI `[−3.72%, +11.42%]`**）；`blend_lin_xgb_bal` 達 `57.71%`（vs C6 +3.50 pt，`bacc 56.02%`，McNemar `p=0.058`，**歌手層級 95% CI `[−2.51%, +8.85%]`**）；`blend_c1_xgb_bal` 達 `57.71%`（McNemar `p=0.049`，**歌手層級 95% CI `[−2.23%, +8.56%]`**）。
+  - 用 `train+valid` 522 群：`xgb_genre_bal` 達 **`58.64%`**（vs C6 `train` +4.44 pt、vs C6 `train+valid` +2.80 pt，McNemar `p=0.023`，**歌手層級 95% CI `[−2.91%, +11.04%]`**）；`blend_lin_xgb_bal` 達 **`57.71%`**（`bacc 56.07%`、`macro-F1 56.64%`，**歌手層級 95% CI `[−2.94%, +9.06%]`**）。
+- **核心結論**：不碰 `test` 訓練時，新模型在原 `test` 上的點估計確實高出 C6 約 3.5–4.4 個百分點（與 522 群 CV 顯著提升幅度完全一致），甚至在偏樂觀的逐首 McNemar 上達 `p < 0.05`；**但在嚴格且正確的 30 位歌手層級配對 95% CI 下，所有模型的區間仍涵蓋 0**。原 `data/test` 僅 30 位歌手在統計檢定力上無法證實 3–5 個百分點的進步；真正具統計顯著性的證據來自 522／543 群歌手分層 CV 與 1,201 位外部未見歌手。
 
 ## 10. 限制與未來方向
 
