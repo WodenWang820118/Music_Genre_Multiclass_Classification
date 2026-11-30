@@ -46,6 +46,10 @@ Each round was pre-registered before it ran. The pre-registrations are in [docs/
 | 24 | `round24.py` | `preregistration_round24.md` | Pooled 543-group artist-stratified 5×5 CV comparing four pre-training sample-weight distributions on `W4 + duration` | CPU, original three splits and `outputs/round9_groups.csv` |
 | 25 | `round25.py` | `preregistration_round25.md` | Pooled 543-group artist-stratified 5×5 CV comparing continuous feature distribution transforms (Yeo-Johnson, Quantile Normal, L2) on `W4 + duration` | CPU, original three splits and `outputs/round24_results.json` |
 | 26 | `round26.py` | `preregistration_round26.md` | Pooled 543-group artist-stratified 5×5 CV testing additivity of artist-level IDF, Yeo-Johnson transform, and genre-balanced artist-equal weighting | CPU, original three splits and Round 24/25 references |
+| 27 | `round27.py` | `preregistration_round27.md` | External unseen-artist transfer validation on frozen Round 22 Tagtraum (2,296 songs) and Round 19 MSD audio-only (29,133 songs) cohorts | CPU, frozen external cache |
+| 28 | `round28.py` | `preregistration_round28.md` | Non-linear model comparison (`xgb_fusion`, `mlp_fusion`, equal blend) vs `linear_repr` on pooled 543-group split | CPU (XGB) + GPU (MLP) |
+| 29 | `round29.py` | `preregistration_round29.md` | Closing nested artist-stratified `C` tuning (`linear_bal_tuned`), genre-balanced XGBoost, and 50/50 linear+XGB blend (`blend_lin_xgb_bal`) | CPU, original splits + frozen Round 22 cache |
+| figures | `make_figures.py` | — | Generate four publication-ready summary figures in `outputs/figures/` from archived JSON outputs | CPU, matplotlib |
 
 Notes
 

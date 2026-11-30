@@ -134,6 +134,9 @@ test 已經**不是**「完全沒看過」的資料。下表列出至今所有�
 | 44 | 第 24 輪 | 合併原三個分割（8,556 首、543 個歌手群）建立歌手層級分層 5×5 CV，於 `W4 + duration` 篩選四組訓練前樣本權重配置。屬新的乾淨切分基準，不與原題 `test` 直接並比（`outputs/round24_results.json`）。 |
 | 45 | 第 25 輪 | 沿用第 24 輪合併 543 群歌手層級分層 5×5 CV，於 `W4 + duration` 檢驗三種折內連續特徵分布轉換（`outputs/round25_results.json`）。 |
 | 46 | 第 26 輪 | 沿用第 24、25 輪合併 543 群歌手層級分層 5×5 CV，檢驗 `artist_idf`、`yeo_johnson` 與 `genre_balanced_a1` 的無調參疊加效應；`repr_plus_genre_bal` 通過全部門檻（`outputs/round26_results.json`）。 |
+| 47 | 第 27 輪 | 在既有凍結之第 22 輪 Tagtraum 全模態（2,296 首／1,201 群）與第 19 輪原 MSD 標註純音訊（29,133 首／978 群）上檢驗第 26 輪方案的外部遷移表現（`outputs/round27_results.json`）。 |
+| 48 | 第 28 輪 | 在合併 543 群歌手層級分層 5×5 CV 與 `repr_bundle` 特徵上對照非線性模型（`xgb_fusion`、`mlp_fusion`）與三模型等權融合（`outputs/round28_results.json`）。 |
+| 49 | 第 29 輪 | 收尾實驗：在合併 543 群上執行內層 3 折歌手分層巢狀 `C` 調整（`linear_bal_tuned`）、平衡權重梯度提升樹（`xgb_genre_bal`）與線性＋XGB 50/50 融合（`blend_lin_xgb_bal`），並於第 22 輪凍結外部集做描述性遷移確認（`outputs/round29_results.json`）。 |
 
 ---
 
@@ -1331,6 +1334,54 @@ Duration 的逐首點估計仍是三個單欄中最高，較 W4 多 0.65 個百�
 - **近乎 100% 正交的可疊加性**：在完全相同的 543 群 5×5 折上，三項獨立元件的 `song_bacc` 增量之和為 `0.174 + 0.447 + 0.898 = +1.519 pt`，與 `repr_plus_genre_bal` 實測值 `+1.520 pt` 的交互項僅 `+0.0007 pt`；而 `yeo_johnson + artist_idf` 的正向 `song_acc` 增量成功抵銷了 `genre_balanced_a1` 單獨造成的大部分逐首降幅（由 −0.64 pt 縮減至 −0.16 pt）。
 - **`repr_bundle` 為無取捨的純表徵升級**：即便不調整類別權重，`repr_bundle` 在 `song_bacc`（+0.53 pt，Bonferroni CI `[+0.03, +1.06]`）與 `song_acc`（+0.52 pt，Bonferroni CI `[+0.05, +1.00]`）上雙雙嚴格大於 0，並取得全場最高 `song_acc`（57.98%）與 `macro-F1`（53.74%）；惟因未達 `+1.00 pt` 的 `song_bacc` 門檻而未獲選。
 - **後續定位**：`repr_plus_genre_bal` 成為 543 群乾淨切分下的新線性基準候選（同時保留 `repr_bundle` 作為不改類別先驗的純表徵對照）。若要宣稱外部未見歌手的泛化，仍須在獨立外部資料上另行登記確認。
+
+## 9aa. 第 27 輪：外部未見歌手遷移泛化驗證
+
+預先登記見 [第 27 輪](preregistration_round27.md)。程式為 `scripts/round27.py`（純 CPU，合成自測通過），結果與來源雜湊在 [round27_results.json](../outputs/round27_results.json)。本輪在兩套與全部 543 群零歌手重疊的既有凍結外部集上檢驗第 26 輪改良方案（透明揭露：兩批外部標籤已分別於第 19、22 輪開啟過一次；所有凍結檔 SHA-256 核對完全相符，且原 `train` 492 群擬合之 `W4 + duration` 誤差 `< 1e-12` 重現第 22 輪守門）。
+
+- **外部集 A（Tagtraum CD2C 全模態，2,296 首／1,201 位未見歌手）**：
+  - 以原 `train` 492 群擬合：`baseline`（`W4 + duration`）`song_bacc 45.25%`、`song_acc 37.50%`、`macro-F1 26.40%`。純表徵組 **`repr_bundle` 明確獲外部遷移支持（`supports_transfer`）**：`song_bacc` 升至 **47.30%（+2.05 pt**，Bonferroni 98.75% CI `[+0.66, +3.83]`）、`song_acc` 升至 **38.76%（+1.26 pt**，Bonferroni CI `[+0.14, +2.39]`）、`macro-F1` 升至 **27.81%（+1.41 pt）**，八類召回全數持平或上升。加上類別平衡的 `repr_plus_genre_bal` 再把 `song_acc` 推升至 **40.94%（+3.44 pt**，Bonferroni CI `[+1.61, +5.35]`），`song_bacc` 為 47.14%（+1.89 pt），但因 Tagtraum 僅有 10 位 folk 歌手（召回由 9/10 降至 7/10）使 `bacc` 區間跨零（判不確定）。
+  - 以合併 543 群擬合：`repr_bundle` 與 `repr_plus_genre_bal` 同樣在 `song_acc` 上顯著高於同訓練集基準（`+1.48 pt` 與 `+3.44 pt`，Bonferroni 均 `> 0`）。
+- **外部集 B（原 MSD 標註純音訊，29,133 首／978 位未見歌手）**：
+  - **擴充訓練歌手（492 → 543 群）具實質外部泛化增益**：`audio_baseline` 由 `bacc 46.61% / acc 49.63%` 升至 **`48.71% / 50.48%`**（`bacc +2.11 pt`、`acc +0.85 pt`，Bonferroni CI `[+0.32, +1.37]` 嚴格大於 0，`macro-F1 +0.94 pt`）。
+  - **揭示類別重加權的先驗邊界**：在 81.6% 為大類（classic pop and rock、folk）的原 MSD 純音訊分布下，`genre_balanced_a1` 使 `song_acc` 重挫 `−8.2` 至 `−8.8 pt`（50.48% → 41.66%）且 `bacc` 未上升。這驗證了**表徵改良（`yeo_johnson + artist_idf`）可跨目標分布遷移，而類別平衡權重高度仰賴目標類別先驗**。
+
+## 9ab. 第 28 輪：543 群乾淨切分下之非線性模型對照
+
+預先登記見 [第 28 輪](preregistration_round28.md)。程式為 `scripts/round28.py`（XGBoost CPU 8 執行緒、PyTorch MLP RTX 4060 GPU，合成自測通過），結果在 [round28_results.json](../outputs/round28_results.json)。在 543 群歌手層級分層 5×5 CV 與 `repr_bundle`（`yeo_johnson + artist_idf`，歌手等權 `α=1`）上對照三個模型家族與等權融合；全部 5 次 repeat 的 `linear_repr` 均在 `1e-12` 內重現第 26 輪 `repr_bundle` 守門。
+
+| 模型（均採 `repr_bundle`、`α=1`） | `song_bacc`（主） | 相對線性 | Bonferroni 99.17% CI | `song_acc`（副） | 相對線性 | `macro-F1` | `merged_bacc` |
+|---|---:|---:|---|---:|---:|---:|---:|
+| `linear_repr`（第 26 輪 `repr_bundle`） | 52.71% | — | — | 57.98% | — | 53.74% | 62.57% |
+| **`xgb_fusion`**（149 維音訊＋內層 3 折歌手分層歌詞 OOF） | **53.48%** | **+0.78 pt** | −0.54 至 +1.98 | **59.30%** | **+1.33 pt** | **54.69%** | 60.94% |
+| `mlp_fusion`（兩層神經網路，4,800 維稀疏直入） | 48.69% | −4.01 pt | −5.48 至 −2.75 | 52.69% | −5.29 pt | 48.65% | **63.07%** |
+| `blend_linear_nonlin`（三模型等權融合） | 51.87% | −0.83 pt | −1.78 至 +0.04 | 56.72% | −1.26 pt | 52.47% | 63.22% |
+
+**判定：三組皆未通過 `song_bacc ≥ +1.00 pt` 門檻，維持 `linear_repr`。** 然而本輪揭示兩項關鍵結構現象：
+- **`xgb_fusion` 在逐首準確率與可分性上顯著突破線性上限**：`song_acc` 達 **59.30%（+1.33 pt**，5/5 正，Bonferroni 99.17% CI **`[+0.13, +2.57]` 嚴格大於 0**），`macro-F1` 達 **54.69%（+0.95 pt）**，歌手等權逐首準確率達 **58.63%（+1.76 pt）**，`song_bacc` 亦 5/5 次優於線性（+0.78 pt），僅因未搭配類別平衡而壓低了 `jazz`（13.2%）與 `dance`（28.2%）召回。
+- **`mlp_fusion` 嚴重過擬合但合併增益極大**：僅約 434 位訓練歌手面對 4,800 維高維稀疏輸入使逐首分數大跌 5.29 pt（連帶拖累三模型融合）；但其 `merged_bacc` 反而達 63.07%（超越線性與 XGB），從機制上解釋了第 12 輪「神經網路逐首錯誤較分散、同歌手合併收益遠大於線性與樹模型」的發現。
+
+## 9ac. 第 29 輪：最終收尾超參數調整與線性＋XGB 平衡融合
+
+預先登記見 [第 29 輪](preregistration_round29.md)。程式為 `scripts/round29.py`（純 CPU，合成自測通過），結果在 [round29_results.json](../outputs/round29_results.json)。本輪以第 26 輪獲選之 `repr_plus_genre_bal`（`C=4.0`）為守門基準（5 次 repeat 全數誤差 `< 1e-12`），在 543 群歌手分層 5×5 CV 上完成最後收尾比較：
+
+| 模型（皆採 `yeo_johnson + artist_idf + genre_balanced_a1`） | `song_bacc`（主） | 相對 R26 | Bonferroni 99.17% CI | `song_acc`（副） | 相對 R26 | `macro-F1` | `artist_w_acc` |
+|---|---:|---:|---|---:|---:|---:|---:|
+| `baseline_r26_bal`（`C=4.0`） | 53.69% | — | — | 57.30% | — | 53.63% | 55.49% |
+| **`linear_bal_tuned`**（內層 3 折選 `C`） | **54.39%** | **+0.69 pt** | **+0.03 至 +1.36** | 57.80% | +0.50 pt | 54.15% | 56.61% |
+| `xgb_genre_bal`（平衡權重 XGBoost） | 54.67% | +0.98 pt | −0.24 至 +2.21 | 58.91% | +1.61 pt | 54.99% | 58.04% |
+| **`blend_lin_xgb_bal`**（線性＋XGB 50/50 融合） | **55.39%** | **+1.70 pt** | **+0.96 至 +2.47** | **59.72%** | **+2.42 pt** | **55.79%** | **58.47%** |
+
+**判定：`linear_bal_tuned` 與 `blend_lin_xgb_bal` 雙雙通過全部四項收尾門檻，最終由 `blend_lin_xgb_bal` 獲選！**
+
+- **巢狀超參數收尾解答第 11 輪懸案**：25 個外層折中，內層 3 折歌手分層 CV 有 **20/25 折選中 `C=1.0`、5/25 折選中 `C=2.0`**（無一折選 4、8、16）。在類別平衡權重下，更強的正則化有效抑制稀有類別與高維歌詞過擬合，單靠線性模型即將 `song_bacc` 推升至 **54.39%（+0.69 pt**，Bonferroni CI `[+0.03, +1.36]`）、`song_acc` 升至 **57.80%（+0.50 pt）**、`jazz` 召回升至 **29.4%**。
+- **跨家族融合 `blend_lin_xgb_bal` 創全研究新高**：拔除過擬合 MLP 後，單純將線性模型與梯度提升樹 50/50 等權平均，在 543 群乾淨切分上達成 **`song_bacc 55.39%`**（較 R26 `+1.70 pt`、較原起點 `W4` 49.65% 累計 **`+5.74 pt`**）、**`song_acc 59.72%`**（較 R26 `+2.42 pt`、Bonferroni CI `[+1.67, +3.20]`，逼近 60% 未見歌手逐首準確率）、**`macro-F1 55.79%`**（較原 `W4` 50.80% 累計 **`+4.99 pt`**）。
+- **外部 Tagtraum 2,296 首／1,201 未見歌手描述性遷移檢查（原 `train` 492 群擬合）**：`blend_lin_xgb_bal` 取得 **`song_acc 43.51%`**（較第 22 輪 `W4 + duration` 37.50% **`+6.01 pt`**）與全場最高 **`macro-F1 30.06%`**（較 `W4 + duration` 26.40% **`+3.66 pt`**），`song_bacc` 為 45.89%（純表徵線性組 `linear_repr` 的 `bacc` 仍最高達 47.30%）。
+- **研究圖表**：`scripts/make_figures.py` 已由 `outputs/*.json` 自動產出四張總結圖表於 `outputs/figures/`：
+  1. `fig1_split_diagnosis.png`（原始 split 歌手洩漏與壟斷診斷 vs 543 群歌手分層切分）
+  2. `fig2_unseen_artist_progression.png`（第 15–29 輪未見歌手進展曲線）
+  3. `fig3_round24_29_deltas_ci.png`（第 24–29 輪配對歌手叢集 95% 與 Bonferroni 99.17% 信賴區間森林圖）
+  4. `fig4_per_genre_recall_and_external.png`（543 群逐類召回提升與外部 Tagtraum 1,201 未見歌手遷移對照）
 
 ## 10. 限制與未來方向
 

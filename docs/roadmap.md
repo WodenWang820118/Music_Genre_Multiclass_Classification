@@ -200,3 +200,10 @@
 
 - 沿用第 24、25 輪合併 543 群歌手分層 5×5 CV 與固定 `C=4`，檢驗 `artist_idf`、`yeo_johnson`、`genre_balanced_a1` 組合後的疊加效應。
 - 結果：**`repr_plus_genre_bal` 通過全部四項預先登記門檻並獲選**：`song_bacc` 由 52.17% 升至 **53.69%**（**+1.52 pt**，5/5 正，Bonferroni 99.17% CI +0.78 至 +2.29），`song_acc` 僅差 −0.16 pt（守住 −0.50 pt 護欄），`macro-F1` +0.36 pt，`merged_bacc` +2.24 pt（64.73%）。三項元件在 `song_bacc` 上呈現近乎完全可疊加（單項總和 +1.519 pt vs 實測 +1.520 pt）。純表徵組合 `repr_bundle` 亦在 `song_bacc`（+0.53 pt）與 `song_acc`（+0.52 pt，57.98%）雙雙跨過 Bonferroni 下界 > 0，但未達 +1.00 pt 門檻。見報告 §9z。
+
+# 第 27–29 輪收尾完成：外部遷移、非線性模型、超參數調整與圖表
+
+- **第 27 輪（外部遷移確認）**：在凍結之 Tagtraum 2,296 首／1,201 未見歌手全模態集上，`repr_bundle` 明確獲遷移支持（`bacc +2.05 pt`、`acc +1.26 pt`，Bonferroni 皆 `> 0`）；在原 MSD 標註 29,133 首／978 未見歌手純音訊集上，合併 543 群顯著優於原 492 群（`bacc +2.11 pt`、`acc +0.85 pt`），而 `genre_balanced_a1` 呈現明顯的目標先驗依賴性。見報告 §9aa。
+- **第 28 輪（543 群非線性對照）**：在 `repr_bundle`（`α=1`）上，`xgb_fusion` 取得 `song_acc 59.30%`（+1.33 pt，Bonferroni `> 0`）、`macro-F1 54.69%`（+0.95 pt）、`song_bacc 53.48%`（+0.78 pt，5/5 正，略低於 +1.00 pt 門檻）；高維稀疏直入的 `mlp_fusion` 明顯過擬合（`acc 52.69%`）。見報告 §9ab。
+- **第 29 輪（最終收尾超參數調整與線性＋XGB 融合）**：巢狀 3 折歌手分層選參使 `linear_bal_tuned`（20/25 折選 `C=1.0`、5/25 選 `C=2.0`）達 `song_bacc 54.39%`（+0.69 pt）通過門檻；無 MLP 拖累的 **`blend_lin_xgb_bal` 通過全部門檻並獲選為最終模型**，在 543 群乾淨切分達 **`song_bacc 55.39%`**（+1.70 pt，Bonferroni `[+0.96, +2.47]`）、**`song_acc 59.72%`**（+2.42 pt，Bonferroni `[+1.67, +3.20]`）、**`macro-F1 55.79%`**；在外部 Tagtraum 2,296 首上 `song_acc` 達 **43.51%**（較 `W4 + duration` +6.01 pt）、`macro-F1` 達 **30.06%**。見報告 §9ac。
+- **圖表收尾**：已完成 `scripts/make_figures.py`，於 `outputs/figures/` 產出 4 張完整總結圖表。研究主線與收尾項目均已完結。
