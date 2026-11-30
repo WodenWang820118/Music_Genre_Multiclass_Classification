@@ -44,6 +44,7 @@ Each round was pre-registered before it ran. The pre-registrations are in [docs/
 | 22 | `round22.py` | `preregistration_round22.md` | Freeze candidates and inputs, then score all eight W4 variants on the Tagtraum transfer cohort | CPU, Lakh HDF5, h5py for feature extraction |
 | 23 | `round23_duration.py` | `round23_duration_plan.md` | Rebuild original grouped CV predictions and compare metadata increments beyond duration in both cohorts | CPU, Round 20 report and frozen Round 22 predictions |
 | 24 | `round24.py` | `preregistration_round24.md` | Pooled 543-group artist-stratified 5×5 CV comparing four pre-training sample-weight distributions on `W4 + duration` | CPU, original three splits and `outputs/round9_groups.csv` |
+| 25 | `round25.py` | `preregistration_round25.md` | Pooled 543-group artist-stratified 5×5 CV comparing continuous feature distribution transforms (Yeo-Johnson, Quantile Normal, L2) on `W4 + duration` | CPU, original three splits and `outputs/round24_results.json` |
 
 Notes
 

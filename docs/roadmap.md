@@ -190,3 +190,8 @@
 
 - 合併原三個分割（8,556 首、543 個獨立歌手群），改以歌手層級分層 5×5 CV（每折各曲風至少 7 位獨立歌手）消除跨切分歌手洩漏與單歌手獨占折問題。於固定 `W4 + duration` 上檢驗四組訓練前樣本權重配置（主指標 `song_bacc`，門檻 ≥ +1.00 pt、≥ 4/5、Bonferroni 99.17% 下界 > 0、且 `song_acc` 降幅 ≤ 1.00 pt）。
 - 結果：`baseline`（歌手等權 `α=1`）`song_bacc` 52.17%、`song_acc` 57.46%。`genre_balanced_a1`（曲風等權 × `α=1`）達 53.07%（+0.90 pt，5/5 正，Bonferroni CI +0.20 至 +1.66，`song_acc` −0.64 pt），逼近門檻但未達 +1.00 pt；`sublinear_a05` 全面退步（−0.40 pt，0/5）。三個候選皆不通過，維持 `baseline`。見報告 §9x。
+
+# 第 25 輪連續特徵分布轉換
+
+- 沿用第 24 輪合併 543 群歌手分層 5×5 CV 與 `W4 + duration`，檢驗三種折內連續特徵分布轉換（`yeo_johnson`、`quantile_normal`、`quantile_normal_l2`）對高度右偏音訊與曲長的改善效果。
+- 結果：`yeo_johnson` 在 5/5 repeat 同步提升 `song_bacc`（52.17% → 52.62%，+0.45 pt，95% CI +0.09 至 +0.83，Bonferroni CI −0.04 至 +0.97）、`song_acc`（57.46% → 57.89%，+0.43 pt）與 `macro-F1`（+0.38 pt）；`quantile_normal` 同向略弱（+0.38 / +0.30 pt）；`quantile_normal_l2` 退步（`song_acc` −0.24 pt）。皆未達 `+1.00 pt` 門檻，維持 `baseline`。見報告 §9y。
