@@ -1,0 +1,936 @@
+{
+  "created_utc": "2026-11-30T08:15:13.559650+00:00",
+  "seconds": 686.3724575999659,
+  "sklearn_version": "1.9.1",
+  "xgboost_version": "3.4.1",
+  "sha256": {
+    "data/train_features.csv": "562df2da5b42962b0f3cba8e8e5e8d7e3d2dccac655dce73572c12a345b65310",
+    "data/train_labels.csv": "83960e3bf1732eb81dfe33ac1a2b18c708c69012e4bc32b73c9c434c29a50c43",
+    "data/valid_features.csv": "75273363f459c70a7cde612ad20aa6627dd105e39d88c3a5fdbcae51ec4b62b9",
+    "data/valid_labels.csv": "a006a9c99173febc76f089e29d4ab8e8425b4e0f16be86fbb090f407a3ba01e6",
+    "data/test_features.csv": "f6e0996454c3bc1435709c4ea7c164b5ea03a2dbebbfe335be1f8145d3cb3865",
+    "data/test_labels.csv": "0c1f847c7ea8b74627e961e52e3c265b62e590f19274268177c68cf4be65f3f4",
+    "outputs/round9_groups.csv": "a90fd6ea5b68f09439d539d0ddfb9e8c8979a8df03378fbd77891db0e90ae5fe",
+    "outputs/round6b_results.json": "f868e16621191cd243fa571133c9d27a0a0f56bf641530b87108aa9a4d236c3d",
+    "outputs/round30_results.json": "1f3a2f29a7ec06050956d8cfd396cec22cd5a48c55278e34b78bbc0dd8124550",
+    "scripts/round24.py": "73dd20b2f914c1909a48c275b6365b62340b1d1f06bba937c06a5fc157aacef5",
+    "scripts/round25.py": "b6f502064812d2f800a1085eee136baab8200d2735ac278a8a70d08b9e7d6d08",
+    "scripts/round27.py": "d8b27fdd786b8156d733dbbad2a8c32b76bd95e92a798f4b411c5670735cde40",
+    "scripts/round30.py": "b283538228c76105b9da908535257e98ecb49919b100ea92453a04f8237a7d59",
+    "docs/preregistration_round31.md": "0d6bd4396aa68b498a57f4f12e0f673c47c31acf7c3ea139f29bdc2e683ada42",
+    "scripts/round31.py": "7c0b94b5f0ec052c2b849f6b873878419a23dddad327db18e7451b29628ddfdf"
+  },
+  "part_a_train_valid_522_cv_pure": {
+    "songs": 8128,
+    "artist_groups": 522,
+    "per_repeat": {
+      "pure_lr_base": [
+        {
+          "repeat": 0,
+          "song_bacc": 0.5117272039743701,
+          "song_acc": 0.57689468503937,
+          "song_macro_f1": 0.5226266232527959,
+          "merged_acc": 0.7149360236220472,
+          "merged_bacc": 0.6277632528529649,
+          "artist_weighted_song_acc": 0.5516338074971195
+        },
+        {
+          "repeat": 1,
+          "song_bacc": 0.5151635734606408,
+          "song_acc": 0.5792322834645669,
+          "song_macro_f1": 0.5258189880491451,
+          "merged_acc": 0.7241633858267716,
+          "merged_bacc": 0.6327999796361495,
+          "artist_weighted_song_acc": 0.5448268960088223
+        },
+        {
+          "repeat": 2,
+          "song_bacc": 0.5098461282814197,
+          "song_acc": 0.577632874015748,
+          "song_macro_f1": 0.5185885301569063,
+          "merged_acc": 0.703494094488189,
+          "merged_bacc": 0.6164947846233335,
+          "artist_weighted_song_acc": 0.5460496937621677
+        },
+        {
+          "repeat": 3,
+          "song_bacc": 0.5076740105044307,
+          "song_acc": 0.5701279527559056,
+          "song_macro_f1": 0.5183133862100283,
+          "merged_acc": 0.7086614173228346,
+          "merged_bacc": 0.6132410732209175,
+          "artist_weighted_song_acc": 0.547833251729332
+        },
+        {
+          "repeat": 4,
+          "song_bacc": 0.5118666118464388,
+          "song_acc": 0.5744340551181102,
+          "song_macro_f1": 0.5218769564428832,
+          "merged_acc": 0.703248031496063,
+          "merged_bacc": 0.6146100367827015,
+          "artist_weighted_song_acc": 0.5552520373156711
+        }
+      ],
+      "pure_lr_yj_bal": [
+        {
+          "repeat": 0,
+          "song_bacc": 0.5464227866962007,
+          "song_acc": 0.5804625984251969,
+          "song_macro_f1": 0.5428739483100937,
+          "merged_acc": 0.7287155511811023,
+          "merged_bacc": 0.6612244666135534,
+          "artist_weighted_song_acc": 0.5484028156081936
+        },
+        {
+          "repeat": 1,
+          "song_bacc": 0.5513178914946588,
+          "song_acc": 0.5826771653543307,
+          "song_macro_f1": 0.5468206169706695,
+          "merged_acc": 0.7263779527559056,
+          "merged_bacc": 0.672818200261045,
+          "artist_weighted_song_acc": 0.5463910671364383
+        },
+        {
+          "repeat": 2,
+          "song_bacc": 0.5507994113085519,
+          "song_acc": 0.5835383858267716,
+          "song_macro_f1": 0.5467289866845091,
+          "merged_acc": 0.7257627952755905,
+          "merged_bacc": 0.675972342181223,
+          "artist_weighted_song_acc": 0.5406046282151364
+        },
+        {
+          "repeat": 3,
+          "song_bacc": 0.5493502139176802,
+          "song_acc": 0.578371062992126,
+          "song_macro_f1": 0.5444544263842357,
+          "merged_acc": 0.7379429133858267,
+          "merged_bacc": 0.6786864823701318,
+          "artist_weighted_song_acc": 0.5525255863608793
+        },
+        {
+          "repeat": 4,
+          "song_bacc": 0.5432345162019518,
+          "song_acc": 0.5759104330708661,
+          "song_macro_f1": 0.5388169019876905,
+          "merged_acc": 0.719488188976378,
+          "merged_bacc": 0.6573846206980711,
+          "artist_weighted_song_acc": 0.5527075771469474
+        }
+      ],
+      "pure_xgb_bal": [
+        {
+          "repeat": 0,
+          "song_bacc": 0.5454759218326282,
+          "song_acc": 0.59375,
+          "song_macro_f1": 0.5490462879734859,
+          "merged_acc": 0.7316683070866141,
+          "merged_bacc": 0.6483382917130622,
+          "artist_weighted_song_acc": 0.5630739376999798
+        },
+        {
+          "repeat": 1,
+          "song_bacc": 0.5570056231718198,
+          "song_acc": 0.6001476377952756,
+          "song_macro_f1": 0.5601828212469734,
+          "merged_acc": 0.7283464566929134,
+          "merged_bacc": 0.661904073787476,
+          "artist_weighted_song_acc": 0.564194654399411
+        },
+        {
+          "repeat": 2,
+          "song_bacc": 0.5533866149794457,
+          "song_acc": 0.5974409448818898,
+          "song_macro_f1": 0.5560276573911913,
+          "merged_acc": 0.7422490157480315,
+          "merged_bacc": 0.6721183042575578,
+          "artist_weighted_song_acc": 0.5593281630695873
+        },
+        {
+          "repeat": 3,
+          "song_bacc": 0.549445379690433,
+          "song_acc": 0.5910433070866141,
+          "song_macro_f1": 0.5534131946841657,
+          "merged_acc": 0.7000492125984252,
+          "merged_bacc": 0.6296847810194086,
+          "artist_weighted_song_acc": 0.5554122777494728
+        },
+        {
+          "repeat": 4,
+          "song_bacc": 0.5476819868563885,
+          "song_acc": 0.5910433070866141,
+          "song_macro_f1": 0.5515333946411749,
+          "merged_acc": 0.7278543307086615,
+          "merged_bacc": 0.6594398840473931,
+          "artist_weighted_song_acc": 0.5559968120815096
+        }
+      ],
+      "pure_blend_bal": [
+        {
+          "repeat": 0,
+          "song_bacc": 0.556740866980451,
+          "song_acc": 0.6018700787401575,
+          "song_macro_f1": 0.5591501211188716,
+          "merged_acc": 0.73560531496063,
+          "merged_bacc": 0.6561785675566976,
+          "artist_weighted_song_acc": 0.5747992778513638
+        },
+        {
+          "repeat": 1,
+          "song_bacc": 0.5648546043079417,
+          "song_acc": 0.6059301181102362,
+          "song_macro_f1": 0.5667043398240128,
+          "merged_acc": 0.733636811023622,
+          "merged_bacc": 0.6738245611876651,
+          "artist_weighted_song_acc": 0.5716577763681758
+        },
+        {
+          "repeat": 2,
+          "song_bacc": 0.5631662427606617,
+          "song_acc": 0.6049458661417323,
+          "song_macro_f1": 0.5642756110582485,
+          "merged_acc": 0.7261318897637795,
+          "merged_bacc": 0.6561692709589059,
+          "artist_weighted_song_acc": 0.5716178225374354
+        },
+        {
+          "repeat": 3,
+          "song_bacc": 0.5574266459769565,
+          "song_acc": 0.5983021653543307,
+          "song_macro_f1": 0.5592949916904818,
+          "merged_acc": 0.718626968503937,
+          "merged_bacc": 0.6540362064090166,
+          "artist_weighted_song_acc": 0.568506557382668
+        },
+        {
+          "repeat": 4,
+          "song_bacc": 0.5603181366211416,
+          "song_acc": 0.6011318897637795,
+          "song_macro_f1": 0.5628321728894107,
+          "merged_acc": 0.7229330708661418,
+          "merged_bacc": 0.6607225792237809,
+          "artist_weighted_song_acc": 0.5783321593360532
+        }
+      ]
+    },
+    "summary": {
+      "pure_lr_base": {
+        "song_bacc": 0.51125550561346,
+        "song_acc": 0.5756643700787402,
+        "song_macro_f1": 0.5214448968223518,
+        "merged_acc": 0.7109005905511812,
+        "merged_bacc": 0.6209818254232135,
+        "artist_weighted_song_acc": 0.5491191372626225
+      },
+      "pure_lr_yj_bal": {
+        "song_bacc": 0.5482249639238087,
+        "song_acc": 0.5801919291338582,
+        "song_macro_f1": 0.5439389760674397,
+        "merged_acc": 0.7276574803149606,
+        "merged_bacc": 0.6692172224248049,
+        "artist_weighted_song_acc": 0.5481263348935189
+      },
+      "pure_xgb_bal": {
+        "song_bacc": 0.550599105306143,
+        "song_acc": 0.5946850393700787,
+        "song_macro_f1": 0.5540406711873983,
+        "merged_acc": 0.7260334645669292,
+        "merged_bacc": 0.6542970669649795,
+        "artist_weighted_song_acc": 0.5596011689999921
+      },
+      "pure_blend_bal": {
+        "song_bacc": 0.5605012993294305,
+        "song_acc": 0.6024360236220472,
+        "song_macro_f1": 0.562451447316205,
+        "merged_acc": 0.727386811023622,
+        "merged_bacc": 0.6601862370672131,
+        "artist_weighted_song_acc": 0.5729827186951393
+      }
+    },
+    "vs_pure_lr_base": {
+      "pure_lr_yj_bal": {
+        "song_bacc": {
+          "delta": 0.03696945831034869,
+          "ci95": [
+            0.02785072165126388,
+            0.04570837113200958
+          ],
+          "ci_bonf": [
+            0.024313947057535944,
+            0.04873043329861991
+          ]
+        },
+        "song_acc": {
+          "delta": 0.004527559055118108,
+          "ci95": [
+            -0.006299726535346464,
+            0.015673778048285816
+          ],
+          "ci_bonf": [
+            -0.009659550489229514,
+            0.01962131605387567
+          ]
+        }
+      },
+      "pure_xgb_bal": {
+        "song_bacc": {
+          "delta": 0.039343599692682994,
+          "ci95": [
+            0.027802694510015182,
+            0.051166761015018665
+          ],
+          "ci_bonf": [
+            0.024363145418590304,
+            0.055804087780862294
+          ]
+        },
+        "song_acc": {
+          "delta": 0.01902066929133857,
+          "ci95": [
+            0.008251813143227166,
+            0.02968197488979484
+          ],
+          "ci_bonf": [
+            0.005101377410434195,
+            0.03341113321840795
+          ]
+        }
+      },
+      "pure_blend_bal": {
+        "song_bacc": {
+          "delta": 0.04924579371597046,
+          "ci95": [
+            0.039618037315535266,
+            0.05928672783548265
+          ],
+          "ci_bonf": [
+            0.03644258489888658,
+            0.06292823684640347
+          ]
+        },
+        "song_acc": {
+          "delta": 0.026771653543307013,
+          "ci95": [
+            0.016937451440569525,
+            0.03657676986679614
+          ],
+          "ci_bonf": [
+            0.013466829729322994,
+            0.04027656312495972
+          ]
+        }
+      }
+    },
+    "reference_r30_artist_grouped_blend": {
+      "song_bacc": 0.5513034016937997,
+      "song_acc": 0.6009104330708661,
+      "song_macro_f1": 0.5556053672446283,
+      "merged_acc": 0.7172490157480315,
+      "merged_bacc": 0.6383516452618978,
+      "artist_weighted_song_acc": 0.5868267016344973
+    }
+  },
+  "part_b_original_test_fit_train_pure": {
+    "pure_lr_base": {
+      "song_acc": 0.5280373831775701,
+      "song_bacc": 0.5163622330627896,
+      "song_macro_f1": 0.5170345679961065,
+      "merged_acc": 0.616822429906542,
+      "merged_bacc": 0.6054720886752136,
+      "seen_artists_song_acc": 0.6772151898734177,
+      "unseen_artists_song_acc": 0.44074074074074077,
+      "vs_c6_train_only": {
+        "song_acc": {
+          "delta": -0.014018691588785047,
+          "artist_ci95": [
+            -0.0882393565160871,
+            0.053193421255988846
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": -0.018833813161724118,
+          "artist_ci95": [
+            -0.09173057785536382,
+            0.012172031483826382
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 34,
+          "only_ref_correct": 40,
+          "exact_p": 0.5613807442989817
+        }
+      },
+      "vs_pure_lr_base": {
+        "song_acc": {
+          "delta": 0.0,
+          "artist_ci95": [
+            0.0,
+            0.0
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.0,
+          "artist_ci95": [
+            0.0,
+            0.0
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 0,
+          "only_ref_correct": 0,
+          "exact_p": 1.0
+        }
+      }
+    },
+    "pure_lr_yj_bal": {
+      "song_acc": 0.5537383177570093,
+      "song_bacc": 0.5461910420011875,
+      "song_macro_f1": 0.5481163948651486,
+      "merged_acc": 0.6752336448598131,
+      "merged_bacc": 0.6317927731990232,
+      "seen_artists_song_acc": 0.7088607594936709,
+      "unseen_artists_song_acc": 0.46296296296296297,
+      "vs_c6_train_only": {
+        "song_acc": {
+          "delta": 0.011682242990654205,
+          "artist_ci95": [
+            -0.03902597918487328,
+            0.0520512946898002
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.01099499577667386,
+          "artist_ci95": [
+            -0.0170147947799917,
+            0.04303682544011103
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 31,
+          "only_ref_correct": 26,
+          "exact_p": 0.5966417603730826
+        }
+      },
+      "vs_pure_lr_base": {
+        "song_acc": {
+          "delta": 0.02570093457943925,
+          "artist_ci95": [
+            -0.02881913655508756,
+            0.07712413252865823
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.029828808938397983,
+          "artist_ci95": [
+            -0.0001832127507299929,
+            0.09842347273114639
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 31,
+          "only_ref_correct": 20,
+          "exact_p": 0.16077960181198847
+        }
+      }
+    },
+    "pure_xgb_bal": {
+      "song_acc": 0.544392523364486,
+      "song_bacc": 0.5364109349554556,
+      "song_macro_f1": 0.5371976475283973,
+      "merged_acc": 0.6752336448598131,
+      "merged_bacc": 0.6317927731990232,
+      "seen_artists_song_acc": 0.7025316455696202,
+      "unseen_artists_song_acc": 0.45185185185185184,
+      "vs_c6_train_only": {
+        "song_acc": {
+          "delta": 0.002336448598130841,
+          "artist_ci95": [
+            -0.05585665639292105,
+            0.04938344226579519
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.0012148887309418113,
+          "artist_ci95": [
+            -0.07765914186426205,
+            0.02808306392664223
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 31,
+          "only_ref_correct": 30,
+          "exact_p": 1.0
+        }
+      },
+      "vs_pure_lr_base": {
+        "song_acc": {
+          "delta": 0.016355140186915886,
+          "artist_ci95": [
+            -0.030092786138981788,
+            0.05785190401530652
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.02004870189266593,
+          "artist_ci95": [
+            -0.020870845957060194,
+            0.045611020890990485
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 35,
+          "only_ref_correct": 28,
+          "exact_p": 0.44996253629022254
+        }
+      }
+    },
+    "pure_blend_bal": {
+      "song_acc": 0.5537383177570093,
+      "song_bacc": 0.5455772027154733,
+      "song_macro_f1": 0.5495952502881595,
+      "merged_acc": 0.6752336448598131,
+      "merged_bacc": 0.6317927731990232,
+      "seen_artists_song_acc": 0.7088607594936709,
+      "unseen_artists_song_acc": 0.46296296296296297,
+      "vs_c6_train_only": {
+        "song_acc": {
+          "delta": 0.011682242990654205,
+          "artist_ci95": [
+            -0.03546279295820283,
+            0.05210976914844824
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.010381156490959572,
+          "artist_ci95": [
+            -0.03732163985594666,
+            0.033373590333949356
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 27,
+          "only_ref_correct": 22,
+          "exact_p": 0.5681724128491652
+        }
+      },
+      "vs_pure_lr_base": {
+        "song_acc": {
+          "delta": 0.02570093457943925,
+          "artist_ci95": [
+            -0.027432134766059678,
+            0.07142857142857142
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.029214969652683692,
+          "artist_ci95": [
+            -0.0007215878254564416,
+            0.07767487183631454
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 31,
+          "only_ref_correct": 20,
+          "exact_p": 0.16077960181198847
+        }
+      }
+    }
+  },
+  "part_b_original_test_fit_train_valid_pure": {
+    "pure_lr_base": {
+      "song_acc": 0.544392523364486,
+      "song_bacc": 0.52949241944319,
+      "song_macro_f1": 0.5320050678295718,
+      "merged_acc": 0.6355140186915887,
+      "merged_bacc": 0.6210970886752136,
+      "seen_artists_song_acc": 0.7025316455696202,
+      "unseen_artists_song_acc": 0.45185185185185184,
+      "vs_c6_train_only": {
+        "song_acc": {
+          "delta": 0.002336448598130841,
+          "artist_ci95": [
+            -0.08099898964384945,
+            0.08046026216343882
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": -0.005703626781323698,
+          "artist_ci95": [
+            -0.08000819096188527,
+            0.039356678582783626
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 38,
+          "only_ref_correct": 37,
+          "exact_p": 1.0
+        }
+      },
+      "vs_pure_lr_base": {
+        "song_acc": {
+          "delta": 0.0,
+          "artist_ci95": [
+            0.0,
+            0.0
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.0,
+          "artist_ci95": [
+            0.0,
+            0.0
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 0,
+          "only_ref_correct": 0,
+          "exact_p": 1.0
+        }
+      }
+    },
+    "pure_lr_yj_bal": {
+      "song_acc": 0.5630841121495327,
+      "song_bacc": 0.5562448123128774,
+      "song_macro_f1": 0.5608268144538309,
+      "merged_acc": 0.677570093457944,
+      "merged_bacc": 0.6337458981990232,
+      "seen_artists_song_acc": 0.7278481012658228,
+      "unseen_artists_song_acc": 0.4666666666666667,
+      "vs_c6_train_only": {
+        "song_acc": {
+          "delta": 0.02102803738317757,
+          "artist_ci95": [
+            -0.033707865168539325,
+            0.06947960364530593
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.021048766088363688,
+          "artist_ci95": [
+            -0.009620174346201743,
+            0.058357124431049595
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 34,
+          "only_ref_correct": 25,
+          "exact_p": 0.2975952082844287
+        }
+      },
+      "vs_pure_lr_base": {
+        "song_acc": {
+          "delta": 0.018691588785046728,
+          "artist_ci95": [
+            -0.05063291139240506,
+            0.07713518299881936
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.02675239286968739,
+          "artist_ci95": [
+            -0.006478265777113865,
+            0.09349282663203004
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 28,
+          "only_ref_correct": 20,
+          "exact_p": 0.31232680747326935
+        }
+      }
+    },
+    "pure_xgb_bal": {
+      "song_acc": 0.5607476635514018,
+      "song_bacc": 0.549887432416328,
+      "song_macro_f1": 0.5528696492789025,
+      "merged_acc": 0.677570093457944,
+      "merged_bacc": 0.6337158501221001,
+      "seen_artists_song_acc": 0.7151898734177216,
+      "unseen_artists_song_acc": 0.4703703703703704,
+      "vs_c6_train_only": {
+        "song_acc": {
+          "delta": 0.018691588785046728,
+          "artist_ci95": [
+            -0.03137325944870702,
+            0.06188940832540527
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.014691386191814274,
+          "artist_ci95": [
+            -0.058918538731028106,
+            0.04794860719103076
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 32,
+          "only_ref_correct": 24,
+          "exact_p": 0.34968195298368476
+        }
+      },
+      "vs_pure_lr_base": {
+        "song_acc": {
+          "delta": 0.016355140186915886,
+          "artist_ci95": [
+            -0.03881649172745063,
+            0.0687977239623946
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.02039501297313797,
+          "artist_ci95": [
+            -0.034376336691556576,
+            0.07085962047025553
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 38,
+          "only_ref_correct": 31,
+          "exact_p": 0.47036853185814453
+        }
+      }
+    },
+    "pure_blend_bal": {
+      "song_acc": 0.5607476635514018,
+      "song_bacc": 0.5486680580644622,
+      "song_macro_f1": 0.5532763164817851,
+      "merged_acc": 0.6752336448598131,
+      "merged_bacc": 0.6317927731990232,
+      "seen_artists_song_acc": 0.7278481012658228,
+      "unseen_artists_song_acc": 0.46296296296296297,
+      "vs_c6_train_only": {
+        "song_acc": {
+          "delta": 0.018691588785046728,
+          "artist_ci95": [
+            -0.03414738378153012,
+            0.06310958598370714
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.013472011839948483,
+          "artist_ci95": [
+            -0.030739308109623435,
+            0.04611923810846541
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 30,
+          "only_ref_correct": 22,
+          "exact_p": 0.3317497633694906
+        }
+      },
+      "vs_pure_lr_base": {
+        "song_acc": {
+          "delta": 0.016355140186915886,
+          "artist_ci95": [
+            -0.04511448047830419,
+            0.06516426936907484
+          ],
+          "significant_artist_ci95": false
+        },
+        "song_bacc": {
+          "delta": 0.01917563862127218,
+          "artist_ci95": [
+            -0.01640423140387699,
+            0.0718054105789756
+          ],
+          "significant_artist_ci95": false,
+          "valid_8class_replicates": 10000
+        },
+        "mcnemar_song_level_optimistic": {
+          "only_new_correct": 26,
+          "only_ref_correct": 19,
+          "exact_p": 0.3712980344710104
+        }
+      }
+    }
+  },
+  "part_c_external_tagtraum_pure": {
+    "songs": 2296,
+    "artists": 1201,
+    "scores": {
+      "pure_lr_base": {
+        "song_bacc": 0.4120554068271479,
+        "song_acc": 0.39677700348432055,
+        "song_macro_f1": 0.257185609446491,
+        "recall": {
+          "classic pop and rock": 0.5117056856187291,
+          "dance and electronica": 0.3275862068965517,
+          "folk": 0.7,
+          "jazz and blues": 0.075,
+          "metal": 0.6407766990291263,
+          "pop": 0.19137466307277629,
+          "punk": 0.42857142857142855,
+          "soul and reggae": 0.42142857142857143
+        }
+      },
+      "pure_lr_yj_bal": {
+        "song_bacc": 0.4521066527421185,
+        "song_acc": 0.39764808362369336,
+        "song_macro_f1": 0.2684827386590909,
+        "recall": {
+          "classic pop and rock": 0.44732441471571904,
+          "dance and electronica": 0.5689655172413793,
+          "folk": 0.6,
+          "jazz and blues": 0.175,
+          "metal": 0.6699029126213593,
+          "pop": 0.2628032345013477,
+          "punk": 0.42857142857142855,
+          "soul and reggae": 0.4642857142857143
+        }
+      },
+      "pure_xgb_bal": {
+        "song_bacc": 0.4499061835821459,
+        "song_acc": 0.41986062717770034,
+        "song_macro_f1": 0.2869123707733777,
+        "recall": {
+          "classic pop and rock": 0.4882943143812709,
+          "dance and electronica": 0.5689655172413793,
+          "folk": 0.6,
+          "jazz and blues": 0.1,
+          "metal": 0.6407766990291263,
+          "pop": 0.26549865229110514,
+          "punk": 0.42857142857142855,
+          "soul and reggae": 0.5071428571428571
+        }
+      },
+      "pure_blend_bal": {
+        "song_bacc": 0.4803165805467163,
+        "song_acc": 0.42334494773519166,
+        "song_macro_f1": 0.2889546395163066,
+        "recall": {
+          "classic pop and rock": 0.4816053511705686,
+          "dance and electronica": 0.5344827586206896,
+          "folk": 0.8,
+          "jazz and blues": 0.125,
+          "metal": 0.6796116504854369,
+          "pop": 0.27897574123989216,
+          "punk": 0.42857142857142855,
+          "soul and reggae": 0.5142857142857142
+        }
+      }
+    },
+    "vs_pure_lr_base": {
+      "pure_lr_yj_bal": {
+        "status": "inconclusive",
+        "song_bacc": {
+          "delta": 0.040051245914970605,
+          "ci95": [
+            -0.010005663567941504,
+            0.08967097542184485
+          ],
+          "ci_bonf": [
+            -0.029983912583444638,
+            0.10987769790330844
+          ]
+        },
+        "song_acc": {
+          "delta": 0.0008710801393728223,
+          "ci95": [
+            -0.01653354388054397,
+            0.01810383877302073
+          ],
+          "ci_bonf": [
+            -0.022578666152244912,
+            0.024741991290475256
+          ]
+        }
+      },
+      "pure_xgb_bal": {
+        "status": "inconclusive",
+        "song_bacc": {
+          "delta": 0.037850776754998,
+          "ci95": [
+            -0.04393919674563794,
+            0.12060900946148372
+          ],
+          "ci_bonf": [
+            -0.08303464604575722,
+            0.1613756073203882
+          ]
+        },
+        "song_acc": {
+          "delta": 0.023083623693379792,
+          "ci95": [
+            0.0047374612054557706,
+            0.04220530790124681
+          ],
+          "ci_bonf": [
+            -0.0022115392539847367,
+            0.04905285627905151
+          ]
+        }
+      },
+      "pure_blend_bal": {
+        "status": "inconclusive",
+        "song_bacc": {
+          "delta": 0.06826117371956834,
+          "ci95": [
+            0.005313475666016659,
+            0.13301609524045327
+          ],
+          "ci_bonf": [
+            -0.021088038774596213,
+            0.1666604598293075
+          ]
+        },
+        "song_acc": {
+          "delta": 0.02656794425087108,
+          "ci95": [
+            0.0101406025748131,
+            0.043700863569461915
+          ],
+          "ci_bonf": [
+            0.003993953368200632,
+            0.048480217351766275
+          ]
+        }
+      }
+    }
+  }
+}

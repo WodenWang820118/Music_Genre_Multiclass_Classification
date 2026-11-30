@@ -50,6 +50,7 @@ Each round was pre-registered before it ran. The pre-registrations are in [docs/
 | 28 | `round28.py` | `preregistration_round28.md` | Non-linear model comparison (`xgb_fusion`, `mlp_fusion`, equal blend) vs `linear_repr` on pooled 543-group split | CPU (XGB) + GPU (MLP) |
 | 29 | `round29.py` | `preregistration_round29.md` | Closing nested artist-stratified `C` tuning (`linear_bal_tuned`), genre-balanced XGBoost, and 50/50 linear+XGB blend (`blend_lin_xgb_bal`) | CPU, original splits + frozen Round 22 cache |
 | 30 | `round30.py` | `preregistration_round30.md` | Strictly `train+valid`-only (522 groups, zero `test`) 5×5 CV plus original `data/test` paired artist-level check vs C6 | CPU, original splits + `outputs/round6b_results.json` |
+| 31 | `round31.py` | `preregistration_round31.md` | 100% pure original-column ablation (zero artist grouping in training or inference) across 522-group CV, original `data/test`, and external Tagtraum | CPU, original splits + frozen Round 22 cache |
 | figures | `make_figures.py` | — | Generate four publication-ready summary figures in `outputs/figures/` from archived JSON outputs | CPU, matplotlib |
 
 Notes

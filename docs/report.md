@@ -138,6 +138,7 @@ test 已經**不是**「完全沒看過」的資料。下表列出至今所有�
 | 48 | 第 28 輪 | 在合併 543 群歌手層級分層 5×5 CV 與 `repr_bundle` 特徵上對照非線性模型（`xgb_fusion`、`mlp_fusion`）與三模型等權融合（`outputs/round28_results.json`）。 |
 | 49 | 第 29 輪 | 收尾實驗：在合併 543 群上執行內層 3 折歌手分層巢狀 `C` 調整（`linear_bal_tuned`）、平衡權重梯度提升樹（`xgb_genre_bal`）與線性＋XGB 50/50 融合（`blend_lin_xgb_bal`），並於第 22 輪凍結外部集做描述性遷移確認（`outputs/round29_results.json`）。 |
 | 50 | 第 30 輪 | 排除 `test` 之純 `train+valid`（522 群）5×5 歌手分層 CV，以及僅用 `train`（492 群）／`train+valid`（522 群）訓練後對原 `data/test`（428 首／30 群）與 C6 的配對歌手層級檢定（`outputs/round30_results.json`）。 |
+| 51 | 第 31 輪 | 100% 純原欄位消融（訓練與推理皆完全不使用外部歌手分組）：在 522 群 `train+valid` 5×5 CV、原 `data/test`（428 首／30 群）與外部 Tagtraum（2,296 首／1,201 群）全面驗證（`outputs/round31_results.json`）。 |
 
 ---
 
@@ -1396,6 +1397,23 @@ Duration 的逐首點估計仍是三個單欄中最高，較 W4 多 0.65 個百�
   - 僅用 `train` 492 群：`repr_bundle` 達 `58.41%`（vs C6 +4.21 pt，逐首 McNemar `p=0.044`，**歌手層級 95% CI `[−3.72%, +11.42%]`**）；`blend_lin_xgb_bal` 達 `57.71%`（vs C6 +3.50 pt，`bacc 56.02%`，McNemar `p=0.058`，**歌手層級 95% CI `[−2.51%, +8.85%]`**）；`blend_c1_xgb_bal` 達 `57.71%`（McNemar `p=0.049`，**歌手層級 95% CI `[−2.23%, +8.56%]`**）。
   - 用 `train+valid` 522 群：`xgb_genre_bal` 達 **`58.64%`**（vs C6 `train` +4.44 pt、vs C6 `train+valid` +2.80 pt，McNemar `p=0.023`，**歌手層級 95% CI `[−2.91%, +11.04%]`**）；`blend_lin_xgb_bal` 達 **`57.71%`**（`bacc 56.07%`、`macro-F1 56.64%`，**歌手層級 95% CI `[−2.94%, +9.06%]`**）。
 - **核心結論**：不碰 `test` 訓練時，新模型在原 `test` 上的點估計確實高出 C6 約 3.5–4.4 個百分點（與 522 群 CV 顯著提升幅度完全一致），甚至在偏樂觀的逐首 McNemar 上達 `p < 0.05`；**但在嚴格且正確的 30 位歌手層級配對 95% CI 下，所有模型的區間仍涵蓋 0**。原 `data/test` 僅 30 位歌手在統計檢定力上無法證實 3–5 個百分點的進步；真正具統計顯著性的證據來自 522／543 群歌手分層 CV 與 1,201 位外部未見歌手。
+
+## 9ae. 第 31 輪：100% 純原欄位消融（訓練與推理皆零外部歌手分組）
+
+預先登記見 [第 31 輪](preregistration_round31.md)。程式為 `scripts/round31.py`（純 CPU，合成自測驗證訓練資料框完全不含 `group` 欄），結果在 [round31_results.json](../outputs/round31_results.json)。本輪嚴格遵守原題「100% 零外部資料」條件，不使用任何外部歌手權重、`artist_idf` 或歌手內折，僅靠原 CSV 欄位（移除 `title`、納入 `duration`、折內 `yeo_johnson`、純歌曲層級 `class_weight='balanced'`、`C=1.0` 與標準 3 折 `StratifiedKFold` 歌詞 OOF 之 XGBoost 融合）在三套基準全面檢驗：
+
+- **Part A（零 `test` 之 `train+valid` 522 群 5×5 歌手分層 CV）**：
+  - `pure_lr_base`（原欄位無平衡無常態化）：`song_bacc 51.13%`、`song_acc 57.56%`、`macro-F1 52.14%`。
+  - `pure_lr_yj_bal`：`song_bacc 54.82%`（+3.70 pt，Bonferroni `[+2.43, +4.87]`）、`song_acc 58.02%`、`macro-F1 54.39%`。
+  - `pure_xgb_bal`：`song_bacc 55.06%`（+3.93 pt）、`song_acc 59.47%`（+1.90 pt，Bonferroni `[+0.51, +3.34]`）、`macro-F1 55.40%`。
+  - **`pure_blend_bal`（100% 零外部資料）**：**`song_bacc 56.05%`**（**+4.92 pt**，Bonferroni `[+3.64, +6.29]`）、**`song_acc 60.24%`**（**+2.68 pt**，Bonferroni `[+1.35, +4.03]`）、**`macro-F1 56.25%`**（+4.10 pt）、`merged_bacc 66.02%`——**全數指標反超第 30 輪使用外部歌手分組的 `blend_lin_xgb_bal`（55.13% / 60.09% / 55.56% / 63.84%）！**
+- **Part C（外部 Tagtraum 2,296 首／1,201 未見歌手，僅用原 `train` 100% 純原欄位擬合）**：
+  - `pure_lr_base`：`bacc 41.21%`、`acc 39.68%`、`macro-F1 25.72%`。
+  - **`pure_blend_bal`**：**`song_bacc 48.03%`**（**+6.83 pt**，95% CI `[+0.53, +13.30]`，創全研究外部 `bacc` 新高）、**`song_acc 42.33%`**（**+2.66 pt**，Bonferroni `[+0.40, +4.85]`；較第 22 輪 `W4+dur` +4.83 pt）、`macro-F1 28.90%`。
+- **Part B（原 `data/test` 428 首／30 群，100% 純原欄位訓練）**：
+  - 僅 `train` 擬合：`pure_lr_base` `52.80%` → `pure_lr_yj_bal` 與 `pure_blend_bal` 均升至 **`55.37%`**（`bacc 54.56%–54.62%`，較 `pure_lr_base` +2.57 pt acc / +2.92 pt bacc；較 C6 54.21% +1.17 pt，歌手 CI `[−3.55%, +5.21%]`）。
+  - `train+valid` 擬合：`pure_lr_base` `54.44%` → **`pure_lr_yj_bal` `56.31%`**（`bacc 55.62%`、`macro-F1 56.08%`）、**`pure_blend_bal` `56.07%`**（`bacc 54.87%`，高於 C6 重訓的 55.84%；較 C6 `train` +1.87 pt，歌手 CI `[−3.41%, +6.31%]`）。
+- **核心機制結論**：當模型已明確做曲風類別平衡（`class_weight='balanced'`）後，額外套用外部歌手等權（`1/n_g`）會把單曲歌手權重放大最高達 135 倍、嚴重壓縮各類有效樣本數；**完全不用任何外部歌手資料的 `pure_blend_bal`（移除 `title` + `duration` + `yeo_johnson` + `class_weight='balanced'` + `C=1.0` + 線性/XGB 融合）才是全研究在「純原題條件」下未見歌手泛化最強的最終方案**，在 522 群乾淨 CV（56.05% bacc / 60.24% acc）與 1,201 位外部未見歌手（48.03% bacc / 42.33% acc）均達顯著提升，並在原 `test` 上穩定領先原始基準（52% → 56.1%–56.3%，受限於 30 群檢定力不宣稱單獨顯著）。
 
 ## 10. 限制與未來方向
 
