@@ -140,6 +140,7 @@ test 已經**不是**「完全沒看過」的資料。下表列出至今所有�
 | 50 | 第 30 輪 | 排除 `test` 之純 `train+valid`（522 群）5×5 歌手分層 CV，以及僅用 `train`（492 群）／`train+valid`（522 群）訓練後對原 `data/test`（428 首／30 群）與 C6 的配對歌手層級檢定（`outputs/round30_results.json`）。 |
 | 51 | 第 31 輪 | 100% 純原欄位消融（訓練與推理皆完全不使用外部歌手分組）：在 522 群 `train+valid` 5×5 CV、原 `data/test`（428 首／30 群）與外部 Tagtraum（2,296 首／1,201 群）全面驗證（`outputs/round31_results.json`）。 |
 | 52 | 第 32 輪 | 100% 純原欄位 GPU 表格模型（RTX 4060：`TabPFN v2` + `TabM`，輸入 157 維折內純密集特徵）正面對決第 31 輪冠軍 `pure_blend_bal`，於 522 群 `train+valid` 5×5 CV、外部 Tagtraum（1,201 未見歌手）與原 `data/test` 全面驗證（`outputs/round32_results.json`）。 |
+| 53 | 第 33 輪 | 正式最終收尾輪：在 100% 純原欄位 522 群 CV、外部 Tagtraum 與原 `data/test` 上檢驗四家族融合校準（階段 A）與 `TabPFN v2 (n_estimators=4)` 精煉（階段 B），並更新全系列 4 張視覺化總結圖表（`outputs/round33_results.json`）。 |
 
 ---
 
@@ -1440,6 +1441,26 @@ Duration 的逐首點估計仍是三個單欄中最高，較 W4 多 0.65 個百�
   - `train+valid` 擬合：`pure_blend_bal` `56.07%`（`bacc 54.87%`）、**`blend_all4_gpu` `55.84%`**（`bacc 54.57%`，僅差 1 首歌；vs C6 `train` +1.64 pt，歌手 CI `[−3.54%, +5.97%]`）、`blend_lr_xgb_tabpfn` `55.61%`（`bacc 54.13%`）。
   - 僅 `train` 擬合：`pure_blend_bal` `55.37%`、`blend_lr_xgb_tabpfn` `55.14%`、`blend_all4_gpu` `53.97%`（單獨 `pure_tabpfn_bal` 在 test 的「未見歌手子集」達最高 `48.15%`，但因 30 位歌手變異大，單一 test 無法解析 ~1 pt 差異）。
 - **結論**：**驗證了使用者假設——在正確的純原欄位前處理（去 `title` + `duration` + `Yeo-Johnson` + 類別平衡 + 兩階段 157 維密集特徵）與乾淨的 522 歌手驗證框架下，導入現代 GPU 表格模型（`TabPFN v2` + `TabM`）與線性/GBDT 組成四家族集成 `blend_all4_gpu`，能在未見歌手上帶來額外且達 Bonferroni 統計顯著的 ~+1 pt 真實提升（`57.02% bacc / 60.73% acc / 57.12% macro-F1`），且在 1,201 位外部未見歌手上同步拉高 `acc`（`43.38%`）與 `macro-F1`（`29.80%`）。**
+
+## 9ag. 第 33 輪（正式最終收尾）：融合校準、`TabPFN v2 (n_estimators=4)` 精煉與圖表結案
+
+預先登記見 [第 33 輪](preregistration_round33.md)。程式為 `scripts/round33.py`（RTX 4060 GPU，階段 A 19.6 分鐘、階段 B 45.8 分鐘，基準 `blend_all4_gpu` 與第 32 輪誤差 `0.000000`），結果在 [round33_results.json](../outputs/round33_results.json)。本輪不做高變異的樹／MLP 網格搜尋，嚴守 100% 純原欄位與零 `test` 選模紀律，檢驗三組階段 A 融合聚合／零洩漏折內溫度權重校準（重用第 32 輪快取）與三組階段 B `TabPFN v2 (n_estimators=4)` 精煉候選（共 6 候選 × 2 指標 = 12 次 Bonferroni 檢定，99.58% 個別信賴區間）：
+
+| 模型（100% 純原欄位，522 群 5×5 CV） | `song_bacc` | Δ bacc（Bonferroni 99.58% CI） | `song_acc` | `macro-F1` | `merged_bacc` | Repeat 勝率 | 門檻 |
+|---|---:|---|---:|---:|---:|---:|---|
+| `blend_all4_gpu`（第 32 輪冠軍，基準） | 57.02% | — | 60.73% | 57.12% | 67.53% | — | **保留為正式冠軍** |
+| `blend_all4_prob_avg`（機率算術平均） | 57.01% | −0.01 pt `[−0.23, +0.16]` | 60.61% | 57.02% | 68.39% | 3/0 | 未過 |
+| `blend_all4_zscore_lp`（逐首 z-score 正規化） | 57.02% | −0.00 pt `[−0.26, +0.24]` | 60.86% | 57.17% | 67.47% | 2/4 | 未過 |
+| `blend_all4_temp_simplex`（折內 15% 溫度＋權重） | 56.84% | −0.18 pt `[−0.45, +0.05]` | 60.59% | 56.95% | 67.40% | 1/0 | 未過 |
+| `pure_tabpfn_e4_bal`（TabPFN v2 e4 單模） | **57.91%** | +0.88 pt `[−0.81, +2.26]` | 59.02% | 56.60% | **70.54%** | 5/0 | 未過（acc −1.72 pt） |
+| `blend_lr_xgb_tabpfn_e4`（3 家族 e4） | 57.32% | +0.30 pt `[−0.22, +0.76]` | 60.83% | **57.31%** | 68.85% | 4/4 | 未過 |
+| `blend_all4_gpu_e4`（4 家族 e4） | 57.21% | +0.18 pt `[−0.14, +0.47]` | **60.88%** | 57.27% | 67.91% | 4/5 | 未過 |
+
+- **階段 A 機制結論（為何學習融合權重反而略降）**：折內 15% 隨機切分仍含已知歌手，高容量的 `TabM` 對已知歌手擬合較緊，導致內折最佳化一致把權重從 `LR`（0.205）移往 `TabM`（0.310）且壓低 `TabM` 溫度（`T=0.807`），施加於外層未見歌手時反降 `−0.18 pt`。**在純原欄位設定下，零自由度的等權 log-prob 融合（`0.25×4`）已近乎最優。**
+- **階段 B 機制結論（`TabPFN v2` `n_estimators=4` 顯示已觸及邊際遞減平台）**：
+  - 單模 `pure_tabpfn_e4_bal` 較 `e1` 大幅躍升 `+2.43 pt bacc`（`55.48% → 57.91%`）與 `+1.68 pt acc`（`57.34% → 59.02%`），同歌手合併 `merged_bacc` 更高達 **70.54%**。
+  - 融入集成後，`blend_lr_xgb_tabpfn_e4` 與 `blend_all4_gpu_e4` 在 **522 群 CV**（`57.32% bacc / 60.83% acc / 57.31% F1`；`57.21% bacc / 60.88% acc`）、**外部 Tagtraum 1,201 未見歌手**（`blend_lr_xgb_tabpfn_e4` 創全研究最高外部 **`bacc 49.19%`** / `acc 43.29%`；`blend_all4_gpu_e4` 達 `bacc 48.72%` / **`acc 43.42%`** / **`macro-F1 29.99%`**）以及 **原 `data/test`**（`train+valid` 擬合 `blend_lr_xgb_tabpfn_e4` 達 `56.07%` / `bacc 54.97%`、`blend_all4_gpu_e4` 達 `55.84%`）皆呈現小幅正向推進（`+0.15 ~ +0.30 pt`），但均未跨越嚴格 Bonferroni 99.58% 門檻。
+- **正式結案判定**：依預先登記規則，正式獲選模型維持為第 32 輪通過嚴格檢定的 **`blend_all4_gpu`**（若實務追求極致點估計且算力充裕，`blend_lr_xgb_tabpfn_e4` 與 `blend_all4_gpu_e4` 屬同階梯的邊際精煉版，差距僅 `~0.2–0.3 pt`）。第 33 輪同時更新了 `scripts/make_figures.py` 與 `outputs/figures/fig1`–`fig4`（納入第 30–33 輪完整曲線、配對 CI、逐類召回與外部 Tagtraum 遷移），**本資料集之建模研究至此正式結案**。
 
 ## 10. 限制與未來方向
 

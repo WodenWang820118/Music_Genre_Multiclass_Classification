@@ -52,7 +52,8 @@ Each round was pre-registered before it ran. The pre-registrations are in [docs/
 | 30 | `round30.py` | `preregistration_round30.md` | Strictly `train+valid`-only (522 groups, zero `test`) 5×5 CV plus original `data/test` paired artist-level check vs C6 | CPU, original splits + `outputs/round6b_results.json` |
 | 31 | `round31.py` | `preregistration_round31.md` | 100% pure original-column ablation (zero artist grouping in training or inference) across 522-group CV, original `data/test`, and external Tagtraum | CPU, original splits + frozen Round 22 cache |
 | 32 | `round32.py` | `preregistration_round32.md` | 100% pure original-column GPU tabular models (`TabPFN v2` + `TabM`) on 157-dim dense features vs Round 31 `pure_blend_bal`; selects 4-family `blend_all4_gpu` | GPU (RTX 4060, ~31 min) + CPU, original splits + frozen Round 22 cache |
-| figures | `make_figures.py` | — | Generate four publication-ready summary figures in `outputs/figures/` from archived JSON outputs | CPU, matplotlib |
+| 33 | `round33.py` | `preregistration_round33.md` | Final closing round: Stage A blend calibration (`prob_avg`, `zscore_lp`, leak-free inner-15% `temp_simplex`) and Stage B `TabPFN v2 (n_estimators=4)` refinement; retains `blend_all4_gpu` | GPU (RTX 4060, ~65 min total) + Round 32 cache |
+| figures | `make_figures.py` | — | Generate four publication-ready summary figures in `outputs/figures/` covering Rounds 1–33 from archived JSON outputs | CPU, matplotlib |
 
 Notes
 
