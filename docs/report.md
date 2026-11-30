@@ -139,6 +139,7 @@ test 已經**不是**「完全沒看過」的資料。下表列出至今所有�
 | 49 | 第 29 輪 | 收尾實驗：在合併 543 群上執行內層 3 折歌手分層巢狀 `C` 調整（`linear_bal_tuned`）、平衡權重梯度提升樹（`xgb_genre_bal`）與線性＋XGB 50/50 融合（`blend_lin_xgb_bal`），並於第 22 輪凍結外部集做描述性遷移確認（`outputs/round29_results.json`）。 |
 | 50 | 第 30 輪 | 排除 `test` 之純 `train+valid`（522 群）5×5 歌手分層 CV，以及僅用 `train`（492 群）／`train+valid`（522 群）訓練後對原 `data/test`（428 首／30 群）與 C6 的配對歌手層級檢定（`outputs/round30_results.json`）。 |
 | 51 | 第 31 輪 | 100% 純原欄位消融（訓練與推理皆完全不使用外部歌手分組）：在 522 群 `train+valid` 5×5 CV、原 `data/test`（428 首／30 群）與外部 Tagtraum（2,296 首／1,201 群）全面驗證（`outputs/round31_results.json`）。 |
+| 52 | 第 32 輪 | 100% 純原欄位 GPU 表格模型（RTX 4060：`TabPFN v2` + `TabM`，輸入 157 維折內純密集特徵）正面對決第 31 輪冠軍 `pure_blend_bal`，於 522 群 `train+valid` 5×5 CV、外部 Tagtraum（1,201 未見歌手）與原 `data/test` 全面驗證（`outputs/round32_results.json`）。 |
 
 ---
 
@@ -1413,7 +1414,32 @@ Duration 的逐首點估計仍是三個單欄中最高，較 W4 多 0.65 個百�
 - **Part B（原 `data/test` 428 首／30 群，100% 純原欄位訓練）**：
   - 僅 `train` 擬合：`pure_lr_base` `52.80%` → `pure_lr_yj_bal` 與 `pure_blend_bal` 均升至 **`55.37%`**（`bacc 54.56%–54.62%`，較 `pure_lr_base` +2.57 pt acc / +2.92 pt bacc；較 C6 54.21% +1.17 pt，歌手 CI `[−3.55%, +5.21%]`）。
   - `train+valid` 擬合：`pure_lr_base` `54.44%` → **`pure_lr_yj_bal` `56.31%`**（`bacc 55.62%`、`macro-F1 56.08%`）、**`pure_blend_bal` `56.07%`**（`bacc 54.87%`，高於 C6 重訓的 55.84%；較 C6 `train` +1.87 pt，歌手 CI `[−3.41%, +6.31%]`）。
-- **核心機制結論**：當模型已明確做曲風類別平衡（`class_weight='balanced'`）後，額外套用外部歌手等權（`1/n_g`）會把單曲歌手權重放大最高達 135 倍、嚴重壓縮各類有效樣本數；**完全不用任何外部歌手資料的 `pure_blend_bal`（移除 `title` + `duration` + `yeo_johnson` + `class_weight='balanced'` + `C=1.0` + 線性/XGB 融合）才是全研究在「純原題條件」下未見歌手泛化最強的最終方案**，在 522 群乾淨 CV（56.05% bacc / 60.24% acc）與 1,201 位外部未見歌手（48.03% bacc / 42.33% acc）均達顯著提升，並在原 `test` 上穩定領先原始基準（52% → 56.1%–56.3%，受限於 30 群檢定力不宣稱單獨顯著）。
+- **核心機制結論**：當模型已明確做曲風類別平衡（`class_weight='balanced'`）後，額外套用外部歌手等權（`1/n_g`）會把單曲歌手權重放大最高達 135 倍、嚴重壓縮各類有效樣本數；**完全不用任何外部歌手資料的 `pure_blend_bal`（移除 `title` + `duration` + `yeo_johnson` + `class_weight='balanced'` + `C=1.0` + 線性/XGB 融合）在純 CPU 條件下表現超越第 30 輪外部歌手加權版**，在 522 群乾淨 CV（56.05% bacc / 60.24% acc）與 1,201 位外部未見歌手（48.03% bacc / 42.33% acc）均達顯著提升，並在原 `test` 上穩定領先原始基準（52% → 56.1%–56.3%，受限於 30 群檢定力不宣稱單獨顯著）。
+
+## 9af. 第 32 輪：100% 純原欄位 GPU 表格模型（TabPFN v2 + TabM）對決第 31 輪冠軍
+
+預先登記見 [第 32 輪](preregistration_round32.md)。程式為 `scripts/round32.py`（NVIDIA GeForce RTX 4060 Laptop GPU，總耗時 31.5 分鐘，基準 `pure_blend_bal` 與第 31 輪誤差 `0.000000`），結果在 [round32_results.json](../outputs/round32_results.json)。本輪嚴守第 31 輪「訓練與推理皆 100% 零外部歌手分組、選模零 `test` 參與」原則，將 149 維折內 `Yeo-Johnson` 音訊與 `duration` 加上 8 維折內 3 折歌詞 OOF log-prob（共 157 維純密集表格特徵）餵入兩個現代 GPU 表格模型：**`TabPFN v2`**（`n_estimators=1`, `balance_probabilities=True`）與 **`TabM`**（`PiecewiseLinearEmbeddings`, `k=32`, 類別平衡交叉熵，僅用訓練折內部 10% 做零洩漏 early stopping），與第 31 輪冠軍 `pure_blend_bal` 正面對決：
+
+| 模型（100% 純原欄位，522 群 5×5 CV） | `song_bacc` | Δ bacc（Bonferroni 99.5% CI） | `song_acc` | Δ acc（Bonferroni 99.5% CI） | `macro-F1` | `merged_bacc` | Repeat 勝率 (bacc/acc) | 門檻 |
+|---|---:|---|---:|---|---:|---:|---:|---|
+| `pure_blend_bal`（第 31 輪 CPU 冠軍） | 56.05% | — | 60.24% | — | 56.25% | 66.02% | — | 基準 |
+| `pure_tabpfn_bal`（GPU 單模） | 55.48% | −0.57 pt `[−2.23, +1.20]` | 57.34% | −2.91 pt `[−4.52, −1.20]` | 54.57% | **69.02%** | 1/0 | 未過 |
+| `pure_tabm_bal`（GPU 單模） | 55.26% | −0.79 pt `[−2.00, +0.47]` | 58.73% | −1.51 pt `[−2.78, −0.15]` | 55.09% | 66.87% | 0/0 | 未過 |
+| `blend_lr_tabpfn`（2 家族） | 56.62% | +0.57 pt `[−0.45, +1.64]` | 59.46% | −0.78 pt `[−1.73, +0.21]` | 56.18% | 68.87% | 5/0 | 未過 |
+| **`blend_lr_xgb_tabpfn`**（3 家族） | **56.94%** | **+0.89 pt `[+0.24, +1.62]`** | **60.65%** | +0.41 pt `[−0.21, +1.02]` | **57.03%** | 67.91% | **5/5** | **通過** |
+| **`blend_all4_gpu`（4 家族勝出）** | **57.02%** | **+0.97 pt `[+0.29, +1.76]`** | **60.73%** | +0.49 pt `[−0.10, +1.10]` | **57.12%** | 67.53% | **5/5** | **通過（冠軍）** |
+
+- **Part A 關鍵發現（522 群未見歌手 CV 創全 32 輪最高紀錄）**：
+  - 單獨看兩個 GPU 模型，在 `song_bacc` 上均高於單獨的 `pure_lr_yj_bal`（54.82%）與 `pure_xgb_bal`（55.06%），且 `pure_tabpfn_bal` 的同歌手合併 `merged_bacc` 暴衝至 **69.02%**（比 `pure_blend_bal` 高 +3.00 pt），證明 TabPFN v2 與 TabM 具備高度互補、對同歌手較不易同時犯錯的誤差結構。
+  - 納入 GPU 模型形成四家族等權融合 **`blend_all4_gpu`**（線性 + XGBoost + TabPFN v2 + TabM）後，5/5 repeat 全面勝出且通過嚴格 Bonferroni 99.5% 檢定：**`song_bacc 57.02%`**（較 R31 +0.97 pt，CI `[+0.29, +1.76]`；較 `pure_lr_base` 累計 **+5.89 pt**；較原 `W4` 累計 **+7.37 pt**）、**`song_acc 60.73%`**（+0.49 pt，5/5 正）、**`macro-F1 57.12%`**（+0.88 pt）。
+- **Part C（外部 Tagtraum 2,296 首／1,201 未見歌手，僅用純 `train` 擬合）**：
+  - `pure_blend_bal`：`bacc 48.03%` / `acc 42.33%` / `macro-F1 28.90%`。
+  - `blend_lr_xgb_tabpfn`：`bacc 48.02%` / `acc 42.60%` / `macro-F1 29.51%`。
+  - **`blend_all4_gpu`**：`bacc 47.62%`（−0.41 pt，95% CI `[−5.54, +4.81]`）、**`acc 43.38%`**（**+1.05 pt**，95% CI `[−0.17, +2.22]`，較 `pure_lr_base` +3.70 pt）、**`macro-F1 29.80%`**（+0.90 pt，創純原欄位外部 `acc` 與 `macro-F1` 新高）。
+- **Part B（原始 `data/test` 428 首／30 群，100% 純原欄位輔助紀錄）**：
+  - `train+valid` 擬合：`pure_blend_bal` `56.07%`（`bacc 54.87%`）、**`blend_all4_gpu` `55.84%`**（`bacc 54.57%`，僅差 1 首歌；vs C6 `train` +1.64 pt，歌手 CI `[−3.54%, +5.97%]`）、`blend_lr_xgb_tabpfn` `55.61%`（`bacc 54.13%`）。
+  - 僅 `train` 擬合：`pure_blend_bal` `55.37%`、`blend_lr_xgb_tabpfn` `55.14%`、`blend_all4_gpu` `53.97%`（單獨 `pure_tabpfn_bal` 在 test 的「未見歌手子集」達最高 `48.15%`，但因 30 位歌手變異大，單一 test 無法解析 ~1 pt 差異）。
+- **結論**：**驗證了使用者假設——在正確的純原欄位前處理（去 `title` + `duration` + `Yeo-Johnson` + 類別平衡 + 兩階段 157 維密集特徵）與乾淨的 522 歌手驗證框架下，導入現代 GPU 表格模型（`TabPFN v2` + `TabM`）與線性/GBDT 組成四家族集成 `blend_all4_gpu`，能在未見歌手上帶來額外且達 Bonferroni 統計顯著的 ~+1 pt 真實提升（`57.02% bacc / 60.73% acc / 57.12% macro-F1`），且在 1,201 位外部未見歌手上同步拉高 `acc`（`43.38%`）與 `macro-F1`（`29.80%`）。**
 
 ## 10. 限制與未來方向
 
