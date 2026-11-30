@@ -46,6 +46,7 @@ where later rounds find the fitted models of earlier rounds.
 | 23 | `round23_duration_results.json` | Paired song and balanced accuracy increments beyond W4 plus duration in the original CV and the Tagtraum reanalysis. |
 | 24 | `round24_results.json` | Pooled 543-group artist-stratified 5×5 CV results comparing pre-training artist and genre weighting schemes on `W4 + duration`. |
 | 25 | `round25_results.json` | Pooled 543-group artist-stratified 5×5 CV results comparing continuous feature distribution transforms on `W4 + duration`. |
+| 26 | `round26_results.json` | Pooled 543-group artist-stratified 5×5 CV results confirming near-exact additivity of artist IDF, Yeo-Johnson, and genre-balanced weighting (`repr_plus_genre_bal` passed). |
 
 The group files of rounds 8 and 9 hold anonymous integer codes only: no artist names and no Million Song
 Dataset identifiers.

@@ -45,6 +45,7 @@ Each round was pre-registered before it ran. The pre-registrations are in [docs/
 | 23 | `round23_duration.py` | `round23_duration_plan.md` | Rebuild original grouped CV predictions and compare metadata increments beyond duration in both cohorts | CPU, Round 20 report and frozen Round 22 predictions |
 | 24 | `round24.py` | `preregistration_round24.md` | Pooled 543-group artist-stratified 5×5 CV comparing four pre-training sample-weight distributions on `W4 + duration` | CPU, original three splits and `outputs/round9_groups.csv` |
 | 25 | `round25.py` | `preregistration_round25.md` | Pooled 543-group artist-stratified 5×5 CV comparing continuous feature distribution transforms (Yeo-Johnson, Quantile Normal, L2) on `W4 + duration` | CPU, original three splits and `outputs/round24_results.json` |
+| 26 | `round26.py` | `preregistration_round26.md` | Pooled 543-group artist-stratified 5×5 CV testing additivity of artist-level IDF, Yeo-Johnson transform, and genre-balanced artist-equal weighting | CPU, original three splits and Round 24/25 references |
 
 Notes
 

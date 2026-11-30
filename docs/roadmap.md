@@ -195,3 +195,8 @@
 
 - 沿用第 24 輪合併 543 群歌手分層 5×5 CV 與 `W4 + duration`，檢驗三種折內連續特徵分布轉換（`yeo_johnson`、`quantile_normal`、`quantile_normal_l2`）對高度右偏音訊與曲長的改善效果。
 - 結果：`yeo_johnson` 在 5/5 repeat 同步提升 `song_bacc`（52.17% → 52.62%，+0.45 pt，95% CI +0.09 至 +0.83，Bonferroni CI −0.04 至 +0.97）、`song_acc`（57.46% → 57.89%，+0.43 pt）與 `macro-F1`（+0.38 pt）；`quantile_normal` 同向略弱（+0.38 / +0.30 pt）；`quantile_normal_l2` 退步（`song_acc` −0.24 pt）。皆未達 `+1.00 pt` 門檻，維持 `baseline`。見報告 §9y。
+
+# 第 26 輪無調參微調項疊加驗證
+
+- 沿用第 24、25 輪合併 543 群歌手分層 5×5 CV 與固定 `C=4`，檢驗 `artist_idf`、`yeo_johnson`、`genre_balanced_a1` 組合後的疊加效應。
+- 結果：**`repr_plus_genre_bal` 通過全部四項預先登記門檻並獲選**：`song_bacc` 由 52.17% 升至 **53.69%**（**+1.52 pt**，5/5 正，Bonferroni 99.17% CI +0.78 至 +2.29），`song_acc` 僅差 −0.16 pt（守住 −0.50 pt 護欄），`macro-F1` +0.36 pt，`merged_bacc` +2.24 pt（64.73%）。三項元件在 `song_bacc` 上呈現近乎完全可疊加（單項總和 +1.519 pt vs 實測 +1.520 pt）。純表徵組合 `repr_bundle` 亦在 `song_bacc`（+0.53 pt）與 `song_acc`（+0.52 pt，57.98%）雙雙跨過 Bonferroni 下界 > 0，但未達 +1.00 pt 門檻。見報告 §9z。
